@@ -106,6 +106,14 @@ def _run_target(job: _Job, index: int, target: dict) -> None:
                 user_preferences=target.get("additional_preferences"),
                 refresh_profile=bool(target.get("refresh_profile")),
                 on_stage=lambda stage: job.update(index, status=stage),
+                # Show the draft as soon as it is saved; the fact check follows.
+                on_draft=lambda draft: job.update(
+                    index,
+                    generated_message=draft["generated_message"],
+                    generated_at=draft.get("generated_at"),
+                    fact_check=draft.get("fact_check"),
+                    shared_background=draft.get("shared_background") or [],
+                ),
             )
         if not record.get("generated_message"):
             raise RuntimeError("Generation returned no content.")

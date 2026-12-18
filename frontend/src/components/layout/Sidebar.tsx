@@ -34,7 +34,7 @@ export function Sidebar({
             <Send className="h-5 w-5" aria-hidden />
           </div>
           <div className="hidden lg:block">
-            <h1 className="text-sm font-bold text-slate-100">Job Search Assistant</h1>
+            <h1 className="text-sm font-bold text-slate-100">Cold Open</h1>
             <p className="text-[10px] text-slate-400">Outreach workspace</p>
           </div>
         </div>

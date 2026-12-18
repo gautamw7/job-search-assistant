@@ -1,6 +1,7 @@
 import { Briefcase, FileText, RefreshCw, Search, Settings2, Sparkles } from "lucide-react";
 import { useState } from "react";
 import { EmptyState, PageHeader, Spinner, formatCost } from "../../components/ui";
+import { Skeleton } from "../../components/ui/Skeleton";
 import type { JobListing, JobStatus } from "../../types";
 import { JobCard } from "./JobCard";
 import { SearchProfileForm } from "./SearchProfileForm";
@@ -210,7 +211,15 @@ export function JobsPage({ jobs: j, onOpenTab, onOutreach }: Props) {
         {j.loadingJobs && <Spinner />}
       </div>
 
-      {j.jobs.length === 0 && !j.loadingJobs ? (
+      {j.jobs.length === 0 && (j.loadingJobs || j.profile === undefined) ? (
+        <ul className="space-y-3" aria-label="Loading jobs">
+          {[0, 1, 2].map((i) => (
+            <li key={i}>
+              <Skeleton variant="card" />
+            </li>
+          ))}
+        </ul>
+      ) : j.jobs.length === 0 ? (
         <EmptyState
           icon={<Briefcase className="h-6 w-6" />}
           title={run ? "No jobs in this view" : "No searches yet"}

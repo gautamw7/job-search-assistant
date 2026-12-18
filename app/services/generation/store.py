@@ -87,13 +87,31 @@ def save_generated_messages(
             )
 
 
-def append_generation(url: str, generation: dict) -> None:
+def append_generation(url: str, generation: dict) -> int:
+    """Insert one generation and return its row id (used to update it later)."""
     absorb_legacy_json("generated_messages")
     with _lock, connect() as conn:
         _ensure_contact(conn, url)
-        conn.execute(
+        cur = conn.execute(
             "INSERT INTO generations (linkedin_url, generated_at, data) VALUES (?, ?, ?)",
             (url, generation.get("generated_at"), json.dumps(generation)),
+        )
+        return int(cur.lastrowid)
+
+
+def update_fact_check(generation_id: int, fact_check: dict) -> None:
+    """Replace only the fact_check field of one saved generation."""
+    with _lock, connect() as conn:
+        row = conn.execute(
+            "SELECT data FROM generations WHERE id = ?", (generation_id,)
+        ).fetchone()
+        if row is None:
+            raise LookupError(f"No generation with id {generation_id}")
+        data = json.loads(row["data"])
+        data["fact_check"] = fact_check
+        conn.execute(
+            "UPDATE generations SET data = ? WHERE id = ?",
+            (json.dumps(data), generation_id),
         )
 
 

@@ -6,7 +6,8 @@ import type { HistoryEntry, ProfileCard } from "../types";
 export function useHistory(enabled: boolean) {
   const [entries, setEntries] = useState<Record<string, HistoryEntry>>({});
   const [cards, setCards] = useState<Record<string, ProfileCard>>({});
-  const [loading, setLoading] = useState(false);
+  // Start as loading when enabled, so the first paint shows skeletons, not "Nothing here yet".
+  const [loading, setLoading] = useState(enabled);
   const [error, setError] = useState<string | null>(null);
 
   const refresh = useCallback(async () => {

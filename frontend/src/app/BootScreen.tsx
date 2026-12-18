@@ -30,7 +30,7 @@ export function BootScreen({
         ) : (
           <>
             <Spinner className="h-8 w-8 text-indigo-500" />
-            <p className="text-sm font-medium">Starting Job Search Assistant…</p>
+            <p className="text-sm font-medium">Starting Cold Open…</p>
             <p className="font-mono text-xs text-slate-500">
               Waiting for the backend ({Math.min(attempt, maxAttempts)}/{maxAttempts})
             </p>

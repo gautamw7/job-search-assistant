@@ -2,8 +2,6 @@ import asyncio
 import re
 from pathlib import Path
 
-import pymupdf4llm
-
 from app.core.logging import get_logger
 from app.core.settings import RESUME_MD
 
@@ -48,6 +46,8 @@ def convert_pdf_to_markdown(pdf_path: str) -> str:
         logger.error("pdf not found path=%s", pdf_path)
         raise FileNotFoundError(f"PDF file not found at {pdf_path}")
     logger.info("extracting markdown from pdf path=%s", pdf_path)
+    import pymupdf4llm  # heavy (about 1 s): only needed when a PDF is uploaded
+
     markdown_text = pymupdf4llm.to_markdown(pdf_path)
     validate_markdown(markdown_text)
     return markdown_text

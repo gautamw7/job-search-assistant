@@ -18,6 +18,7 @@ from app.services.generation.llm import (
 from app.services.generation.store import (
     append_generation,
     get_entry,
+    update_fact_check,
 )
 from app.services.resources import build_resources, format_preferences
 
@@ -45,10 +46,19 @@ def _fetch_profile(linkedin_url: str, refresh: bool) -> str:
     return get_enrich_data(linkedin_url)
 
 
-def _append_generation(linkedin_url: str, generation: dict) -> None:
+def _append_generation(linkedin_url: str, generation: dict) -> int:
     """A single INSERT, so concurrent workers can never lose each other's writes
-    (the slow LLM call happens before this)."""
-    append_generation(linkedin_url, generation)
+    (the slow LLM call happens before this). Returns the new row id."""
+    return append_generation(linkedin_url, generation)
+
+
+def _check_safely(message, resources, recipient, note, hooks, on_stage) -> dict:
+    """A fact-check failure becomes an "error" result; it never loses the draft."""
+    try:
+        return _check(message, resources, recipient, note, hooks, on_stage)
+    except Exception as e:
+        logger.warning("fact check crashed: %s", e)
+        return {"status": "error", "issues": [], "error": str(e)[:200]}
 
 
 def _history_for(linkedin_url: str) -> list[dict]:
@@ -80,8 +90,15 @@ def generate_outreach(
     user_preferences: dict | None = None,
     refresh_profile: bool = False,
     on_stage: StageCallback | None = None,
+    on_draft: Callable[[dict], None] | None = None,
 ) -> dict:
-    """Generate, fact-check and save a first message. Returns the full record."""
+    """Generate and save a first message, then fact-check it.
+
+    The draft is saved with fact_check "pending" before the check starts, so the
+    user sees it at once. ``on_draft`` gets that record right after the save.
+    The check result is written to the same row when it finishes.
+    """
+    started = time.monotonic()
     resources = build_resources()
     pref = (
         user_preferences
@@ -113,8 +130,6 @@ def generate_outreach(
     message = generate_with_fallback(
         filled_prompt, system_prompt=resources["system_prompt"]
     )
-    checked = _check(message, resources, recipient, note, hooks, on_stage)
-
     record = {
         "kind": "outreach",
         "user_note": note,
@@ -122,10 +137,23 @@ def generate_outreach(
         "generated_message": message,
         "generated_at": _now(),
         "shared_background": hooks,
-        "fact_check": checked,
+        "fact_check": {"status": "pending", "issues": []},
     }
-    _append_generation(linkedin_url, record)
-    return record
+    generation_id = _append_generation(linkedin_url, record)
+    logger.info(
+        "draft saved url=%s seconds_to_draft=%.2f",
+        linkedin_url,
+        time.monotonic() - started,
+    )
+    if on_draft:
+        on_draft(dict(record))
+
+    checked = _check_safely(message, resources, recipient, note, hooks, on_stage)
+    try:
+        update_fact_check(generation_id, checked)
+    except Exception:
+        logger.exception("could not save fact check url=%s", linkedin_url)
+    return {**record, "fact_check": checked}
 
 
 def generate_outreach_message(

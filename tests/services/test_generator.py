@@ -4,7 +4,7 @@ from app.services.generation.service import generate_outreach_message
 
 
 @patch("app.services.generation.service.get_enrich_data")
-@patch("app.services.generation.llm.genai.Client")
+@patch("google.genai.Client")
 @patch("app.services.generation.service.build_resources")
 @patch("app.services.generation.service.append_generation")
 def test_generate_outreach_message(

@@ -21,7 +21,7 @@ export type TargetStatus =
   | "cancelled";
 
 export interface FactCheck {
-  status: "pass" | "flagged" | "skipped" | "error";
+  status: "pending" | "pass" | "flagged" | "skipped" | "error";
   issues: { claim: string; reason: string }[];
   error?: string | null;
 }

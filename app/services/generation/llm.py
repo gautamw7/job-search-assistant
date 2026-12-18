@@ -2,9 +2,6 @@
 
 import time
 
-from google import genai
-from google.genai import types
-
 from app.core.logging import get_logger
 from app.core.settings import MODEL_CONFIG
 from app.infra.config import load_config
@@ -13,10 +10,11 @@ from app.services.secrets import get_gemini_key
 
 logger = get_logger(__name__)
 
-REQUEST_TIMEOUT_MS = 90_000
+REQUEST_TIMEOUT_MS = 25_000  # was 90 s: a stuck model cost 90 s before failover
 _FATAL_STATUS = {401, 403}  # a bad key will not get better on another model
 _RATE_LIMITED = 429
-RATE_LIMIT_WAITS_S = (2, 5, 10)  # free tier: brief waits before trying the next model
+_OVERLOADED = 503  # "high demand": usually clears in seconds
+RATE_LIMIT_WAITS_S = (2, 5)  # brief waits before trying the next model
 
 
 class LLMError(RuntimeError):
@@ -32,8 +30,11 @@ def get_fallback_models() -> list[str]:
     return models
 
 
-def _client() -> genai.Client:
+def _client():
     """Build a client with the stored key, not whatever the environment holds."""
+    from google import genai  # heavy (about 0.4 s): loaded on first use
+    from google.genai import types
+
     http_options = types.HttpOptions(timeout=REQUEST_TIMEOUT_MS)
     api_key = get_gemini_key()
     if api_key:
@@ -69,6 +70,8 @@ def generate_with_fallback(
         config_kwargs["system_instruction"] = system_prompt
     if json_mode:
         config_kwargs["response_mime_type"] = "application/json"
+    from google.genai import types
+
     config = types.GenerateContentConfig(**config_kwargs) if config_kwargs else None
     last_error: Exception | None = None
 
@@ -112,7 +115,8 @@ def _call_with_rate_limit_retry(client, kwargs):
         try:
             return client.models.generate_content(**kwargs)
         except Exception as e:
-            if getattr(e, "code", None) != _RATE_LIMITED or wait is None:
+            code = getattr(e, "code", None)
+            if code not in (_RATE_LIMITED, _OVERLOADED) or wait is None:
                 raise
             logger.warning(
                 "rate limited model=%s, retrying in %ss", kwargs["model"], wait

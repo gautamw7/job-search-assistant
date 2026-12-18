@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { api } from "../../api";
 import { useToast } from "../../context/ToastContext";
 import { errorMessage } from "../../lib/http";
+import { usePageVisible } from "../../hooks/usePageVisible";
 import type { JobListing, JobStatus, JobsMeta, ProfileQuestion, SearchProfile, SearchRun } from "../../types";
 
 export type JobFilters = { status: JobStatus; country: string; startupOnly: boolean; hideGerman: boolean; hideAbove: boolean };
@@ -75,10 +76,12 @@ export function useJobs(enabled: boolean) {
     [loadJobs, toast],
   );
 
+  // Polling pauses while the window is hidden and resumes when it is shown.
+  const pageVisible = usePageVisible();
   useEffect(() => {
-    if (run?.status === "running") poll(run.search_id);
+    if (run?.status === "running" && pageVisible) poll(run.search_id);
     return () => window.clearInterval(pollRef.current);
-  }, [run?.search_id]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [run?.search_id, pageVisible]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const suggest = useCallback(
     async (ambitions: string) => {

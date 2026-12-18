@@ -1,23 +1,35 @@
-import { useEffect, useState } from "react";
+import { Suspense, lazy, useEffect, useState } from "react";
 import { Sidebar } from "../components/layout/Sidebar";
 import { Spinner } from "../components/ui";
+import { Skeleton } from "../components/ui/Skeleton";
 import { useCopy } from "../hooks/useCopy";
 import { useHistory } from "../hooks/useHistory";
 import { useSetup } from "../hooks/useSetup";
-import { GeneratorPage } from "../features/generator/GeneratorPage";
 import { useGenerator } from "../features/generator/useGenerator";
-import { HistoryPage } from "../features/history/HistoryPage";
 import { OnboardingWizard } from "../features/onboarding/OnboardingWizard";
-import { ResumePage } from "../features/profile/ResumePage";
-import { StylePage } from "../features/profile/StylePage";
-import { SettingsPage } from "../features/settings/SettingsPage";
 import { useKeys } from "../features/settings/useKeys";
-import { TrackerPage } from "../features/tracker/TrackerPage";
-import { JobsPage } from "../features/jobs/JobsPage";
 import { useJobs } from "../features/jobs/useJobs";
 import { useTracker } from "../features/tracker/useTracker";
 import { useToast } from "../context/ToastContext";
 import type { ActiveTab } from "../types";
+
+// Each page is its own chunk, so the first screen only downloads the page it shows.
+const GeneratorPage = lazy(() => import("../features/generator/GeneratorPage").then((m) => ({ default: m.GeneratorPage })));
+const HistoryPage = lazy(() => import("../features/history/HistoryPage").then((m) => ({ default: m.HistoryPage })));
+const ResumePage = lazy(() => import("../features/profile/ResumePage").then((m) => ({ default: m.ResumePage })));
+const StylePage = lazy(() => import("../features/profile/StylePage").then((m) => ({ default: m.StylePage })));
+const SettingsPage = lazy(() => import("../features/settings/SettingsPage").then((m) => ({ default: m.SettingsPage })));
+const TrackerPage = lazy(() => import("../features/tracker/TrackerPage").then((m) => ({ default: m.TrackerPage })));
+const JobsPage = lazy(() => import("../features/jobs/JobsPage").then((m) => ({ default: m.JobsPage })));
+
+function PageFallback() {
+  return (
+    <div className="space-y-3" aria-busy="true">
+      <Skeleton variant="card" />
+      <Skeleton variant="card" />
+    </div>
+  );
+}
 
 const TABS: ActiveTab[] = ["generator", "jobs", "tracker", "history", "resume", "style", "config"];
 
@@ -109,6 +121,9 @@ export function Workspace({ online }: { online: boolean }) {
         badges={{ tracker: tracker.dueCount }}
       />
       <main className="min-w-0 flex-1 overflow-y-auto p-6 lg:p-8">
+        {/* Keyed by tab: each page change remounts this wrapper and replays the fade-in. */}
+        <Suspense fallback={<PageFallback />}>
+        <div key={tab} className="page-enter">
         {tab === "generator" && (
           <GeneratorPage
             gen={gen}
@@ -157,6 +172,8 @@ export function Workspace({ online }: { online: boolean }) {
           <StylePage saved={setup.style.content} source={setup.style.source} copiedKey={copiedKey} onCopy={copy} onSaved={setup.refresh} />
         )}
         {tab === "config" && <SettingsPage masked={keys.masked} onChanged={keys.refresh} />}
+        </div>
+        </Suspense>
       </main>
     </div>
   );

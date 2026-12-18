@@ -76,7 +76,7 @@ export function OnboardingWizard({ needsResume, copiedKey, onCopy, onRefresh, on
               <Sparkles className="h-6 w-6" aria-hidden />
             </div>
             <div>
-              <h1 className="text-lg font-bold text-slate-100">Welcome to Job Search Assistant</h1>
+              <h1 className="text-lg font-bold text-slate-100">Welcome to Cold Open</h1>
               <p className="text-xs text-slate-400">Two quick steps and you're ready to write.</p>
             </div>
           </div>

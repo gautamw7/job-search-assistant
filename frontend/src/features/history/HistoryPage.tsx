@@ -1,6 +1,7 @@
 import { ChevronDown, ChevronUp, ExternalLink, History, RefreshCw, Search, X } from "lucide-react";
 import { useMemo, useState } from "react";
 import { Avatar, CopyButton, EmptyState, PageHeader, Spinner } from "../../components/ui";
+import { Skeleton } from "../../components/ui/Skeleton";
 import { initials, parseWhen, profileHandle, timeAgo } from "../../lib/format";
 import type { HistoryEntry, ProfileCard } from "../../types";
 
@@ -80,9 +81,13 @@ export function HistoryPage({ entries, cards, loading, error, copiedKey, onCopy,
       )}
 
       {loading && rows.length === 0 ? (
-        <div className="card flex items-center justify-center gap-3 p-12 text-sm text-slate-400">
-          <Spinner className="h-5 w-5" /> Loading history…
-        </div>
+        <ul className="space-y-3" aria-label="Loading history">
+          {[0, 1, 2].map((i) => (
+            <li key={i}>
+              <Skeleton variant="row" />
+            </li>
+          ))}
+        </ul>
       ) : rows.length === 0 ? (
         <EmptyState
           icon={<History className="h-6 w-6" />}

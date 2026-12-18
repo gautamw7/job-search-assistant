@@ -1,3 +1,4 @@
+import { mark } from "../lib/timing";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { api } from "../api";
 import { configureBackend } from "../lib/http";
@@ -23,6 +24,7 @@ export function useBackend() {
         if (await api.health()) {
           setOnline(true);
           setState("ready");
+          mark("backend-ready");
           return;
         }
       } catch {
@@ -42,7 +44,10 @@ export function useBackend() {
   useEffect(() => {
     if (state !== "ready") return;
     const id = window.setInterval(() => {
-      api.health().then(setOnline).catch(() => setOnline(false));
+      api
+        .health()
+        .then(setOnline)
+        .catch(() => setOnline(false));
     }, 15000);
     return () => window.clearInterval(id);
   }, [state]);

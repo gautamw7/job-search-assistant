@@ -4,8 +4,6 @@ import hashlib
 import math
 from array import array
 
-from google.genai import types
-
 from app.core.logging import get_logger
 from app.core.settings import MODEL_CONFIG
 from app.infra.config import load_config
@@ -54,7 +52,7 @@ def _call_api(texts: list[str], model: str, dims: int) -> list[list[float]]:
     result = client.models.embed_content(
         model=model,
         contents=texts,
-        config=types.EmbedContentConfig(output_dimensionality=dims),
+        config=_embed_config(dims),
     )
     usage.record_embedding(model, len(texts))
     return [list(e.values) for e in result.embeddings]
@@ -96,3 +94,9 @@ def embed_texts(texts: list[str]) -> list[list[float]]:
         len(missing),
     )
     return [found[k] for k in keys]
+
+
+def _embed_config(dims: int):
+    from google.genai import types  # heavy: loaded on first use
+
+    return types.EmbedContentConfig(output_dimensionality=dims)

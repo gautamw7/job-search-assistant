@@ -4,8 +4,7 @@
 # Models that may be billed stay at the end as fallbacks.
 gemini:
   models:
-    - gemini-3.6-flash        # free tier
-    - gemini-3.8-flash        # free tier
+    - gemini-4-hydrogen       # Gemini 4, fastest; 1M context
     - gemini-3.5-flash-lite   # free tier
     - gemini-3.5-flash        # may be billed
     - gemini-3.7-flash        # may be billed
