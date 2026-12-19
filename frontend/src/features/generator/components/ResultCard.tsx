@@ -138,13 +138,13 @@ export function ResultCard({
 
   return (
     <article className="card" aria-label={`Result for ${name}`}>
-      <header className="flex items-center gap-3 border-b border-border p-4">
+      <header className="flex items-center gap-3 border-b border-border px-6 py-4">
         <Avatar text={initials(name)} />
         <div className="min-w-0 flex-1">
-          <h3 className="truncate text-sm font-semibold text-ink">
+          <h3 className="truncate font-serif text-[20px] leading-tight text-ink">
             {name}
           </h3>
-          <p className="truncate text-xs text-ink-muted">{headline || url}</p>
+          <p className="truncate text-[12px] text-ink-muted">{headline || url}</p>
         </div>
         {sent && (
           <span className="chip border-status-success/30 bg-status-success/10 capitalize text-status-success">
@@ -162,7 +162,7 @@ export function ResultCard({
         </a>
       </header>
 
-      <div className="space-y-4 p-4">
+      <div className="space-y-4 px-6 pb-6 pt-4">
         {ok ? (
           <>
             <SharedBackground hooks={target.shared_background} />
@@ -176,7 +176,7 @@ export function ResultCard({
             )}
             <div className="relative">
               <p
-                className={`whitespace-pre-wrap rounded-xl border border-border bg-surface-page p-4 text-sm leading-relaxed text-ink`}
+                className={`whitespace-pre-wrap rounded-md border border-border bg-surface-page p-4 text-[14px] leading-relaxed text-ink`}
               >
                 {target.generated_message}
               </p>
@@ -206,7 +206,7 @@ export function ResultCard({
                 className="btn btn-ghost !px-2 !py-1"
               />
             </div>
-            <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-ink-faint">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border pt-4 text-[12px] text-ink-faint">
               <span>
                 {wordCount(target.generated_message!)} words ·{" "}
                 {target.generated_message!.length} characters ·{" "}
