@@ -12,9 +12,14 @@ interface ToastItem {
 const Ctx = createContext<{ push: (kind: Kind, message: string) => void } | null>(null);
 
 const STYLES: Record<Kind, string> = {
-  success: "border-emerald-500/30 bg-emerald-950/90 text-emerald-100",
-  error: "border-rose-500/40 bg-rose-950/90 text-rose-100",
-  info: "border-indigo-500/30 bg-slate-900/95 text-slate-100",
+  success: "border-status-success/40 bg-surface-card text-ink",
+  error: "border-status-danger/40 bg-surface-card text-ink",
+  info: "border-border-strong bg-surface-card text-ink",
+};
+const ICON_STYLES: Record<Kind, string> = {
+  success: "text-status-success",
+  error: "text-status-danger",
+  info: "text-primary dark:text-accent",
 };
 const ICONS = { success: CheckCircle2, error: AlertCircle, info: Info };
 
@@ -49,7 +54,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
               role={t.kind === "error" ? "alert" : "status"}
               className={`pointer-events-auto flex items-start gap-3 rounded-xl border px-4 py-3 text-sm shadow-2xl backdrop-blur ${STYLES[t.kind]}`}
             >
-              <Icon className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
+              <Icon className={`mt-0.5 h-4 w-4 shrink-0 ${ICON_STYLES[t.kind]}`} aria-hidden />
               <p className="flex-1 break-words">{t.message}</p>
               <button
                 onClick={() => dismiss(t.id)}
