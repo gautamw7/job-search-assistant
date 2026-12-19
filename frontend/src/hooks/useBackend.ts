@@ -5,6 +5,7 @@ import { configureBackend } from "../lib/http";
 
 export type BackendState = "connecting" | "ready" | "failed";
 const MAX_ATTEMPTS = 40;
+const MAX_PASSES = 2; // the first window, plus one automatic restart
 
 /** Waits for the backend sidecar to come up, then keeps a light heartbeat. */
 export function useBackend() {
@@ -17,18 +18,21 @@ export function useBackend() {
     const run = ++generation.current;
     setState("connecting");
     await configureBackend();
-    for (let i = 1; i <= MAX_ATTEMPTS; i++) {
-      if (run !== generation.current) return;
-      setAttempt(i);
-      try {
-        if (await api.health()) {
-          setOnline(true);
-          setState("ready");
-          mark("backend-ready");
-          return;
+    // One automatic restart: a full window of polls, then one more full window.
+    for (let pass = 1; pass <= MAX_PASSES; pass++) {
+      for (let i = 1; i <= MAX_ATTEMPTS; i++) {
+        if (run !== generation.current) return;
+        setAttempt(i);
+        try {
+          if (await api.health()) {
+            setOnline(true);
+            setState("ready");
+            mark("backend-ready");
+            return;
+          }
+        } catch {
+          await new Promise((r) => setTimeout(r, Math.min(300 * i, 1500)));
         }
-      } catch {
-        await new Promise((r) => setTimeout(r, Math.min(300 * i, 1500)));
       }
     }
     if (run === generation.current) setState("failed");

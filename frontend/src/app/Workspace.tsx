@@ -39,7 +39,7 @@ function tabFromHash(): ActiveTab {
   return TABS.includes(h) ? h : "generator";
 }
 
-export function Workspace({ online }: { online: boolean }) {
+export function Workspace({ online, starting = false }: { online: boolean; starting?: boolean }) {
   // The tab lives in the URL hash so reloads and back/forward keep your place.
   const [tab, setTab] = useState<ActiveTab>(tabFromHash);
   useEffect(() => {
@@ -122,6 +122,9 @@ export function Workspace({ online }: { online: boolean }) {
         badges={{ tracker: tracker.dueCount }}
       />
       <main className="min-w-0 flex-1 overflow-y-auto p-6 lg:p-8">
+        {starting && (
+          <p role="status" className="mb-4 font-mono text-xs text-slate-500">Starting…</p>
+        )}
         {/* Keyed by tab: each page change remounts this wrapper and replays the fade-in. */}
         <Suspense fallback={<PageFallback />}>
         <div key={tab} className="page-enter">

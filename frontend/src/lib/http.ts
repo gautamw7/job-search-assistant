@@ -14,15 +14,23 @@ type TauriWindow = {
  * to the configured URL with no token.
  */
 let configured: Promise<void> | null = null;
+let logDir = "";
+
+/** Folder where the desktop shell writes its logs; "" outside the desktop app. */
+export function getLogDir(): string {
+  return logDir;
+}
+
 export function configureBackend(): Promise<void> {
   if (!configured) {
     configured = (async () => {
       const invoke = (window as unknown as TauriWindow).__TAURI__?.core?.invoke;
       if (!invoke) return;
       try {
-        const cfg = await invoke<{ baseUrl: string; token: string }>("get_backend_config");
+        const cfg = await invoke<{ baseUrl: string; token: string; logDir: string }>("get_backend_config");
         http.defaults.baseURL = cfg.baseUrl;
         http.defaults.headers.common["X-API-Token"] = cfg.token;
+        logDir = cfg.logDir;
       } catch (err) {
         console.error("Could not read backend config from the desktop shell", err);
       }

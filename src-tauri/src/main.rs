@@ -17,6 +17,7 @@ struct BackendProcess(Mutex<Option<Child>>);
 struct BackendConfig {
     base_url: String,
     token: String,
+    log_dir: String,
 }
 
 /// The frontend asks for the per-launch port + token instead of hard-coding them.
@@ -88,6 +89,7 @@ fn main() {
             app.manage(BackendConfig {
                 base_url: format!("http://127.0.0.1:{}", env.port),
                 token: env.token.clone(),
+                log_dir: env.log_dir.display().to_string(),
             });
 
             // Show the window first: the backend starts on its own thread, and the
