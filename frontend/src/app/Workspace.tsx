@@ -1,4 +1,4 @@
-import { Suspense, lazy, useEffect, useState } from "react";
+import { Suspense, lazy, useEffect, useState, type ReactNode } from "react";
 import { Sidebar } from "../components/layout/Sidebar";
 import { Spinner } from "../components/ui";
 import { Skeleton } from "../components/ui/Skeleton";
@@ -22,6 +22,18 @@ const SettingsPage = lazy(() => import("../features/settings/SettingsPage").then
 const TrackerPage = lazy(() => import("../features/tracker/TrackerPage").then((m) => ({ default: m.TrackerPage })));
 const JobsPage = lazy(() => import("../features/jobs/JobsPage").then((m) => ({ default: m.JobsPage })));
 
+/**
+ * While the backend starts, every button in the page is disabled: a <fieldset disabled>
+ * disables the controls inside it without touching each page. Reading stays on.
+ */
+export function StartingGate({ starting, children }: { starting: boolean; children: ReactNode }) {
+  return (
+    <fieldset disabled={starting} className="m-0 min-w-0 border-0 p-0">
+      {children}
+    </fieldset>
+  );
+}
+
 function PageFallback() {
   return (
     <div className="space-y-3" aria-busy="true">
@@ -39,7 +51,7 @@ function tabFromHash(): ActiveTab {
   return TABS.includes(h) ? h : "generator";
 }
 
-export function Workspace({ online }: { online: boolean }) {
+export function Workspace({ online, starting = false }: { online: boolean; starting?: boolean }) {
   // The tab lives in the URL hash so reloads and back/forward keep your place.
   const [tab, setTab] = useState<ActiveTab>(tabFromHash);
   useEffect(() => {
@@ -122,7 +134,11 @@ export function Workspace({ online }: { online: boolean }) {
         badges={{ tracker: tracker.dueCount }}
       />
       <main className="min-w-0 flex-1 overflow-y-auto p-6 lg:p-8">
+        {starting && (
+          <p role="status" className="mb-4 font-mono text-xs text-slate-500">Starting…</p>
+        )}
         {/* Keyed by tab: each page change remounts this wrapper and replays the fade-in. */}
+        <StartingGate starting={starting}>
         <Suspense fallback={<PageFallback />}>
         <div key={tab} className="page-enter">
         {tab === "generator" && (
@@ -175,6 +191,7 @@ export function Workspace({ online }: { online: boolean }) {
         {tab === "config" && <SettingsPage masked={keys.masked} onChanged={keys.refresh} />}
         </div>
         </Suspense>
+        </StartingGate>
       </main>
     </div>
   );

@@ -12,6 +12,7 @@ Security model (this server holds API keys, your resume and message history):
 
 import hmac
 import os
+import time
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, Request
@@ -20,6 +21,7 @@ from fastapi.responses import HTMLResponse, JSONResponse
 
 from app.core.logging import get_logger, setup_logging
 from app.core.settings import PROJECT_ROOT as REPO_ROOT
+from app.services import feature_events
 
 setup_logging()
 logger = get_logger(__name__)
@@ -42,6 +44,7 @@ _OPEN_PATHS = {"/health", "/"}
 # Import routers after logging is configured.
 from app.api.routers import (
     config,
+    consent,
     enrich,
     jobs,
     messages,
@@ -62,8 +65,10 @@ def _allowed_origins() -> list[str]:
 @asynccontextmanager
 async def _lifespan(_app: FastAPI):
     from app.services.migrations import run_all
+    from app.services.warmup import start_warmup
 
     run_all()
+    start_warmup()  # background: /health answers while the priority data loads
     yield
 
 
@@ -82,6 +87,26 @@ def create_app() -> FastAPI:
         ):
             return JSONResponse({"detail": "Missing or invalid API token."}, 401)
         return await call_next(request)
+
+    @app.middleware("http")
+    async def count_feature_use(request: Request, call_next):
+        """Record one local usage event per API call (route template only, see feature_events)."""
+        started = time.perf_counter()
+        response = await call_next(request)
+        try:
+            if not feature_events.is_enabled():  # only after the user said yes
+                return response
+            route = request.scope.get("route")
+            template = getattr(route, "path", None) or "(unmatched)"
+            feature_events.record(
+                request.method,
+                template,
+                response.status_code,
+                (time.perf_counter() - started) * 1000,
+            )
+        except Exception:
+            logger.exception("feature event skipped")
+        return response
 
     # Added last so it is outermost: CORS headers also appear on 401 responses.
     app.add_middleware(
@@ -102,6 +127,7 @@ def create_app() -> FastAPI:
     app.include_router(tailor.router)
     app.include_router(tracker.router)
     app.include_router(usage.router)
+    app.include_router(consent.router)
 
     @app.get("/health")
     def health_check():

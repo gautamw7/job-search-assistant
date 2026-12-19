@@ -3,6 +3,7 @@ import { useState } from "react";
 import type { ReactNode } from "react";
 import { api } from "../../api";
 import { PageHeader, Spinner } from "../../components/ui";
+import { UsageConsentToggle } from "../../components/UsageConsentToggle";
 import { useToast } from "../../context/ToastContext";
 import { errorMessage } from "../../lib/http";
 import type { KeyService } from "../../types";
@@ -169,6 +170,7 @@ export function SettingsPage({
       />
 
 
+      <UsageConsentToggle />
       <UsagePanel />
     </div>
   );

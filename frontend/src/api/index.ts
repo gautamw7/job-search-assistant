@@ -94,6 +94,11 @@ export const api = {
       .put<StructuredResumeState>("/resume/structured", resume)
       .then((r) => r.data),
 
+  // usage-tracking consent (off until the user says yes)
+  getUsageConsent: () =>
+    http.get<{ answered: boolean; enabled: boolean }>("/consent/usage").then((r) => r.data),
+  setUsageConsent: (enabled: boolean) =>
+    http.put<{ answered: boolean; enabled: boolean }>("/consent/usage", { enabled }).then((r) => r.data),
   // communication style
   getStyle: () =>
     http

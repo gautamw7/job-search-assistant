@@ -51,25 +51,49 @@ pub fn resolve_python(manifest_dir: &Path) -> PathBuf {
     PathBuf::from("python3")
 }
 
+/// Name of the program inside the one-folder sidecar build.
+const SIDECAR_EXE: &str = "job-search-api";
+
+/// Where the sidecar program may be, in order of preference.
+/// Release: the folder bundled as a resource (tauri.conf.json `bundle.resources`).
+/// Dev: the folder written by `make build-sidecar`.
+pub fn sidecar_candidates(resource_dir: Option<&Path>, project_root: &Path) -> Vec<PathBuf> {
+    let mut candidates = Vec::new();
+    if let Some(res) = resource_dir {
+        candidates.push(res.join(SIDECAR_EXE).join(SIDECAR_EXE));
+    }
+    candidates.push(project_root.join("binaries").join(SIDECAR_EXE).join(SIDECAR_EXE));
+    candidates
+}
+
 pub fn resolve_sidecar_binary(app: &tauri::AppHandle, project_root: &Path) -> Option<PathBuf> {
-    let mut candidates: Vec<PathBuf> = Vec::new();
+    let resource_dir = app.path().resource_dir().ok();
+    sidecar_candidates(resource_dir.as_deref(), project_root)
+        .into_iter()
+        .find(|c| c.is_file())
+}
 
-    // Tauri places externalBin next to the main executable (target triple stripped).
-    if let Ok(exe) = std::env::current_exe() {
-        if let Some(exe_dir) = exe.parent() {
-            candidates.push(exe_dir.join("job-search-api"));
-            candidates.push(exe_dir.join("job-search-api-x86_64-unknown-linux-gnu"));
-        }
-    }
-    if let Ok(resource_dir) = app.path().resource_dir() {
-        candidates.push(resource_dir.join("binaries/job-search-api-x86_64-unknown-linux-gnu"));
-        candidates.push(resource_dir.join("binaries/job-search-api"));
-        candidates.push(resource_dir.join("job-search-api"));
-    }
-    // Dev: binary built by `make build-sidecar` in the repo.
-    candidates.push(project_root.join("binaries/job-search-api-x86_64-unknown-linux-gnu"));
+#[cfg(test)]
+mod sidecar_tests {
+    use super::*;
 
-    candidates.into_iter().find(|c| c.is_file())
+    #[test]
+    fn release_looks_in_the_bundled_folder_first() {
+        let got = sidecar_candidates(Some(Path::new("/app/res")), Path::new("/repo"));
+        assert_eq!(got[0], Path::new("/app/res/job-search-api/job-search-api"));
+    }
+
+    #[test]
+    fn dev_uses_the_folder_from_make_build_sidecar() {
+        let got = sidecar_candidates(None, Path::new("/repo"));
+        assert_eq!(got, vec![Path::new("/repo/binaries/job-search-api/job-search-api").to_path_buf()]);
+    }
+
+    #[test]
+    fn never_picks_the_old_single_file_name() {
+        let got = sidecar_candidates(Some(Path::new("/res")), Path::new("/repo"));
+        assert!(got.iter().all(|p| !p.to_string_lossy().contains("x86_64-unknown-linux-gnu")));
+    }
 }
 
 /// Bundled Tectonic (externalBin, placed next to the executable) for PDF resumes.

@@ -36,12 +36,12 @@
       "icons/128x128.png",
       "icons/128x128@2x.png"
     ],
-    "resources": [
-      "../config",
-      "../prompts"
-    ],
+    "resources": {
+      "../config": "_up_/config",
+      "../prompts": "_up_/prompts",
+      "../binaries/job-search-api": "job-search-api"
+    },
     "externalBin": [
-      "../binaries/job-search-api",
       "../binaries/tectonic"
     ],
     "createUpdaterArtifacts": true

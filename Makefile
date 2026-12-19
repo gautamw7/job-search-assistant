@@ -33,8 +33,7 @@ run:
 build-sidecar:
 	mkdir -p binaries
 	uv run pyinstaller --clean --noconfirm --distpath binaries --workpath build/pyinstaller job-search-api.spec
-	mv binaries/job-search-api binaries/job-search-api-$$(rustc -vV | sed -n 's/^host: //p')
-	chmod +x binaries/job-search-api*
+	chmod +x binaries/job-search-api/job-search-api
 
 # Tectonic compiles tailored resumes to PDF without a TeX Live install. It is
 # bundled with the desktop app (externalBin) and kept out of git.

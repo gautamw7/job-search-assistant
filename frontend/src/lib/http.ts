@@ -14,15 +14,23 @@ type TauriWindow = {
  * to the configured URL with no token.
  */
 let configured: Promise<void> | null = null;
+let logDir = "";
+
+/** Folder where the desktop shell writes its logs; "" outside the desktop app. */
+export function getLogDir(): string {
+  return logDir;
+}
+
 export function configureBackend(): Promise<void> {
   if (!configured) {
     configured = (async () => {
       const invoke = (window as unknown as TauriWindow).__TAURI__?.core?.invoke;
       if (!invoke) return;
       try {
-        const cfg = await invoke<{ baseUrl: string; token: string }>("get_backend_config");
+        const cfg = await invoke<{ baseUrl: string; token: string; logDir: string }>("get_backend_config");
         http.defaults.baseURL = cfg.baseUrl;
         http.defaults.headers.common["X-API-Token"] = cfg.token;
+        logDir = cfg.logDir;
       } catch (err) {
         console.error("Could not read backend config from the desktop shell", err);
       }
@@ -30,6 +38,17 @@ export function configureBackend(): Promise<void> {
   }
   return configured;
 }
+
+// Every request waits until the desktop shell has given us the backend address and token,
+// so a page that fetches on mount cannot call the wrong address.
+http.interceptors.request.use(async (config) => {
+  await configureBackend();
+  // The request config was merged with the old defaults before this ran, so copy the new ones in.
+  config.baseURL = http.defaults.baseURL;
+  const token = http.defaults.headers.common["X-API-Token"];
+  if (token) config.headers.set("X-API-Token", String(token));
+  return config;
+});
 
 /** Turn any thrown value (axios, FastAPI 422 lists, plain Error) into one readable line. */
 export function errorMessage(err: unknown, fallback = "Something went wrong."): string {
