@@ -45,7 +45,7 @@ export function Sidebar({
               aria-current={activeTab === id ? "page" : undefined}
               className={`relative flex h-9 w-full items-center justify-center gap-2.5 rounded-md px-3 text-[14px] font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring lg:justify-start ${
                 activeTab === id
-                  ? "bg-surface-raised/70 font-semibold text-ink before:absolute before:bottom-1.5 before:left-0 before:top-1.5 before:w-0.5 before:rounded-full before:bg-accent"
+                  ? "bg-primary font-semibold text-primary-fg shadow-md shadow-primary/30 dark:bg-surface-raised dark:text-ink before:absolute before:bottom-1.5 before:left-0 before:top-1.5 before:w-0.5 before:rounded-full before:bg-accent"
                   : "text-ink-muted hover:bg-surface-raised/40 hover:text-ink"
               }`}
             >

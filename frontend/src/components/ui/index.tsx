@@ -79,24 +79,24 @@ export function CopyButton({
 }
 
 const STATUS: Record<TargetStatus, { label: string; cls: string; spin?: boolean }> = {
-  queued: { label: "Queued", cls: "border-border bg-surface-raised/60 text-ink" },
+  queued: { label: "Queued", cls: "border-border-strong bg-surface-raised text-ink" },
   enriching: {
     label: "Fetching profile",
-    cls: "border-accent/30 bg-accent/10 text-accent",
+    cls: "border-accent bg-accent/20 text-ink",
     spin: true,
   },
   drafting: {
     label: "Writing message",
-    cls: "border-primary/30 bg-primary/10 text-primary dark:text-accent",
+    cls: "border-primary bg-primary/15 text-ink dark:text-primary-fg",
     spin: true,
   },
   checking: {
     label: "Fact-checking",
-    cls: "border-primary/30 bg-primary/10 text-primary",
+    cls: "border-primary-hover bg-primary-hover/20 text-ink",
     spin: true,
   },
-  success: { label: "Ready", cls: "border-status-success/30 bg-status-success/10 text-status-success" },
-  failed: { label: "Failed", cls: "border-status-danger/30 bg-status-danger/10 text-status-danger" },
+  success: { label: "Ready", cls: "border-status-success bg-status-success/15 text-status-success" },
+  failed: { label: "Failed", cls: "border-status-danger bg-status-danger/15 text-status-danger" },
   cancelled: { label: "Cancelled", cls: "border-border bg-surface-raised/60 text-ink-muted" },
 };
 
