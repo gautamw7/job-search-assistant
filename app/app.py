@@ -62,8 +62,10 @@ def _allowed_origins() -> list[str]:
 @asynccontextmanager
 async def _lifespan(_app: FastAPI):
     from app.services.migrations import run_all
+    from app.services.warmup import start_warmup
 
     run_all()
+    start_warmup()  # background: /health answers while the priority data loads
     yield
 
 
