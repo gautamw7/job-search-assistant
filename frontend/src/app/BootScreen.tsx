@@ -34,7 +34,7 @@ export function BootScreen({
     );
   }
   return (
-    <div className="flex h-full w-full items-center justify-center bg-[#080b12] p-6 text-slate-300">
+    <div className="flex h-full w-full items-center justify-center bg-surface-page p-6 text-ink">
       <div className="flex max-w-sm flex-col items-center gap-4 text-center" role="status" aria-live="polite">
         <Spinner className="h-8 w-8 text-indigo-500" />
         <p className="text-sm font-medium">Starting Cold Open…</p>

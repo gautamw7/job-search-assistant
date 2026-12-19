@@ -99,7 +99,7 @@ export function Workspace({ online, starting = false }: { online: boolean; start
 
   if (!setup.loaded) {
     return (
-      <div className="flex h-full items-center justify-center bg-[#080b12] text-slate-400">
+      <div className="flex h-full items-center justify-center bg-surface-page text-ink-muted">
         <Spinner className="h-6 w-6" />
       </div>
     );
@@ -107,7 +107,7 @@ export function Workspace({ online, starting = false }: { online: boolean; start
 
   if (setup.error) {
     return (
-      <div className="flex h-full flex-col items-center justify-center gap-3 bg-[#080b12] p-6 text-center">
+      <div className="flex h-full flex-col items-center justify-center gap-3 bg-surface-page p-6 text-center">
         <p className="text-sm text-rose-300">{setup.error}</p>
         <button className="btn btn-primary" onClick={setup.refresh}>
           Try again
@@ -129,7 +129,7 @@ export function Workspace({ online, starting = false }: { online: boolean; start
   }
 
   return (
-    <div className="flex h-full w-full overflow-hidden bg-[#080b12]">
+    <div className="flex h-full w-full overflow-hidden bg-surface-page">
       <Sidebar activeTab={tab} onChange={setTab} online={online} attention={keys.missing.length ? ["config"] : []}
         badges={{ tracker: tracker.dueCount }}
       />
