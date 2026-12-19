@@ -242,7 +242,7 @@ def _days_since(ts: str | None) -> int:
         return 0
     for parse in (
         datetime.fromisoformat,
-        lambda s: datetime.strptime(s, "%Y-%m-%d %H:%M:%S"),  # noqa: DTZ007
+        lambda s: datetime.strptime(s, "%Y-%m-%d %H:%M:%S"),
     ):
         try:
             return max(0, (datetime.now() - parse(ts)).days)
