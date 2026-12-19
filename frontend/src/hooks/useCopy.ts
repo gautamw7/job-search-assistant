@@ -5,7 +5,7 @@ import { useToast } from "../context/ToastContext";
 export function useCopy() {
   const toast = useToast();
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
-  const timer = useRef<number>();
+  const timer = useRef<number | undefined>(undefined);
 
   useEffect(() => () => window.clearTimeout(timer.current), []);
 

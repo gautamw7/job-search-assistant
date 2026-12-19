@@ -17,7 +17,7 @@ export function useJobs(enabled: boolean) {
   const [jobs, setJobs] = useState<JobListing[]>([]);
   const [loadingJobs, setLoadingJobs] = useState(false);
   const [filters, setFilters] = useState<JobFilters>({ status: "new", country: "", startupOnly: false, hideGerman: false, hideAbove: true });
-  const pollRef = useRef<number>();
+  const pollRef = useRef<number | undefined>(undefined);
 
   const loadJobs = useCallback(async () => {
     setLoadingJobs(true);
