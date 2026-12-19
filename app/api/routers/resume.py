@@ -2,6 +2,7 @@ import asyncio
 import os
 
 from fastapi import APIRouter, File, HTTPException, Request, Response, UploadFile
+from fastapi.responses import FileResponse
 
 from app.core.logging import get_logger
 from app.core.settings import DATA_DIR, RESUME_PDF
@@ -30,7 +31,26 @@ def get_resume():
     if not check_resume_markdown():
         logger.info("resume not found")
         raise HTTPException(status_code=404, detail="Resume not found.")
-    return Response(content=get_resume_markdown(), media_type="text/markdown")
+    return Response(
+        content=get_resume_markdown(),
+        media_type="text/markdown",
+        headers={"Cache-Control": "no-store"},
+    )
+
+
+@router.get("/pdf")
+def get_resume_pdf():
+    """The uploaded PDF itself (for in-app preview)."""
+    if not RESUME_PDF.exists():
+        raise HTTPException(status_code=404, detail="No resume PDF uploaded yet.")
+    # no-store: a replaced PDF must never be served from a browser's HTTP cache.
+    return FileResponse(
+        RESUME_PDF,
+        media_type="application/pdf",
+        filename="resume.pdf",
+        content_disposition_type="inline",
+        headers={"Cache-Control": "no-store"},
+    )
 
 
 @router.post("/")
