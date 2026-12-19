@@ -49,6 +49,9 @@ jobs:
       - name: Mypy
         run: uv run mypy
 
+      - name: Dependency audit (pip-audit)
+        run: uv run pip-audit
+
       - name: Pytest with coverage (floor 85%)
         run: uv run pytest -v --cov=app --cov-report=term-missing --cov-fail-under=85
 
