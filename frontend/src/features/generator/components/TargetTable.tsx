@@ -18,7 +18,7 @@ export function TargetTable({ rows, issues, disabled, onRemove, onUpdate }: Prop
         return (
           <li
             key={row.id}
-            className="grid grid-cols-[1.5rem_1fr_auto] items-start gap-x-3 gap-y-2 md:grid-cols-[1.5rem_minmax(0,1.3fr)_minmax(0,1fr)_7.5rem_8.5rem_auto]"
+            className="grid grid-cols-[1.5rem_1fr_auto] items-start gap-x-3 gap-y-2 md:grid-cols-[1.5rem_minmax(0,1.2fr)_minmax(0,1.3fr)_132px_132px_auto]"
           >
             <span className="pt-2.5 text-center text-xs font-bold text-ink-faint">{n}</span>
 
