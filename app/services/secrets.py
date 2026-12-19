@@ -34,6 +34,35 @@ def _get_local_secret(service: str) -> str | None:
     return None
 
 
+def _write_secrets_file(data: dict) -> None:
+    """Write SECRETS_FILE so it is never readable by others, not even briefly.
+
+    The data goes to a temp file in the same folder, created with mode 0o600,
+    then os.replace() swaps it in atomically (a failed write leaves the old
+    file intact).
+    """
+    SECRETS_FILE.parent.mkdir(parents=True, exist_ok=True)
+    tmp_path = SECRETS_FILE.with_name(f"{SECRETS_FILE.name}.{os.getpid()}.tmp")
+    try:
+        fd = os.open(tmp_path, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+        with os.fdopen(fd, "w", encoding="utf-8") as f:
+            json.dump(data, f, indent=4)
+        os.replace(tmp_path, SECRETS_FILE)
+    except BaseException:
+        try:
+            os.unlink(tmp_path)
+        except OSError:
+            pass
+        raise
+    # Also fixes files made by older versions. On Windows chmod only toggles
+    # the read-only flag, so this gives no owner-only protection there; that
+    # is a known gap, not handled here.
+    try:
+        SECRETS_FILE.chmod(0o600)
+    except Exception:  # noqa: S110
+        pass
+
+
 def _set_local_secret(service: str, api_key: str):
     try:
         data = {}
@@ -41,14 +70,7 @@ def _set_local_secret(service: str, api_key: str):
             with open(SECRETS_FILE, "r", encoding="utf-8") as f:
                 data = json.load(f)
         data[service] = api_key
-        SECRETS_FILE.parent.mkdir(parents=True, exist_ok=True)
-        with open(SECRETS_FILE, "w", encoding="utf-8") as f:
-            json.dump(data, f, indent=4)
-        # Harden file permission when possible
-        try:
-            SECRETS_FILE.chmod(0o600)
-        except Exception:  # noqa: S110
-            pass
+        _write_secrets_file(data)
         logger.info("saved local secret service=%s path=%s", service, SECRETS_FILE)
     except Exception as e:
         logger.exception("failed to save local secret service=%s err=%s", service, e)
@@ -88,8 +110,7 @@ def _remove_local_secret(service: str) -> None:
         if service in data:
             del data[service]
             if data:
-                with open(SECRETS_FILE, "w", encoding="utf-8") as f:
-                    json.dump(data, f, indent=4)
+                _write_secrets_file(data)
             else:
                 SECRETS_FILE.unlink()
             logger.info("removed plaintext copy service=%s", service)
