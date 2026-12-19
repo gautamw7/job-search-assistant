@@ -1,4 +1,5 @@
 import { CommandBar } from "../components/CommandBar";
+import { UpdateBanner } from "../components/UpdateBanner";
 import { ToastProvider } from "../context/ToastContext";
 import { useBackend } from "../hooks/useBackend";
 import { BootScreen } from "./BootScreen";
@@ -21,6 +22,7 @@ function Shell() {
       <Workspace online={backend.online} />
       {/* Workspace already follows the URL hash, so a jump is just a hash change. */}
       <CommandBar onNavigate={(tab) => (window.location.hash = tab)} />
+      <UpdateBanner />
     </>
   );
 }
