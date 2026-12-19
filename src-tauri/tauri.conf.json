@@ -38,10 +38,10 @@
     ],
     "resources": [
       "../config",
-      "../prompts"
+      "../prompts",
+      "../binaries/job-search-api"
     ],
     "externalBin": [
-      "../binaries/job-search-api",
       "../binaries/tectonic"
     ],
     "createUpdaterArtifacts": true
