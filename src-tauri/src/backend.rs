@@ -31,9 +31,20 @@ pub fn generate_token() -> String {
         .collect()
 }
 
+/// Python inside a uv venv: `Scripts\python.exe` on Windows, `bin/python` elsewhere.
+fn venv_python_rel(windows: bool) -> &'static str {
+    if windows {
+        ".venv/Scripts/python.exe"
+    } else {
+        ".venv/bin/python"
+    }
+}
+
 pub fn resolve_python(manifest_dir: &Path) -> PathBuf {
     // 1) project-local venv at repo root (uv default)
-    let local_root = manifest_dir.join("../.venv/bin/python");
+    let local_root = manifest_dir
+        .join("..")
+        .join(venv_python_rel(cfg!(windows)));
     if local_root.exists() {
         return local_root;
     }
@@ -51,19 +62,45 @@ pub fn resolve_python(manifest_dir: &Path) -> PathBuf {
     PathBuf::from("python3")
 }
 
-/// Name of the program inside the one-folder sidecar build.
-const SIDECAR_EXE: &str = "job-search-api";
+/// Base name of the program inside the one-folder sidecar build.
+const SIDECAR_BASE: &str = "job-search-api";
+
+/// Program file name for a platform: base name plus its executable suffix
+/// (`.exe` on Windows, empty elsewhere). The suffix is passed in so tests can
+/// check the Windows names on any OS.
+fn exe_name(base: &str, suffix: &str) -> String {
+    format!("{base}{suffix}")
+}
 
 /// Where the sidecar program may be, in order of preference.
 /// Release: the folder bundled as a resource (tauri.conf.json `bundle.resources`).
 /// Dev: the folder written by `make build-sidecar`.
 pub fn sidecar_candidates(resource_dir: Option<&Path>, project_root: &Path) -> Vec<PathBuf> {
+    sidecar_candidates_for(std::env::consts::EXE_SUFFIX, resource_dir, project_root)
+}
+
+fn sidecar_candidates_for(
+    suffix: &str,
+    resource_dir: Option<&Path>,
+    project_root: &Path,
+) -> Vec<PathBuf> {
+    let exe = exe_name(SIDECAR_BASE, suffix);
     let mut candidates = Vec::new();
     if let Some(res) = resource_dir {
-        candidates.push(res.join(SIDECAR_EXE).join(SIDECAR_EXE));
+        candidates.push(res.join(SIDECAR_BASE).join(&exe));
     }
-    candidates.push(project_root.join("binaries").join(SIDECAR_EXE).join(SIDECAR_EXE));
+    candidates.push(project_root.join("binaries").join(SIDECAR_BASE).join(&exe));
     candidates
+}
+
+/// File names Tectonic may have next to the executable. Tauri's externalBin
+/// strips the target triple when bundling, so the plain name comes first; the
+/// triple name is the dev layout (`make fetch-tectonic`).
+fn tectonic_names(suffix: &str, triple: &str) -> Vec<String> {
+    vec![
+        exe_name("tectonic", suffix),
+        exe_name(&format!("tectonic-{triple}"), suffix),
+    ]
 }
 
 pub fn resolve_sidecar_binary(app: &tauri::AppHandle, project_root: &Path) -> Option<PathBuf> {
@@ -84,6 +121,33 @@ mod sidecar_tests {
     }
 
     #[test]
+    fn windows_sidecar_names_end_in_exe() {
+        let got = sidecar_candidates_for(".exe", Some(Path::new("/res")), Path::new("/repo"));
+        assert!(got.iter().all(|p| p.file_name().unwrap() == "job-search-api.exe"));
+    }
+
+    #[test]
+    fn tectonic_names_follow_the_suffix_and_triple() {
+        assert_eq!(tectonic_names("", "a-b-c"), vec!["tectonic", "tectonic-a-b-c"]);
+        assert_eq!(
+            tectonic_names(".exe", "a-b-c"),
+            vec!["tectonic.exe", "tectonic-a-b-c.exe"]
+        );
+    }
+
+    #[test]
+    fn tectonic_names_use_the_build_triple_not_a_literal() {
+        let names = tectonic_names(std::env::consts::EXE_SUFFIX, env!("TARGET_TRIPLE"));
+        assert!(names[1].contains(env!("TARGET_TRIPLE")));
+    }
+
+    #[test]
+    fn venv_python_path_per_platform() {
+        assert_eq!(venv_python_rel(true), ".venv/Scripts/python.exe");
+        assert_eq!(venv_python_rel(false), ".venv/bin/python");
+    }
+
+    #[test]
     fn dev_uses_the_folder_from_make_build_sidecar() {
         let got = sidecar_candidates(None, Path::new("/repo"));
         assert_eq!(got, vec![Path::new("/repo/binaries/job-search-api/job-search-api").to_path_buf()]);
@@ -92,14 +156,14 @@ mod sidecar_tests {
     #[test]
     fn never_picks_the_old_single_file_name() {
         let got = sidecar_candidates(Some(Path::new("/res")), Path::new("/repo"));
-        assert!(got.iter().all(|p| !p.to_string_lossy().contains("x86_64-unknown-linux-gnu")));
+        assert!(got.iter().all(|p| !p.to_string_lossy().contains(env!("TARGET_TRIPLE"))));
     }
 }
 
 /// Bundled Tectonic (externalBin, placed next to the executable) for PDF resumes.
 fn bundled_tectonic() -> Option<PathBuf> {
     let exe_dir = std::env::current_exe().ok()?.parent()?.to_path_buf();
-    ["tectonic", "tectonic-x86_64-unknown-linux-gnu"]
+    tectonic_names(std::env::consts::EXE_SUFFIX, env!("TARGET_TRIPLE"))
         .iter()
         .map(|n| exe_dir.join(n))
         .find(|p| p.is_file())
