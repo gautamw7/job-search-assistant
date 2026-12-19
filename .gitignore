@@ -34,6 +34,9 @@ env/
 !frontend/package.json
 !frontend/package-lock.json
 !frontend/tsconfig*.json
+# Tauri app config and permissions must be tracked (the build and the updater read them)
+!src-tauri/tauri.conf.json
+!src-tauri/capabilities/*.json
 # Frontend source folder lib/ is code, not a Python build folder
 !frontend/src/lib/
 *.db
