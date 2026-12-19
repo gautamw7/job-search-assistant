@@ -36,6 +36,9 @@ dev = [
     "ruff>=0.16.4",
     "pre-commit>=4.0.1",
     "pyinstaller>=6.0",
+    "mypy>=2.5.0",
+    "pytest-cov>=7.1.0",
+    "types-pyyaml>=6.0.12.20261217",
 ]
 
 [tool.pytest.ini_options]
@@ -53,3 +56,35 @@ ignore = [
     "DTZ005",
     "TRY401",
 ]
+
+[tool.mypy]
+python_version = "3.12"
+files = ["app"]
+warn_unused_ignores = true
+ignore_missing_imports = false
+
+[[tool.mypy.overrides]]
+# Legacy modules with existing type errors (45 at the time mypy was added).
+# Remove a module from this list once its errors are fixed.
+module = [
+  "app.services.generation.llm",
+  "app.api.routers.messages",
+  "app.services.tailor",
+  "app.services.jobsearch.pipeline",
+  "app.services.generation.store",
+  "app.services.jobsearch.sources.apify",
+  "app.services.jobsearch.ranking",
+  "app.services.tracker",
+  "app.services.resume",
+  "app.services.jobs",
+  "app.services.jobsearch.profile",
+  "app.infra.config",
+  "app.core.logging",
+  "app.api.routers.config",
+]
+ignore_errors = true
+
+[[tool.mypy.overrides]]
+# pymupdf4llm ships without type stubs.
+module = ["pymupdf4llm", "pymupdf4llm.*"]
+ignore_missing_imports = true
