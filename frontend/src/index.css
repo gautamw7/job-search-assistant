@@ -3,10 +3,59 @@
 @tailwind utilities;
 
 @layer base {
-  /* Tell the webview the page is dark, so native controls (select popups,
-     scrollbars, date pickers) don't fall back to a light system theme. */
+  /* Design tokens (Gemini design output, palette-derived). RGB tuples so
+     Tailwind's <alpha-value> works. Light is the default; .dark overrides. */
   :root {
+    color-scheme: light;
+    --surface-page: 247 252 254;     /* #F7FCFE */
+    --surface-card: 255 255 255;     /* #FFFFFF */
+    --surface-sidebar: 238 249 253;  /* #EEF9FD */
+    --surface-raised: 202 240 248;   /* #CAF0F8 */
+    --border: 196 226 236;
+    --border-strong: 144 224 239;    /* #90E0EF */
+    --text: 3 4 94;                  /* #03045E */
+    --text-muted: 1 58 99;           /* #013A63 */
+    --text-faint: 0 88 133;          /* #005885 */
+    --primary: 0 119 182;            /* #0077B6 */
+    --primary-hover: 0 92 143;       /* #005C8F */
+    --primary-text: 255 255 255;
+    --accent: 0 180 216;             /* #00B4D8 */
+    --focus-ring: 0 180 216;
+    --success: 15 118 110;
+    --warning: 180 83 9;
+    --danger: 185 28 28;
+    --radius-sm: 6px;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+    --radius-xl: 16px;
+    --shadow-sm: 0 1px 2px rgb(3 4 94 / 0.05);
+    --shadow-md: 0 6px 18px rgb(3 4 94 / 0.07);
+    --shadow-lg: 0 18px 40px rgb(3 4 94 / 0.12);
+    --font-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+    --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+  .dark {
     color-scheme: dark;
+    --surface-page: 7 10 58;         /* #070A3A */
+    --surface-card: 13 20 84;        /* #0D1454 */
+    --surface-sidebar: 3 4 94;       /* #03045E */
+    --surface-raised: 20 35 112;     /* #142370 */
+    --border: 34 62 138;
+    --border-strong: 0 119 182;      /* #0077B6 */
+    --text: 230 247 252;             /* #E6F7FC */
+    --text-muted: 144 224 239;       /* #90E0EF */
+    --text-faint: 104 182 206;       /* #68B6CE */
+    --primary: 0 119 182;
+    --primary-hover: 0 180 216;      /* #00B4D8 */
+    --primary-text: 255 255 255;
+    --accent: 0 180 216;
+    --focus-ring: 144 224 239;
+    --success: 45 212 191;
+    --warning: 251 191 36;
+    --danger: 248 113 113;
+    --shadow-sm: 0 1px 2px rgb(2 3 38 / 0.35);
+    --shadow-md: 0 8px 24px rgb(2 3 38 / 0.45);
+    --shadow-lg: 0 22px 48px rgb(2 3 38 / 0.6);
   }
   html,
   body,
@@ -14,7 +63,7 @@
     height: 100%;
   }
   body {
-    @apply bg-[#080b12] text-slate-100;
+    @apply bg-surface-page text-ink;
   }
 }
 
