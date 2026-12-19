@@ -20,7 +20,7 @@ export function TargetTable({ rows, issues, disabled, onRemove, onUpdate }: Prop
             key={row.id}
             className="grid grid-cols-[1.5rem_1fr_auto] items-start gap-x-3 gap-y-2 md:grid-cols-[1.5rem_minmax(0,1.3fr)_minmax(0,1fr)_7.5rem_8.5rem_auto]"
           >
-            <span className="pt-2.5 text-center text-xs font-bold text-slate-600">{n}</span>
+            <span className="pt-2.5 text-center text-xs font-bold text-ink-faint">{n}</span>
 
             <div className="col-start-2 min-w-0">
               <input
@@ -36,17 +36,17 @@ export function TargetTable({ rows, issues, disabled, onRemove, onUpdate }: Prop
                 className={`input ${issue ? "input-error" : ""}`}
               />
               {issue && (
-                <p id={`issue-${row.id}`} role="alert" className="mt-1 text-[11px] text-rose-400">
+                <p id={`issue-${row.id}`} role="alert" className="mt-1 text-[11px] text-status-danger">
                   {issue}
                 </p>
               )}
-              <label className="mt-1.5 inline-flex cursor-pointer items-center gap-1.5 text-[11px] text-slate-500 hover:text-slate-300">
+              <label className="mt-1.5 inline-flex cursor-pointer items-center gap-1.5 text-[11px] text-ink-faint hover:text-ink">
                 <input
                   type="checkbox"
                   checked={!!row.refresh}
                   disabled={disabled}
                   onChange={(e) => onUpdate(row.id, { refresh: e.target.checked })}
-                  className="h-3 w-3 accent-indigo-500"
+                  className="h-3 w-3 accent-primary"
                 />
                 Re-scrape profile (skip cache)
               </label>
@@ -95,7 +95,7 @@ export function TargetTable({ rows, issues, disabled, onRemove, onUpdate }: Prop
               onClick={() => onRemove(row.id)}
               disabled={disabled}
               aria-label={`Remove profile ${n}`}
-              className="btn btn-ghost !px-2.5 hover:!text-rose-400"
+              className="btn btn-ghost !px-2.5 hover:!text-status-danger"
             >
               <Trash2 className="h-4 w-4" aria-hidden />
             </button>

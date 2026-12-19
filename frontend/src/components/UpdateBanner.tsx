@@ -48,13 +48,13 @@ export function UpdateBanner({
   return (
     <div
       role="status"
-      className="fixed bottom-4 right-4 z-40 max-w-sm rounded-xl border border-indigo-500/40 bg-slate-900 p-4 text-sm text-slate-100 shadow-lg"
+      className="fixed bottom-4 right-4 z-40 max-w-sm rounded-xl border border-primary/40 bg-surface-card p-4 text-sm text-ink shadow-lg"
     >
       <p className="font-semibold">Version {update.version} is available</p>
-      <p className="mt-1 text-xs text-slate-400">
+      <p className="mt-1 text-xs text-ink-muted">
         Your work is saved. The app restarts once the update is installed.
       </p>
-      {error && <p className="mt-2 text-xs text-rose-300">{error}</p>}
+      {error && <p className="mt-2 text-xs text-status-danger">{error}</p>}
       <div className="mt-3 flex gap-2">
         <button
           type="button"

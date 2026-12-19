@@ -123,11 +123,11 @@ export function CommandBar({
             setQuery(e.target.value);
             setActive(0);
           }}
-          className="input w-full rounded-none border-0 border-b border-slate-800 bg-transparent px-4 py-3 text-sm"
+          className="input w-full rounded-none border-0 border-b border-border bg-transparent px-4 py-3 text-sm"
         />
         <ul className="max-h-72 overflow-y-auto p-2">
           {matches.length === 0 ? (
-            <li className="px-3 py-2 text-sm text-slate-400">No matches</li>
+            <li className="px-3 py-2 text-sm text-ink-muted">No matches</li>
           ) : (
             matches.map((c, i) => (
               <li key={c.tab}>
@@ -137,8 +137,8 @@ export function CommandBar({
                   onClick={() => run(c.tab)}
                   className={`w-full rounded-lg px-3 py-2 text-left text-sm ${
                     i === active
-                      ? "bg-slate-800 text-white"
-                      : "text-slate-300 hover:bg-slate-800/60"
+                      ? "bg-surface-raised text-white"
+                      : "text-ink hover:bg-surface-raised/60"
                   }`}
                 >
                   {c.label}

@@ -73,21 +73,21 @@ function KeyCard({ service, title, purpose, help, icon, masked, fields, onChange
     <section className="card space-y-4 p-6" aria-label={`${title} API key`}>
       <div className="flex items-start justify-between gap-3">
         <div>
-          <h3 className="flex items-center gap-2 text-sm font-semibold text-slate-100">
+          <h3 className="flex items-center gap-2 text-sm font-semibold text-ink">
             {icon} {title}
           </h3>
-          <p className="mt-1 text-xs text-slate-400">{purpose}</p>
+          <p className="mt-1 text-xs text-ink-muted">{purpose}</p>
         </div>
         <span
-          className={`chip shrink-0 ${masked ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-300" : "border-amber-500/30 bg-amber-500/10 text-amber-300"}`}
+          className={`chip shrink-0 ${masked ? "border-status-success/30 bg-status-success/10 text-status-success" : "border-status-warning/30 bg-status-warning/10 text-status-warning"}`}
         >
           {masked ? "Saved" : "Not set"}
         </span>
       </div>
 
       {masked && (
-        <div className="flex items-center justify-between gap-3 rounded-xl border border-slate-800 bg-slate-950 px-3.5 py-2.5">
-          <code className="truncate text-xs text-slate-300">{masked}</code>
+        <div className="flex items-center justify-between gap-3 rounded-xl border border-border bg-surface-page px-3.5 py-2.5">
+          <code className="truncate text-xs text-ink">{masked}</code>
           <button type="button" className="btn btn-secondary !py-1.5" onClick={check} disabled={checking}>
             {checking ? <Spinner /> : <KeyRound className="h-3.5 w-3.5" aria-hidden />} Check
           </button>
@@ -98,7 +98,7 @@ function KeyCard({ service, title, purpose, help, icon, masked, fields, onChange
         <div className={inputs.length > 1 ? "grid gap-3 sm:grid-cols-2" : ""}>
           {inputs.map((f) => (
             <div key={f.name}>
-              <label htmlFor={`key-${service}-${f.name}`} className={inputs.length > 1 ? "mb-1 block text-[11px] font-medium text-slate-300" : "sr-only"}>
+              <label htmlFor={`key-${service}-${f.name}`} className={inputs.length > 1 ? "mb-1 block text-[11px] font-medium text-ink" : "sr-only"}>
                 {f.label}
               </label>
               <input
@@ -114,7 +114,7 @@ function KeyCard({ service, title, purpose, help, icon, masked, fields, onChange
           ))}
         </div>
         <div className="flex items-center justify-between gap-3">
-          <a href={help.href} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-[11px] text-indigo-400 hover:underline">
+          <a href={help.href} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-[11px] text-primary dark:text-accent hover:underline">
             {help.label} <ExternalLink className="h-3 w-3" aria-hidden />
           </a>
           <button type="submit" className="btn btn-primary" disabled={!complete || saving}>
@@ -127,7 +127,7 @@ function KeyCard({ service, title, purpose, help, icon, masked, fields, onChange
         <p
           role={note.ok ? "status" : "alert"}
           className={`flex items-start gap-2 rounded-xl border p-3 text-xs ${
-            note.ok ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-200" : "border-amber-500/30 bg-amber-500/10 text-amber-100"
+            note.ok ? "border-status-success/30 bg-status-success/10 text-status-success" : "border-status-warning/30 bg-status-warning/10 text-status-warning"
           }`}
         >
           {note.ok ? <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" aria-hidden /> : <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />}
@@ -149,13 +149,13 @@ export function SettingsPage({
     <div className="mx-auto max-w-2xl space-y-6">
       <PageHeader title="Settings" subtitle="API keys are stored in your operating system's secure keyring and never shown again." />
 
-      <h3 className="text-xs font-semibold uppercase tracking-wide text-slate-500">Outreach</h3>
+      <h3 className="text-xs font-semibold uppercase tracking-wide text-ink-faint">Outreach</h3>
       <KeyCard
         service="brightdata"
         title="BrightData"
         purpose="Fetches LinkedIn profile details (name, education, recent posts)."
         help={{ label: "Get a BrightData key", href: "https://brightdata.com/cp/setting/users" }}
-        icon={<ShieldCheck className="h-4 w-4 text-indigo-400" aria-hidden />}
+        icon={<ShieldCheck className="h-4 w-4 text-primary dark:text-accent" aria-hidden />}
         masked={masked.brightdata}
         onChanged={onChanged}
       />
@@ -164,7 +164,7 @@ export function SettingsPage({
         title="Gemini"
         purpose="Writes messages, checks facts and ranks jobs."
         help={{ label: "Get a Gemini key", href: "https://aistudio.google.com/apikey" }}
-        icon={<Sparkles className="h-4 w-4 text-indigo-400" aria-hidden />}
+        icon={<Sparkles className="h-4 w-4 text-primary dark:text-accent" aria-hidden />}
         masked={masked.gemini}
         onChanged={onChanged}
       />

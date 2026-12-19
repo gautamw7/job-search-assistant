@@ -26,35 +26,34 @@ export function Sidebar({
   badges?: Partial<Record<ActiveTab, number>>;
 }) {
   return (
-    <aside className="flex w-16 shrink-0 flex-col justify-between border-r border-slate-800 bg-slate-950/60 p-3 lg:w-60 lg:p-4">
+    <aside className="flex w-16 shrink-0 flex-col justify-between border-r border-border bg-surface-sidebar px-3 py-5 lg:w-60 lg:px-4">
       <div>
-        <div className="mb-4 flex items-center gap-3 border-b border-slate-800/80 px-1 py-3 lg:px-3 lg:py-4">
-          <div className="rounded-xl bg-indigo-600/10 p-2 text-indigo-400">
+        <div className="mb-4 flex items-center gap-2.5 px-1 py-2 lg:px-2">
+          <div className="rounded-md bg-primary/10 p-1.5 text-primary dark:text-accent">
             <Send className="h-5 w-5" aria-hidden />
           </div>
           <div className="hidden lg:block">
-            <h1 className="text-sm font-bold text-slate-100">Cold Open</h1>
-            <p className="text-[10px] text-slate-400">Outreach workspace</p>
+            <h1 className="font-serif text-[22px] leading-none text-ink">Cold Open</h1>
           </div>
         </div>
-        <nav className="space-y-1" aria-label="Main">
+        <nav className="flex flex-col gap-1" aria-label="Main">
           {NAV.map(({ id, label, icon: Icon }) => (
             <button
               key={id}
               onClick={() => onChange(id)}
               title={label}
               aria-current={activeTab === id ? "page" : undefined}
-              className={`relative flex w-full items-center justify-center gap-3 rounded-xl px-3 py-2.5 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 lg:justify-start ${
+              className={`relative flex h-9 w-full items-center justify-center gap-2.5 rounded-md px-3 text-[14px] font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring lg:justify-start ${
                 activeTab === id
-                  ? "bg-indigo-600/10 font-semibold text-indigo-300"
-                  : "text-slate-400 hover:bg-slate-900 hover:text-slate-200"
+                  ? "bg-surface-raised/70 font-semibold text-ink before:absolute before:bottom-1.5 before:left-0 before:top-1.5 before:w-0.5 before:rounded-full before:bg-accent"
+                  : "text-ink-muted hover:bg-surface-raised/40 hover:text-ink"
               }`}
             >
               <Icon className="h-4 w-4 shrink-0" aria-hidden />
               <span className="hidden lg:inline">{label}</span>
               {!!badges?.[id] && (
                 <span
-                  className="absolute right-1 top-1 min-w-[1.1rem] rounded-full bg-amber-500 px-1 text-center text-[10px] font-bold text-slate-950 lg:static lg:ml-auto"
+                  className="absolute right-1 top-1 min-w-[1.1rem] rounded-full bg-status-warning px-1 text-center text-[10px] font-bold text-surface-page lg:static lg:ml-auto"
                   aria-label={`${badges[id]} need attention`}
                 >
                   {badges[id]}
@@ -62,7 +61,7 @@ export function Sidebar({
               )}
               {attention?.includes(id) && (
                 <span
-                  className="absolute right-2 top-2 h-2 w-2 rounded-full bg-amber-400 lg:static lg:ml-auto"
+                  className="absolute right-2 top-2 h-2 w-2 rounded-full bg-status-warning lg:static lg:ml-auto"
                   aria-label="Needs attention"
                 />
               )}
@@ -71,14 +70,14 @@ export function Sidebar({
         </nav>
       </div>
       <div
-        className="flex items-center justify-center gap-2 border-t border-slate-800/80 pt-3 text-[11px] lg:justify-start lg:px-3"
+        className="flex items-center justify-center gap-2 border-t border-border pt-3 text-[12px] lg:justify-start lg:px-2"
         role="status"
       >
         <span
-          className={`h-2 w-2 rounded-full ${online ? "bg-emerald-400" : "bg-rose-500 animate-pulse"}`}
+          className={`h-2 w-2 rounded-full ${online ? "bg-status-success" : "animate-pulse bg-status-danger"}`}
           aria-hidden
         />
-        <span className={`hidden lg:inline ${online ? "text-slate-500" : "text-rose-400"}`}>
+        <span className={`hidden lg:inline ${online ? "text-ink-faint" : "text-status-danger"}`}>
           {online ? "Backend connected" : "Backend offline"}
         </span>
       </div>

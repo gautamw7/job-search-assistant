@@ -34,11 +34,11 @@ const STATUS_LABEL: Record<ContactStatus, string> = {
   closed: "Closed",
 };
 const STATUS_STYLE: Record<ContactStatus, string> = {
-  drafted: "border-slate-700 bg-slate-800/60 text-slate-300",
-  sent: "border-sky-500/30 bg-sky-500/10 text-sky-300",
-  replied: "border-emerald-500/30 bg-emerald-500/10 text-emerald-300",
-  interviewing: "border-violet-500/30 bg-violet-500/10 text-violet-300",
-  closed: "border-slate-700 bg-slate-900 text-slate-500",
+  drafted: "border-border bg-surface-raised/60 text-ink",
+  sent: "border-accent/30 bg-accent/10 text-accent",
+  replied: "border-status-success/30 bg-status-success/10 text-status-success",
+  interviewing: "border-primary/30 bg-primary/10 text-primary",
+  closed: "border-border bg-surface-card text-ink-faint",
 };
 type Filter = ContactStatus | "all" | "due";
 type SortKey = "date-desc" | "date-asc" | "name-asc" | "name-desc";
@@ -208,7 +208,7 @@ export function TrackerPage({
               role="tab"
               aria-selected={filter === f.id}
               onClick={() => setFilter(f.id)}
-              className={`btn !py-1.5 ${filter === f.id ? "btn-primary" : "btn-ghost"} ${f.id === "due" && counts.due ? "!border-amber-500/50" : ""}`}
+              className={`btn !py-1.5 ${filter === f.id ? "btn-primary" : "btn-ghost"} ${f.id === "due" && counts.due ? "!border-status-warning/50" : ""}`}
             >
               {f.id === "due" && (
                 <BellRing className="h-3.5 w-3.5" aria-hidden />
@@ -222,7 +222,7 @@ export function TrackerPage({
         </div>
         <div className="relative min-w-[16rem] flex-1 sm:max-w-sm">
           <Search
-            className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500"
+            className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-faint"
             aria-hidden
           />
           <input
@@ -237,14 +237,14 @@ export function TrackerPage({
             <button
               type="button"
               onClick={() => setQuery("")}
-              className="absolute right-2 top-1/2 -translate-y-1/2 rounded p-1 text-slate-500 hover:text-slate-200"
+              className="absolute right-2 top-1/2 -translate-y-1/2 rounded p-1 text-ink-faint hover:text-ink"
               aria-label="Clear search"
             >
               <X className="h-3.5 w-3.5" aria-hidden />
             </button>
           )}
         </div>
-        <label className="flex items-center gap-2 text-xs text-slate-400">
+        <label className="flex items-center gap-2 text-xs text-ink-muted">
           Sort by
           <select
             aria-label="Sort contacts"
@@ -356,7 +356,7 @@ function ContactRow({
 
   return (
     <li
-      className={`card overflow-hidden ${c.followup_due ? "!border-amber-500/40" : ""}`}
+      className={`card overflow-hidden ${c.followup_due ? "!border-status-warning/40" : ""}`}
     >
       <div className="flex flex-wrap items-start gap-3 p-4">
         <Avatar text={initials(name)} />
@@ -366,21 +366,21 @@ function ContactRow({
               href={c.linkedin_url}
               target="_blank"
               rel="noreferrer"
-              className="truncate text-sm font-semibold text-slate-100 hover:underline"
+              className="truncate text-sm font-semibold text-ink hover:underline"
             >
               {name}
             </a>
-            <ExternalLink className="h-3 w-3 text-slate-500" aria-hidden />
+            <ExternalLink className="h-3 w-3 text-ink-faint" aria-hidden />
             {c.followup_due && (
-              <span className="chip border-amber-500/40 bg-amber-500/10 text-amber-200">
+              <span className="chip border-status-warning/40 bg-status-warning/10 text-status-warning">
                 <BellRing className="h-3 w-3" aria-hidden /> Follow-up due
               </span>
             )}
           </div>
           {headline && (
-            <p className="truncate text-xs text-slate-400">{headline}</p>
+            <p className="truncate text-xs text-ink-muted">{headline}</p>
           )}
-          <p className="mt-1 text-[11px] text-slate-500">{contactLine}</p>
+          <p className="mt-1 text-[11px] text-ink-faint">{contactLine}</p>
         </div>
         <label className="sr-only" htmlFor={`status-${c.linkedin_url}`}>
           Status for {name}
@@ -403,7 +403,7 @@ function ContactRow({
         </select>
       </div>
 
-      <div className="space-y-3 border-t border-slate-800 bg-slate-900/30 p-4">
+      <div className="space-y-3 border-t border-border bg-surface-card/30 p-4">
         {/* Notes come first: Tab from the name/status goes straight here. */}
         <textarea
           rows={2}
@@ -417,7 +417,7 @@ function ContactRow({
           className="input"
         />
         <div>
-          <div className="mb-1.5 flex items-center justify-between text-[11px] text-slate-500">
+          <div className="mb-1.5 flex items-center justify-between text-[11px] text-ink-faint">
             <span>
               {c.latest_kind === "followup" ? "Latest follow-up" : "Message"}
             </span>
@@ -429,7 +429,7 @@ function ContactRow({
               className="btn btn-ghost !px-2 !py-1"
             />
           </div>
-          <p className="line-clamp-3 whitespace-pre-wrap text-xs leading-relaxed text-slate-300">
+          <p className="line-clamp-3 whitespace-pre-wrap text-xs leading-relaxed text-ink">
             {c.latest_message}
           </p>
         </div>
@@ -458,7 +458,7 @@ function ContactRow({
         </div>
 
         {showFollowup && (
-          <div className="space-y-3 rounded-xl border border-slate-800 bg-slate-950/60 p-3">
+          <div className="space-y-3 rounded-xl border border-border bg-surface-page/60 p-3">
             <div className="flex gap-2">
               <input
                 type="text"
@@ -485,7 +485,7 @@ function ContactRow({
             {draft && (
               <>
                 <FactCheckNotice check={draft.fact_check} />
-                <p className="whitespace-pre-wrap rounded-xl border border-slate-800 bg-slate-950 p-3 text-sm leading-relaxed text-slate-100">
+                <p className="whitespace-pre-wrap rounded-xl border border-border bg-surface-page p-3 text-sm leading-relaxed text-ink">
                   {draft.generated_message}
                 </p>
                 <div className="flex justify-end gap-2">

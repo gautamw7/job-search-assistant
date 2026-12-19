@@ -59,7 +59,7 @@ export function StructuredResumePanel({ hasResume }: { hasResume: boolean }) {
 
   if (state === undefined) {
     return (
-      <section className="card flex items-center gap-2 p-5 text-xs text-slate-400">
+      <section className="card flex items-center gap-2 p-5 text-xs text-ink-muted">
         <Spinner /> Loading structured resume…
       </section>
     );
@@ -69,16 +69,16 @@ export function StructuredResumePanel({ hasResume }: { hasResume: boolean }) {
     <section className="card space-y-4 p-5" aria-label="Structured resume">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h3 className="flex items-center gap-2 text-sm font-semibold text-slate-100">
-            <ListChecks className="h-4 w-4 text-indigo-400" aria-hidden /> Structured resume
+          <h3 className="flex items-center gap-2 text-sm font-semibold text-ink">
+            <ListChecks className="h-4 w-4 text-primary dark:text-accent" aria-hidden /> Structured resume
             {state?.confirmed && !draft && (
-              <span className="chip border-emerald-500/30 bg-emerald-500/10 text-emerald-300">
+              <span className="chip border-status-success/30 bg-status-success/10 text-status-success">
                 <CheckCircle2 className="h-3 w-3" aria-hidden /> Confirmed
               </span>
             )}
-            {state && !state.confirmed && <span className="chip border-amber-500/30 bg-amber-500/10 text-amber-300">Needs review</span>}
+            {state && !state.confirmed && <span className="chip border-status-warning/30 bg-status-warning/10 text-status-warning">Needs review</span>}
           </h3>
-          <p className="mt-1 max-w-xl text-xs text-slate-400">
+          <p className="mt-1 max-w-xl text-xs text-ink-muted">
             A clean, sectioned copy of your resume. Job matching and tailored resumes use this, so check it once. Tailoring can only
             reorder and reword what's here, never add to it.
           </p>
@@ -108,7 +108,7 @@ export function StructuredResumePanel({ hasResume }: { hasResume: boolean }) {
       </div>
 
       {state?.stale && (
-        <div role="alert" className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-amber-500/30 bg-amber-500/10 p-3 text-xs text-amber-100">
+        <div role="alert" className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-status-warning/30 bg-status-warning/10 p-3 text-xs text-status-warning">
           <span className="flex items-center gap-2">
             <AlertTriangle className="h-4 w-4" aria-hidden /> Your resume changed since this was built.
           </span>
@@ -119,7 +119,7 @@ export function StructuredResumePanel({ hasResume }: { hasResume: boolean }) {
       )}
 
       {busy === "convert" && (
-        <p className="flex items-center gap-2 text-xs text-slate-400" role="status">
+        <p className="flex items-center gap-2 text-xs text-ink-muted" role="status">
           <Spinner /> Reading your resume… this takes 10–30 seconds.
         </p>
       )}
@@ -134,15 +134,15 @@ export function StructuredResumePanel({ hasResume }: { hasResume: boolean }) {
             ["Education", state.resume.education.length],
             ["Skills", state.resume.skills.reduce((n, s) => n + s.items.length, 0)],
           ].map(([k, v]) => (
-            <div key={String(k)} className="rounded-xl border border-slate-800 bg-slate-950 p-3">
-              <dt className="text-slate-500">{k}</dt>
-              <dd className="text-lg font-bold text-slate-100">{v}</dd>
+            <div key={String(k)} className="rounded-xl border border-border bg-surface-page p-3">
+              <dt className="text-ink-faint">{k}</dt>
+              <dd className="text-lg font-bold text-ink">{v}</dd>
             </div>
           ))}
-          <p className="text-[11px] text-slate-500 sm:col-span-4">Updated {timeAgo(state.updated_at.replace("T", " "))}</p>
+          <p className="text-[11px] text-ink-faint sm:col-span-4">Updated {timeAgo(state.updated_at.replace("T", " "))}</p>
         </dl>
       ) : (
-        !hasResume && <p className="text-xs text-slate-500">Upload a resume PDF first.</p>
+        !hasResume && <p className="text-xs text-ink-faint">Upload a resume PDF first.</p>
       )}
     </section>
   );

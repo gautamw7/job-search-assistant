@@ -37,7 +37,7 @@ export function JobsPage({ jobs: j, onOpenTab, onOutreach }: Props) {
 
   if (!j.meta || j.profile === undefined) {
     return (
-      <div className="flex items-center justify-center gap-2 py-20 text-sm text-slate-400">
+      <div className="flex items-center justify-center gap-2 py-20 text-sm text-ink-muted">
         <Spinner /> Loading job search…
       </div>
     );
@@ -72,15 +72,15 @@ export function JobsPage({ jobs: j, onOpenTab, onOutreach }: Props) {
         {header}
         {!j.profile ? (
           <section className="card space-y-4 p-6">
-            <h3 className="flex items-center gap-2 text-sm font-semibold text-slate-100">
-              <Sparkles className="h-4 w-4 text-indigo-400" aria-hidden /> Set up your job search
+            <h3 className="flex items-center gap-2 text-sm font-semibold text-ink">
+              <Sparkles className="h-4 w-4 text-primary dark:text-accent" aria-hidden /> Set up your job search
             </h3>
-            <p className="text-xs text-slate-400">
+            <p className="text-xs text-ink-muted">
               We'll read your resume and suggest titles, seniority, skills and countries. Tell us your ambitions first so the suggestion fits
               where you want to go, not only where you've been.
             </p>
             <label className="block space-y-1">
-              <span className="text-[11px] font-medium text-slate-300">Your ambitions (optional)</span>
+              <span className="text-[11px] font-medium text-ink">Your ambitions (optional)</span>
               <textarea
                 rows={3}
                 className="input"
@@ -144,13 +144,13 @@ export function JobsPage({ jobs: j, onOpenTab, onOutreach }: Props) {
       />
 
       {j.profile?.stale && (
-        <div role="alert" className="rounded-xl border border-amber-500/30 bg-amber-500/10 p-3 text-xs text-amber-100">
+        <div role="alert" className="rounded-xl border border-status-warning/30 bg-status-warning/10 p-3 text-xs text-status-warning">
           Your resume changed since this profile was made. Review the search profile so matches stay accurate.
         </div>
       )}
 
       {noSources && (
-        <div role="alert" className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-amber-500/30 bg-amber-500/10 p-4 text-xs text-amber-100">
+        <div role="alert" className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-status-warning/30 bg-status-warning/10 p-4 text-xs text-status-warning">
           <span>Add an Apify token to search for jobs.</span>
           <button className="btn btn-secondary" onClick={() => onOpenTab("config")}>
             Open Settings
@@ -161,18 +161,18 @@ export function JobsPage({ jobs: j, onOpenTab, onOutreach }: Props) {
       {run && (running || run.notices.length > 0 || run.status === "failed") && (
         <section className="card space-y-2 p-4 text-xs" aria-live="polite">
           {running && (
-            <p className="flex items-center gap-2 font-medium text-slate-200">
-              <Spinner /> {STAGE_LABEL[run.stage] ?? run.stage}… <span className="font-normal text-slate-500">{run.message}</span>
+            <p className="flex items-center gap-2 font-medium text-ink">
+              <Spinner /> {STAGE_LABEL[run.stage] ?? run.stage}… <span className="font-normal text-ink-faint">{run.message}</span>
             </p>
           )}
-          {run.status === "failed" && <p className="text-rose-300">Search failed: {run.error}</p>}
+          {run.status === "failed" && <p className="text-status-danger">Search failed: {run.error}</p>}
           {run.notices.map((n) => (
-            <p key={n} className="text-amber-200">
+            <p key={n} className="text-status-warning">
               • {n}
             </p>
           ))}
           {usage && !running && (
-            <p className="text-slate-500">
+            <p className="text-ink-faint">
               Last search: {usage.apify_results ?? 0} LinkedIn jobs · {usage.gemini_calls} AI calls ·{" "}
               {formatCost(usage.estimated_cost, usage.free_tier_assumed)}
             </p>
@@ -196,16 +196,16 @@ export function JobsPage({ jobs: j, onOpenTab, onOutreach }: Props) {
             </option>
           ))}
         </select>
-        <label className="flex cursor-pointer items-center gap-1.5 text-xs text-slate-300">
-          <input type="checkbox" className="h-3.5 w-3.5 accent-indigo-500" checked={j.filters.startupOnly} onChange={(e) => j.setFilters((f) => ({ ...f, startupOnly: e.target.checked }))} />
+        <label className="flex cursor-pointer items-center gap-1.5 text-xs text-ink">
+          <input type="checkbox" className="h-3.5 w-3.5 accent-primary" checked={j.filters.startupOnly} onChange={(e) => j.setFilters((f) => ({ ...f, startupOnly: e.target.checked }))} />
           Startups only
         </label>
-        <label className="flex cursor-pointer items-center gap-1.5 text-xs text-slate-300">
-          <input type="checkbox" className="h-3.5 w-3.5 accent-indigo-500" checked={j.filters.hideGerman} onChange={(e) => j.setFilters((f) => ({ ...f, hideGerman: e.target.checked }))} />
+        <label className="flex cursor-pointer items-center gap-1.5 text-xs text-ink">
+          <input type="checkbox" className="h-3.5 w-3.5 accent-primary" checked={j.filters.hideGerman} onChange={(e) => j.setFilters((f) => ({ ...f, hideGerman: e.target.checked }))} />
           Hide German-required
         </label>
-        <label className="flex cursor-pointer items-center gap-1.5 text-xs text-slate-300">
-          <input type="checkbox" className="h-3.5 w-3.5 accent-indigo-500" checked={j.filters.hideAbove} onChange={(e) => j.setFilters((f) => ({ ...f, hideAbove: e.target.checked }))} />
+        <label className="flex cursor-pointer items-center gap-1.5 text-xs text-ink">
+          <input type="checkbox" className="h-3.5 w-3.5 accent-primary" checked={j.filters.hideAbove} onChange={(e) => j.setFilters((f) => ({ ...f, hideAbove: e.target.checked }))} />
           Hide jobs above my level
         </label>
         {j.loadingJobs && <Spinner />}

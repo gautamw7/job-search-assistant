@@ -79,9 +79,9 @@ export function ResumePage({ markdown, onChanged }: Props) {
 
       {pdfUrl && (
         <section className="card space-y-3 p-4" aria-label="Uploaded resume PDF">
-          <h3 className="text-sm font-semibold text-slate-200">Your uploaded PDF</h3>
-          <object data={pdfUrl} type="application/pdf" className="h-[70vh] w-full rounded-xl border border-slate-800 bg-white" aria-label="Resume PDF preview">
-            <p className="p-4 text-xs text-slate-600">This window can't preview PDFs here. Use "Replace PDF" to upload a different file.</p>
+          <h3 className="text-sm font-semibold text-ink">Your uploaded PDF</h3>
+          <object data={pdfUrl} type="application/pdf" className="h-[70vh] w-full rounded-xl border border-border bg-white" aria-label="Resume PDF preview">
+            <p className="p-4 text-xs text-ink-faint">This window can't preview PDFs here. Use "Replace PDF" to upload a different file.</p>
           </object>
         </section>
       )}

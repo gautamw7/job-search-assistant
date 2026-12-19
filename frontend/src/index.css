@@ -64,29 +64,6 @@
     --font-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
     --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   }
-  .dark {
-    color-scheme: dark;
-    --surface-page: 7 10 58;         /* #070A3A */
-    --surface-card: 13 20 84;        /* #0D1454 */
-    --surface-sidebar: 3 4 94;       /* #03045E */
-    --surface-raised: 20 35 112;     /* #142370 */
-    --border: 34 62 138;
-    --border-strong: 0 119 182;      /* #0077B6 */
-    --text: 230 247 252;             /* #E6F7FC */
-    --text-muted: 144 224 239;       /* #90E0EF */
-    --text-faint: 104 182 206;       /* #68B6CE */
-    --primary: 0 119 182;
-    --primary-hover: 0 180 216;      /* #00B4D8 */
-    --primary-text: 255 255 255;
-    --accent: 0 180 216;
-    --focus-ring: 144 224 239;
-    --success: 45 212 191;
-    --warning: 251 191 36;
-    --danger: 248 113 113;
-    --shadow-sm: 0 1px 2px rgb(2 3 38 / 0.35);
-    --shadow-md: 0 8px 24px rgb(2 3 38 / 0.45);
-    --shadow-lg: 0 22px 48px rgb(2 3 38 / 0.6);
-  }
   html,
   body,
   #root {
@@ -186,6 +163,32 @@
   .chip {
     @apply inline-flex items-center gap-1.5 rounded-full border border-border bg-surface-raised/70 px-2.5 py-0.5 text-[12px] font-medium text-ink-muted;
   }
+}
+
+
+/* Dark theme tokens: top-level so Tailwind keeps them (inside @layer base they were dropped). */
+:root.dark {
+  color-scheme: dark;
+  --surface-page: 7 10 58;         /* #070A3A */
+  --surface-card: 13 20 84;        /* #0D1454 */
+  --surface-sidebar: 3 4 94;       /* #03045E */
+  --surface-raised: 20 35 112;     /* #142370 */
+  --border: 34 62 138;
+  --border-strong: 0 119 182;      /* #0077B6 */
+  --text: 230 247 252;             /* #E6F7FC */
+  --text-muted: 144 224 239;       /* #90E0EF */
+  --text-faint: 104 182 206;       /* #68B6CE */
+  --primary: 0 119 182;
+  --primary-hover: 0 180 216;      /* #00B4D8 */
+  --primary-text: 255 255 255;
+  --accent: 0 180 216;
+  --focus-ring: 144 224 239;
+  --success: 45 212 191;
+  --warning: 251 191 36;
+  --danger: 248 113 113;
+  --shadow-sm: 0 1px 2px rgb(2 3 38 / 0.35);
+  --shadow-md: 0 8px 24px rgb(2 3 38 / 0.45);
+  --shadow-lg: 0 22px 48px rgb(2 3 38 / 0.6);
 }
 
 /* Custom scrollbars */

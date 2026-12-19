@@ -51,7 +51,7 @@ export function StylePage({ saved, source, copiedKey, onCopy, onSaved }: Props) 
         actions={
           <span
             className={`chip ${
-              source === "default" ? "border-amber-500/30 bg-amber-500/10 text-amber-300" : "border-emerald-500/30 bg-emerald-500/10 text-emerald-300"
+              source === "default" ? "border-status-warning/30 bg-status-warning/10 text-status-warning" : "border-status-success/30 bg-status-success/10 text-status-success"
             }`}
           >
             {source === "default" ? "Using default style" : "Custom style"}
@@ -61,7 +61,7 @@ export function StylePage({ saved, source, copiedKey, onCopy, onSaved }: Props) 
 
       {prompt.prompt && (
         <div className="card flex flex-wrap items-center justify-between gap-3 p-4">
-          <p className="max-w-lg text-xs text-slate-400">
+          <p className="max-w-lg text-xs text-ink-muted">
             Not sure how to describe your style? Paste this prompt into an AI assistant that knows you, then paste its answer below.
           </p>
           <CopyButton text={prompt.prompt} id="style-prompt" copiedKey={copiedKey} onCopy={onCopy} label="Copy analyst prompt" className="btn btn-primary" />
@@ -69,7 +69,7 @@ export function StylePage({ saved, source, copiedKey, onCopy, onSaved }: Props) 
       )}
 
       <form onSubmit={save} className="card space-y-3 p-5">
-        <label htmlFor="style-text" className="text-xs font-medium text-slate-300">
+        <label htmlFor="style-text" className="text-xs font-medium text-ink">
           Your style guide
         </label>
         <textarea
@@ -81,7 +81,7 @@ export function StylePage({ saved, source, copiedKey, onCopy, onSaved }: Props) 
           placeholder={"- Greeting: Hey [Name],\n- Tone: warm but direct\n- Keep it under 100 words"}
         />
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <span className={`text-[11px] ${tooLong ? "text-rose-400" : "text-slate-500"}`}>
+          <span className={`text-[11px] ${tooLong ? "text-status-danger" : "text-ink-faint"}`}>
             {text.length.toLocaleString()} / {MAX_CHARS.toLocaleString()} characters
           </span>
           <div className="flex items-center gap-2">

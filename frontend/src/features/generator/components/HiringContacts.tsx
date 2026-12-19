@@ -66,21 +66,21 @@ export function HiringContacts({ url, onAddProfiles }: Props) {
     }
   };
 
-  if (error) return <p className="text-xs text-rose-300">{error}</p>;
+  if (error) return <p className="text-xs text-status-danger">{error}</p>;
   if (!contacts) {
     return (
-      <p className="flex items-center gap-2 text-xs text-slate-400">
+      <p className="flex items-center gap-2 text-xs text-ink-muted">
         <Spinner /> Loading related people…
       </p>
     );
   }
-  if (!contacts.length) return <p className="text-xs text-slate-500">LinkedIn didn't list any related people for this profile.</p>;
+  if (!contacts.length) return <p className="text-xs text-ink-faint">LinkedIn didn't list any related people for this profile.</p>;
 
   return (
     <div className="space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <p className="text-xs font-semibold text-slate-200">
-          People also viewed ({contacts.length}){hiring.length > 0 && <span className="text-emerald-300"> · {hiring.length} hiring</span>}
+        <p className="text-xs font-semibold text-ink">
+          People also viewed ({contacts.length}){hiring.length > 0 && <span className="text-status-success"> · {hiring.length} hiring</span>}
         </p>
         <div className="flex gap-2">
           <button type="button" className="btn btn-secondary !py-1.5" onClick={check} disabled={checking || !unchecked.length}>
@@ -97,39 +97,39 @@ export function HiringContacts({ url, onAddProfiles }: Props) {
           </button>
         </div>
       </div>
-      <p className="text-[11px] text-slate-500">
+      <p className="text-[11px] text-ink-faint">
         Bio hints are free. Checking scrapes each selected person once (one BrightData profile each), in a single request.
       </p>
       <ul className="max-h-72 space-y-1.5 overflow-y-auto pr-1">
         {contacts.map((c) => (
           <li key={c.linkedin_url}>
-            <label className="flex cursor-pointer items-start gap-3 rounded-lg border border-slate-800 bg-slate-900/60 p-2.5 hover:border-slate-700">
+            <label className="flex cursor-pointer items-start gap-3 rounded-lg border border-border bg-surface-card/60 p-2.5 hover:border-border">
               <input
                 type="checkbox"
                 checked={selected.has(c.linkedin_url)}
                 onChange={() => toggle(c.linkedin_url)}
-                className="mt-0.5 h-3.5 w-3.5 accent-indigo-500"
+                className="mt-0.5 h-3.5 w-3.5 accent-primary"
                 aria-label={`Select ${c.name}`}
               />
               <div className="min-w-0 flex-1">
                 <div className="flex flex-wrap items-center gap-1.5">
-                  <a href={c.linkedin_url} target="_blank" rel="noreferrer" className="text-xs font-medium text-slate-100 hover:underline">
+                  <a href={c.linkedin_url} target="_blank" rel="noreferrer" className="text-xs font-medium text-ink hover:underline">
                     {c.name || c.linkedin_url}
                   </a>
                   {(c.hiring_posts ?? 0) > 0 && (
-                    <span className="chip border-emerald-500/30 bg-emerald-500/10 text-emerald-300">
+                    <span className="chip border-status-success/30 bg-status-success/10 text-status-success">
                       <Briefcase className="h-3 w-3" aria-hidden /> {c.hiring_posts} hiring post{c.hiring_posts === 1 ? "" : "s"}
                     </span>
                   )}
-                  {c.checked && !c.hiring_posts && <span className="chip border-slate-700 text-slate-500">no hiring posts</span>}
+                  {c.checked && !c.hiring_posts && <span className="chip border-border text-ink-faint">no hiring posts</span>}
                   {c.signals.map((s) => (
-                    <span key={s} className="chip border-amber-500/30 bg-amber-500/10 text-amber-200">
+                    <span key={s} className="chip border-status-warning/30 bg-status-warning/10 text-status-warning">
                       {s}
                     </span>
                   ))}
                 </div>
-                {c.headline && <p className="truncate text-[11px] text-slate-400">{c.headline}</p>}
-                {c.latest_hiring_post && <p className="mt-1 line-clamp-2 text-[11px] text-emerald-200/80">“{c.latest_hiring_post}”</p>}
+                {c.headline && <p className="truncate text-[11px] text-ink-muted">{c.headline}</p>}
+                {c.latest_hiring_post && <p className="mt-1 line-clamp-2 text-[11px] text-status-success/80">“{c.latest_hiring_post}”</p>}
               </div>
             </label>
           </li>

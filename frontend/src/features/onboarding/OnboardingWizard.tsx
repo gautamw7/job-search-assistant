@@ -67,22 +67,22 @@ export function OnboardingWizard({ needsResume, copiedKey, onCopy, onRefresh, on
   };
 
   return (
-    <div className="flex h-full w-full overflow-y-auto bg-[#080b12] p-6">
+    <div className="flex h-full w-full overflow-y-auto bg-surface-page p-6">
       {/* m-auto centers when there is room and scrolls (instead of clipping) when there is not. */}
-      <div className="card m-auto w-full max-w-xl space-y-6 !bg-slate-900/90 p-8 backdrop-blur-xl">
-        <header className="flex items-center justify-between border-b border-slate-800 pb-4">
+      <div className="card m-auto w-full max-w-xl space-y-6 !bg-surface-card/90 p-8 backdrop-blur-xl">
+        <header className="flex items-center justify-between border-b border-border pb-4">
           <div className="flex items-center gap-3">
-            <div className="rounded-xl bg-indigo-500/10 p-2.5 text-indigo-400">
+            <div className="rounded-xl bg-primary/10 p-2.5 text-primary dark:text-accent">
               <Sparkles className="h-6 w-6" aria-hidden />
             </div>
             <div>
-              <h1 className="text-lg font-bold text-slate-100">Welcome to Cold Open</h1>
-              <p className="text-xs text-slate-400">Two quick steps and you're ready to write.</p>
+              <h1 className="text-lg font-bold text-ink">Welcome to Cold Open</h1>
+              <p className="text-xs text-ink-muted">Two quick steps and you're ready to write.</p>
             </div>
           </div>
           <ol className="flex gap-1.5" aria-label={`Step ${step} of 2`}>
             {[1, 2].map((n) => (
-              <li key={n} className={`h-2 w-8 rounded-full ${n <= step ? "bg-indigo-500" : "bg-slate-700"}`} />
+              <li key={n} className={`h-2 w-8 rounded-full ${n <= step ? "bg-primary" : "bg-surface-raised"}`} />
             ))}
           </ol>
         </header>
@@ -90,8 +90,8 @@ export function OnboardingWizard({ needsResume, copiedKey, onCopy, onRefresh, on
         {step === 1 ? (
           <form onSubmit={uploadResume} className="space-y-5">
             <div>
-              <h2 className="text-sm font-semibold text-slate-200">1. Upload your resume (PDF)</h2>
-              <p className="mt-1 text-xs text-slate-400">It's converted to text and used to personalize every message.</p>
+              <h2 className="text-sm font-semibold text-ink">1. Upload your resume (PDF)</h2>
+              <p className="mt-1 text-xs text-ink-muted">It's converted to text and used to personalize every message.</p>
             </div>
             <div
               onDragOver={(e) => {
@@ -105,11 +105,11 @@ export function OnboardingWizard({ needsResume, copiedKey, onCopy, onRefresh, on
                 pick(e.dataTransfer.files[0]);
               }}
               className={`flex flex-col items-center justify-center rounded-xl border-2 border-dashed p-8 transition-colors ${
-                dragging ? "border-indigo-400 bg-indigo-500/10" : "border-slate-700 bg-slate-950/50"
+                dragging ? "border-primary bg-primary/10" : "border-border bg-surface-page/50"
               }`}
             >
-              {file ? <FileText className="mb-3 h-9 w-9 text-emerald-400" aria-hidden /> : <Upload className="mb-3 h-9 w-9 text-indigo-400" aria-hidden />}
-              <p className="text-sm font-medium text-slate-200">{file ? file.name : "Drag your PDF here"}</p>
+              {file ? <FileText className="mb-3 h-9 w-9 text-status-success" aria-hidden /> : <Upload className="mb-3 h-9 w-9 text-primary dark:text-accent" aria-hidden />}
+              <p className="text-sm font-medium text-ink">{file ? file.name : "Drag your PDF here"}</p>
               <button type="button" className="btn btn-secondary mt-3" onClick={() => fileRef.current?.click()}>
                 {file ? "Choose a different file" : "Browse files"}
               </button>
@@ -125,14 +125,14 @@ export function OnboardingWizard({ needsResume, copiedKey, onCopy, onRefresh, on
         ) : (
           <form onSubmit={saveStyle} className="space-y-5">
             <div>
-              <h2 className="text-sm font-semibold text-slate-200">2. Describe how you write</h2>
-              <p className="mt-1 text-xs text-slate-400">
+              <h2 className="text-sm font-semibold text-ink">2. Describe how you write</h2>
+              <p className="mt-1 text-xs text-ink-muted">
                 Greeting, tone, how direct you are, length. You can also skip this and use a sensible default.
               </p>
             </div>
             {prompt && (
-              <div className="flex items-center justify-between gap-3 rounded-xl border border-slate-800 bg-slate-950/60 p-3">
-                <span className="text-xs text-slate-400">Let an AI that knows you draft it:</span>
+              <div className="flex items-center justify-between gap-3 rounded-xl border border-border bg-surface-page/60 p-3">
+                <span className="text-xs text-ink-muted">Let an AI that knows you draft it:</span>
                 <CopyButton text={prompt} id="onboarding-prompt" copiedKey={copiedKey} onCopy={onCopy} label="Copy prompt" className="btn btn-primary" />
               </div>
             )}
@@ -162,7 +162,7 @@ export function OnboardingWizard({ needsResume, copiedKey, onCopy, onRefresh, on
 
 function ErrorBox({ title, text }: { title: string; text: string }) {
   return (
-    <div role="alert" className="flex items-start gap-2.5 rounded-xl border border-rose-500/30 bg-rose-500/10 p-4 text-xs text-rose-200">
+    <div role="alert" className="flex items-start gap-2.5 rounded-xl border border-status-danger/30 bg-status-danger/10 p-4 text-xs text-status-danger">
       <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
       <div>
         <span className="mb-0.5 block font-semibold">{title}</span>

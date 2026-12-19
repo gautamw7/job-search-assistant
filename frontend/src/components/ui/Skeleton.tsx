@@ -28,7 +28,7 @@ export function Skeleton({
     <div
       aria-busy="true"
       aria-label="Loading"
-      className={`bg-slate-700/40 ${SHAPE[variant]} ${pulse} ${className}`.trim()}
+      className={`bg-surface-raised/40 ${SHAPE[variant]} ${pulse} ${className}`.trim()}
     />
   );
 }
