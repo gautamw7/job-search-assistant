@@ -1,4 +1,5 @@
 import { AlertCircle, ArrowRight, FileText, Sparkles, Upload } from "lucide-react";
+import { BrandMark } from "../../components/ui/BrandMark";
 import { useEffect, useRef, useState } from "react";
 import { api } from "../../api";
 import { CopyButton, Spinner } from "../../components/ui";
@@ -72,8 +73,8 @@ export function OnboardingWizard({ needsResume, copiedKey, onCopy, onRefresh, on
       <div className="card m-auto w-full max-w-xl space-y-6 !bg-surface-card/90 p-8 backdrop-blur-xl">
         <header className="flex items-center justify-between border-b border-border pb-4">
           <div className="flex items-center gap-3">
-            <div className="rounded-xl bg-primary/10 p-2.5 text-primary dark:text-accent">
-              <Sparkles className="h-6 w-6" aria-hidden />
+            <div className="flex h-10 items-center text-black dark:text-ink">
+              <BrandMark className="h-5 w-auto" />
             </div>
             <div>
               <h1 className="text-lg font-bold text-ink">Welcome to Cold Open</h1>
