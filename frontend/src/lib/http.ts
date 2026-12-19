@@ -39,6 +39,17 @@ export function configureBackend(): Promise<void> {
   return configured;
 }
 
+// Every request waits until the desktop shell has given us the backend address and token,
+// so a page that fetches on mount cannot call the wrong address.
+http.interceptors.request.use(async (config) => {
+  await configureBackend();
+  // The request config was merged with the old defaults before this ran, so copy the new ones in.
+  config.baseURL = http.defaults.baseURL;
+  const token = http.defaults.headers.common["X-API-Token"];
+  if (token) config.headers.set("X-API-Token", String(token));
+  return config;
+});
+
 /** Turn any thrown value (axios, FastAPI 422 lists, plain Error) into one readable line. */
 export function errorMessage(err: unknown, fallback = "Something went wrong."): string {
   const e = err as {
