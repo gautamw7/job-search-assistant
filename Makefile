@@ -24,7 +24,8 @@ format:
 check:
 	uv run ruff check .
 	uv run ruff format --check .
-	uv run pytest -v
+	uv run mypy
+	uv run pytest -v --cov=app --cov-fail-under=85
 
 run:
 	uv run uvicorn app.api.main:app --reload --host 127.0.0.1 --port 8000
