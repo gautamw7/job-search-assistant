@@ -23,10 +23,10 @@ export function UsageConsentToggle() {
 
   return (
     <section className="card space-y-2 p-6" aria-label="Usage tracking">
-      <label className="flex items-start gap-3 text-sm text-slate-200">
+      <label className="flex items-start gap-3 text-sm text-ink">
         <input
           type="checkbox"
-          className="mt-1"
+          className="mt-1 accent-primary"
           checked={enabled === true}
           disabled={enabled === null}
           onChange={(e) => change(e.target.checked)}
@@ -36,7 +36,7 @@ export function UsageConsentToggle() {
           are recorded, never your text, names or links.
         </span>
       </label>
-      {error && <p role="alert" className="text-xs text-rose-400">{error}</p>}
+      {error && <p role="alert" className="text-xs text-status-danger">{error}</p>}
     </section>
   );
 }
