@@ -33,7 +33,6 @@ import type {
   ProfileCard,
   ProfileDetails,
 } from "../../../types";
-import { FairyDust } from "./FairyDust";
 import { HiringContacts } from "./HiringContacts";
 
 type Props = {
@@ -53,15 +52,6 @@ type Props = {
   onAddProfiles: (urls: string[]) => void;
   onMarkSent: (url: string) => void;
 };
-
-/** generated_at is local "YYYY-MM-DD HH:MM:SS" (see generation/service.py _now). */
-function isJustMade(generatedAt: string | null | undefined): boolean {
-  if (!generatedAt) return false;
-  const t = Date.parse(generatedAt.replace(" ", "T"));
-  return (
-    !Number.isNaN(t) && Date.now() - t < 120_000 && Date.now() - t > -60_000
-  );
-}
 
 type Panel = "signals" | "people" | "versions" | null;
 
@@ -101,8 +91,6 @@ export function ResultCard({
     (target.status === "success" || target.status === "checking") &&
     !!target.generated_message;
   const factPending = target.fact_check?.status === "pending";
-  // Play the fairy-dust arrival only for a message made in the last 2 minutes.
-  const [arriving] = useState(() => isJustMade(target.generated_at));
   const sent = tracking && tracking !== "drafted";
 
   const toggle = async (next: Exclude<Panel, null>) => {
@@ -149,8 +137,7 @@ export function ResultCard({
   );
 
   return (
-    <article className="card fairy-card" aria-label={`Result for ${name}`}>
-      {arriving && <FairyDust />}
+    <article className="card" aria-label={`Result for ${name}`}>
       <header className="flex items-center gap-3 border-b border-border p-4">
         <Avatar text={initials(name)} />
         <div className="min-w-0 flex-1">
@@ -189,7 +176,7 @@ export function ResultCard({
             )}
             <div className="relative">
               <p
-                className={`whitespace-pre-wrap rounded-xl border border-border bg-surface-page p-4 text-sm leading-relaxed text-ink ${arriving ? "message-arrive" : ""}`}
+                className={`whitespace-pre-wrap rounded-xl border border-border bg-surface-page p-4 text-sm leading-relaxed text-ink`}
               >
                 {target.generated_message}
               </p>
