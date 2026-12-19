@@ -3,7 +3,6 @@ import type { ActiveTab } from "../types";
 
 const COMMANDS: { tab: ActiveTab; label: string }[] = [
   { tab: "generator", label: "Generate" },
-  { tab: "jobs", label: "Jobs" },
   { tab: "tracker", label: "Outreach tracker" },
   { tab: "history", label: "History" },
   { tab: "resume", label: "Resume" },

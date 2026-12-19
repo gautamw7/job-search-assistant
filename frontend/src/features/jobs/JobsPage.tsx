@@ -151,7 +151,7 @@ export function JobsPage({ jobs: j, onOpenTab, onOutreach }: Props) {
 
       {noSources && (
         <div role="alert" className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-amber-500/30 bg-amber-500/10 p-4 text-xs text-amber-100">
-          <span>Add Adzuna (free) or Apify keys to search for jobs.</span>
+          <span>Add an Apify token to search for jobs.</span>
           <button className="btn btn-secondary" onClick={() => onOpenTab("config")}>
             Open Settings
           </button>
@@ -173,7 +173,7 @@ export function JobsPage({ jobs: j, onOpenTab, onOutreach }: Props) {
           ))}
           {usage && !running && (
             <p className="text-slate-500">
-              Last search: {usage.adzuna_calls ?? 0} Adzuna searches · {usage.apify_results ?? 0} LinkedIn jobs · {usage.gemini_calls} AI calls ·{" "}
+              Last search: {usage.apify_results ?? 0} LinkedIn jobs · {usage.gemini_calls} AI calls ·{" "}
               {formatCost(usage.estimated_cost, usage.free_tier_assumed)}
             </p>
           )}
@@ -223,7 +223,7 @@ export function JobsPage({ jobs: j, onOpenTab, onOutreach }: Props) {
         <EmptyState
           icon={<Briefcase className="h-6 w-6" />}
           title={run ? "No jobs in this view" : "No searches yet"}
-          body={run ? "Try another filter, or run a fresh search." : "Click “Find jobs” to search Adzuna and LinkedIn for roles that match your profile."}
+          body={run ? "Try another filter, or run a fresh search." : "Click “Find jobs” to search LinkedIn for roles that match your profile."}
         />
       ) : (
         <div className="space-y-3">

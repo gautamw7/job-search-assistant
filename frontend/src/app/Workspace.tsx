@@ -31,7 +31,8 @@ function PageFallback() {
   );
 }
 
-const TABS: ActiveTab[] = ["generator", "jobs", "tracker", "history", "resume", "style", "config"];
+// "jobs" is paused: its page code stays in features/jobs, but it has no tab.
+const TABS: ActiveTab[] = ["generator", "tracker", "history", "resume", "style", "config"];
 
 function tabFromHash(): ActiveTab {
   const h = window.location.hash.replace("#", "") as ActiveTab;

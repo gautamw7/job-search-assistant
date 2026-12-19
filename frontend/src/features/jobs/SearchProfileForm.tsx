@@ -209,7 +209,6 @@ export function SearchProfileForm({ initial, questions, meta, onSave, onCancel, 
             <li key={c} className="flex items-center gap-2 rounded-lg border border-slate-800 bg-slate-950/60 px-3 py-1.5 text-xs">
               <span className="w-5 text-slate-500">{i + 1}.</span>
               <span className="flex-1 text-slate-200">{countryName(c)}</span>
-              {!meta.countries.find((x) => x.code === c)?.adzuna && <span className="text-[10px] text-slate-500">LinkedIn only</span>}
               <button type="button" className="btn btn-ghost !px-1.5 !py-1" onClick={() => moveCountry(i, -1)} disabled={i === 0} aria-label={`Move ${countryName(c)} up`}>
                 <ArrowUp className="h-3 w-3" />
               </button>
@@ -230,7 +229,6 @@ export function SearchProfileForm({ initial, questions, meta, onSave, onCancel, 
               .map((c) => (
                 <option key={c.code} value={c.code}>
                   {c.name}
-                  {c.adzuna ? "" : " (LinkedIn only)"}
                 </option>
               ))}
           </select>
@@ -264,7 +262,7 @@ export function SearchProfileForm({ initial, questions, meta, onSave, onCancel, 
       <fieldset className="space-y-4 rounded-xl border border-slate-800 bg-slate-950/40 p-4">
         <legend className="px-1 text-xs font-semibold text-slate-200">Job preferences</legend>
         <p className="text-[11px] text-slate-500">
-          These become the filters for each source. Adzuna and LinkedIn support different filters, so the preview shows what each one will get.
+          These become the filters for each LinkedIn search. The preview shows exactly which searches a run will make.
         </p>
         {meta.questionnaire.map((q) => (
           <div key={q.id} className="space-y-2">
@@ -364,7 +362,7 @@ export function SearchProfileForm({ initial, questions, meta, onSave, onCancel, 
             {preview.searches.map((s, i) => (
               <li key={i} className="rounded-lg border border-slate-800 bg-slate-950/60 p-2">
                 <span className="font-medium text-slate-200">
-                  {s.source === "adzuna" ? "Adzuna" : "LinkedIn"} · {s.country.toUpperCase()} · {s.title}
+                  LinkedIn · {s.country.toUpperCase()} · {s.title}
                 </span>
                 <p className="mt-0.5 break-all font-mono text-[10px] text-slate-500">
                   {s.source === "linkedin" ? s.url : Object.entries(s.params ?? {}).map(([k, v]) => `${k}=${v}`).join("  ")}

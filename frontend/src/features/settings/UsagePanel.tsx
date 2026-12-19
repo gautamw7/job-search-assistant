@@ -42,7 +42,6 @@ function Totals({ title, t }: { title: string; t: UsageTotals }) {
       <p className="text-[11px] text-slate-400">
         {t.brightdata_profiles} profiles · {t.gemini_calls} Gemini calls · {formatTokens(t.input_tokens + t.output_tokens)} tokens
         {t.apify_results ? ` · ${t.apify_results} Apify jobs` : ""}
-        {t.adzuna_calls ? ` · ${t.adzuna_calls} Adzuna searches` : ""}
       </p>
     </div>
   );

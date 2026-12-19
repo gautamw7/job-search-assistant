@@ -25,6 +25,14 @@ describe("CommandBar", () => {
     ).not.toBeInTheDocument();
   });
 
+  it("does not list the paused Jobs section", async () => {
+    const user = userEvent.setup();
+    render(<CommandBar onNavigate={vi.fn()} />);
+    await user.keyboard("{Control>}k{/Control}");
+    await user.type(screen.getByRole("textbox"), "jobs");
+    expect(screen.getByText("No matches")).toBeInTheDocument();
+  });
+
   it("Enter navigates to the first match", async () => {
     const user = userEvent.setup();
     const onNavigate = vi.fn();

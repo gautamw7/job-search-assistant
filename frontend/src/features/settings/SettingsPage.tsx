@@ -1,4 +1,4 @@
-import { AlertTriangle, Briefcase, CheckCircle2, ExternalLink, KeyRound, Search, ShieldCheck, Sparkles } from "lucide-react";
+import { AlertTriangle, CheckCircle2, ExternalLink, KeyRound, ShieldCheck, Sparkles } from "lucide-react";
 import { useState } from "react";
 import type { ReactNode } from "react";
 import { api } from "../../api";
@@ -168,29 +168,6 @@ export function SettingsPage({
         onChanged={onChanged}
       />
 
-      <h3 className="pt-2 text-xs font-semibold uppercase tracking-wide text-slate-500">Job search</h3>
-      <KeyCard
-        service="adzuna"
-        title="Adzuna"
-        purpose="Free job listings for India. Needs both the App ID and the App key. Other countries are searched via LinkedIn (Apify)."
-        help={{ label: "Get free Adzuna keys", href: "https://developer.adzuna.com/signup" }}
-        icon={<Search className="h-4 w-4 text-indigo-400" aria-hidden />}
-        masked={masked.adzuna}
-        fields={[
-          { name: "app_id", label: "App ID", placeholder: "e.g. 1a2b3c4d" },
-          { name: "app_key", label: "App key", placeholder: "32-character key" },
-        ]}
-        onChanged={onChanged}
-      />
-      <KeyCard
-        service="apify"
-        title="Apify"
-        purpose="LinkedIn job listings with full descriptions and company size. About $1 per 1,000 jobs; the free plan includes $5 a month."
-        help={{ label: "Get an Apify token", href: "https://console.apify.com/settings/integrations" }}
-        icon={<Briefcase className="h-4 w-4 text-indigo-400" aria-hidden />}
-        masked={masked.apify}
-        onChanged={onChanged}
-      />
 
       <UsagePanel />
     </div>
