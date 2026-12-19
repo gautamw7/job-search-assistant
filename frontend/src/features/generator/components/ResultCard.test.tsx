@@ -38,4 +38,28 @@ describe("ResultCard while the fact check is pending", () => {
       screen.getByText("Hello there, I liked your post."),
     ).toBeInTheDocument();
   });
+
+  it("shows the fact-check result once it has arrived", () => {
+    render(
+      <ResultCard
+        target={target({
+          status: "success",
+          fact_check: { status: "pass", issues: [] },
+        })}
+        versions={[]}
+        busy={false}
+        copiedKey={null}
+        onCopy={vi.fn()}
+        onRetry={vi.fn()}
+        onRegenerate={vi.fn()}
+        onAddProfiles={vi.fn()}
+        onMarkSent={vi.fn()}
+      />,
+    );
+    expect(screen.queryByText("Checking facts")).not.toBeInTheDocument();
+    expect(screen.getByText(/Fact-checked/)).toBeInTheDocument();
+    expect(
+      screen.getByText("Hello there, I liked your post."),
+    ).toBeInTheDocument();
+  });
 });

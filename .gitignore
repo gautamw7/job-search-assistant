@@ -30,6 +30,10 @@ env/
 # Data
 *.csv
 *.json
+# Frontend project config must be tracked (CI installs from it)
+!frontend/package.json
+!frontend/package-lock.json
+!frontend/tsconfig*.json
 *.db
 *.pdf
 
