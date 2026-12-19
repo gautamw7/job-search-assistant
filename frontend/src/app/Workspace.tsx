@@ -1,4 +1,4 @@
-import { Suspense, lazy, useEffect, useState } from "react";
+import { Suspense, lazy, useEffect, useState, type ReactNode } from "react";
 import { Sidebar } from "../components/layout/Sidebar";
 import { Spinner } from "../components/ui";
 import { Skeleton } from "../components/ui/Skeleton";
@@ -21,6 +21,18 @@ const StylePage = lazy(() => import("../features/profile/StylePage").then((m) =>
 const SettingsPage = lazy(() => import("../features/settings/SettingsPage").then((m) => ({ default: m.SettingsPage })));
 const TrackerPage = lazy(() => import("../features/tracker/TrackerPage").then((m) => ({ default: m.TrackerPage })));
 const JobsPage = lazy(() => import("../features/jobs/JobsPage").then((m) => ({ default: m.JobsPage })));
+
+/**
+ * While the backend starts, every button in the page is disabled: a <fieldset disabled>
+ * disables the controls inside it without touching each page. Reading stays on.
+ */
+export function StartingGate({ starting, children }: { starting: boolean; children: ReactNode }) {
+  return (
+    <fieldset disabled={starting} className="m-0 min-w-0 border-0 p-0">
+      {children}
+    </fieldset>
+  );
+}
 
 function PageFallback() {
   return (
@@ -126,6 +138,7 @@ export function Workspace({ online, starting = false }: { online: boolean; start
           <p role="status" className="mb-4 font-mono text-xs text-slate-500">Starting…</p>
         )}
         {/* Keyed by tab: each page change remounts this wrapper and replays the fade-in. */}
+        <StartingGate starting={starting}>
         <Suspense fallback={<PageFallback />}>
         <div key={tab} className="page-enter">
         {tab === "generator" && (
@@ -178,6 +191,7 @@ export function Workspace({ online, starting = false }: { online: boolean; start
         {tab === "config" && <SettingsPage masked={keys.masked} onChanged={keys.refresh} />}
         </div>
         </Suspense>
+        </StartingGate>
       </main>
     </div>
   );
