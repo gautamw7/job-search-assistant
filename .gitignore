@@ -34,6 +34,8 @@ env/
 !frontend/package.json
 !frontend/package-lock.json
 !frontend/tsconfig*.json
+# Frontend source folder lib/ is code, not a Python build folder
+!frontend/src/lib/
 *.db
 *.pdf
 
