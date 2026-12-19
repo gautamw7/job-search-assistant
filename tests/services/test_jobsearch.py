@@ -397,11 +397,10 @@ def test_pipeline_end_to_end_with_mocked_services():
     with (
         patch(
             "app.services.jobsearch.pipeline.available_sources",
-            return_value={"adzuna": True, "apify": False},
+            return_value={"apify": True},
         ),
-        patch.object(AdzunaSource, "available", return_value=True),
-        patch.object(AdzunaSource, "search", return_value=postings),
-        patch.object(ApifyLinkedInSource, "available", return_value=False),
+        patch.object(ApifyLinkedInSource, "available", return_value=True),
+        patch.object(ApifyLinkedInSource, "search", return_value=postings),
         patch("app.services.jobsearch.embeddings.embed_texts", side_effect=fake_embed),
         patch(
             "app.services.jobsearch.details.fetch_full_description", return_value=None
@@ -417,7 +416,9 @@ def test_pipeline_end_to_end_with_mocked_services():
         started = pipeline.start_search()
         run = _wait(started["search_id"])
         assert run["status"] == "done", run
-        assert any("Apify" in n for n in run["notices"])  # skipped source is explained
+        assert not any(
+            "Adzuna" in n or "adzuna" in n for n in run["notices"]
+        )  # Adzuna is no longer searched
         again = pipeline.start_search()
         assert again["cached"] is True and again["search_id"] == started["search_id"]
 
@@ -438,7 +439,7 @@ def test_search_refuses_without_confirmed_resume_or_sources():
             "app.services.jobsearch.pipeline.available_sources",
             return_value={"adzuna": False, "apify": False},
         ),
-        pytest.raises(pipeline.SearchNotReady, match="Adzuna or Apify"),
+        pytest.raises(pipeline.SearchNotReady, match="Apify token"),
     ):
         pipeline.start_search()
 

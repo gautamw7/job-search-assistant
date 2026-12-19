@@ -17,7 +17,6 @@ from app.services.jobsearch.details import fetch_full_description
 from app.services.jobsearch.facts import with_facts
 from app.services.jobsearch.preferences import source_notes
 from app.services.jobsearch.profile import (
-    ADZUNA_COUNTRIES,
     SearchProfile,
     confirmed_profile,
     profile_hash,
@@ -123,7 +122,7 @@ def start_search(force: bool = False) -> dict:
     if profile is None:
         raise SearchNotReady("Confirm your search profile first.")
     if not any(available_sources().values()):
-        raise SearchNotReady("Add Adzuna or Apify keys in Settings to search for jobs.")
+        raise SearchNotReady("Add an Apify token in Settings to search for jobs.")
     phash = profile_hash(profile)
 
     with _lock:
@@ -199,7 +198,6 @@ def build_query(profile: SearchProfile) -> SearchQuery:
 def preview(profile: SearchProfile) -> dict:
     """The exact searches a run would make, without calling any source."""
     from app.services.jobsearch.preferences import (
-        adzuna_params,
         linkedin_params,
         source_notes,
     )
@@ -217,15 +215,6 @@ def preview(profile: SearchProfile) -> dict:
                     "url": search_url([title], country, linkedin_params(query)),
                 }
             )
-            if country in ADZUNA_COUNTRIES:
-                searches.append(
-                    {
-                        "source": "adzuna",
-                        "country": country,
-                        "title": title,
-                        "params": adzuna_params(query, country),
-                    }
-                )
     return {"searches": searches, "notes": source_notes(query)}
 
 
@@ -233,7 +222,7 @@ def _collect(run: dict, profile: SearchProfile) -> list:
     search = usage.get_settings()["search"]
     query = build_query(profile)
     run["notices"].extend(n for n in source_notes(query) if n not in run["notices"])
-    needs_linkedin = [c for c in query.countries if c not in ADZUNA_COUNTRIES]
+    needs_linkedin = list(query.countries)  # every country is searched via LinkedIn now
     if needs_linkedin and not ApifyLinkedInSource().available():
         names = ", ".join(c.upper() for c in needs_linkedin)
         run["notices"].append(

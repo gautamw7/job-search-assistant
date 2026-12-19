@@ -4,7 +4,9 @@ from app.services.jobsearch.sources.adzuna import AdzunaSource
 from app.services.jobsearch.sources.apify import ApifyLinkedInSource
 from app.services.jobsearch.sources.base import JobPosting, SearchQuery, SourceError
 
-ALL_SOURCES = (AdzunaSource, ApifyLinkedInSource)
+ALL_SOURCES = (
+    ApifyLinkedInSource,
+)  # Adzuna removed from searching (kept as code until step 2)
 
 __all__ = [
     "ALL_SOURCES",

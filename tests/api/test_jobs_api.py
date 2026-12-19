@@ -168,14 +168,8 @@ def test_questionnaire_is_served_and_preview_shows_real_searches():
         and "f_JT=C" in linkedin[0]["url"]
         and "f_E=2" in linkedin[0]["url"]
     )
-    adzuna = [s for s in preview["searches"] if s["source"] == "adzuna"]
-    assert [s["country"] for s in adzuna] == [
-        "in"
-    ]  # Germany is searched via LinkedIn only
-    assert (
-        adzuna[0]["params"]["contract"] == 1
-        and adzuna[0]["params"]["max_days_old"] == 7
-    )
+    # Adzuna is no longer searched: every search is a LinkedIn search.
+    assert all(s["source"] == "linkedin" for s in preview["searches"])
 
 
 def test_list_hides_above_level_jobs_by_default_and_can_show_them():
