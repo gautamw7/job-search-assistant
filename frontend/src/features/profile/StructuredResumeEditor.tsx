@@ -16,7 +16,7 @@ function FieldInput<T>({ spec, item, onChange, idPrefix }: { spec: FieldSpec<T>;
   const kind = spec.kind ?? "text";
   const id = `${idPrefix}-${spec.key}`;
   return (
-    <label htmlFor={id} className={`space-y-1 ${spec.wide || kind === "lines" ? "sm:col-span-2" : ""}`}>
+    <label htmlFor={id} className={`flex flex-col gap-1 ${spec.wide || kind === "lines" ? "sm:col-span-2" : ""}`}>
       <span className="text-[11px] font-medium text-ink-muted">
         {spec.label}
         {kind === "lines" && <span className="text-ink-faint"> (one per line)</span>}
@@ -96,7 +96,7 @@ export function StructuredResumeEditor({ value, onChange }: { value: StructuredR
         </div>
       </fieldset>
 
-      <label htmlFor="summary" className="block space-y-1">
+      <label htmlFor="summary" className="flex flex-col gap-1">
         <span className="text-xs font-semibold uppercase tracking-wide text-ink-muted">Summary</span>
         <textarea id="summary" rows={3} value={value.summary} onChange={(e) => set("summary", e.target.value)} className="input leading-relaxed" />
       </label>
@@ -173,7 +173,7 @@ export function StructuredResumeEditor({ value, onChange }: { value: StructuredR
         onChange={(v) => set("languages", v)}
       />
 
-      <label htmlFor="certs" className="block space-y-1">
+      <label htmlFor="certs" className="flex flex-col gap-1">
         <span className="text-xs font-semibold uppercase tracking-wide text-ink-muted">
           Certifications <span className="normal-case tracking-normal text-ink-faint">(one per line)</span>
         </span>

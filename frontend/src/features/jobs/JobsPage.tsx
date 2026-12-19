@@ -79,7 +79,7 @@ export function JobsPage({ jobs: j, onOpenTab, onOutreach }: Props) {
               We'll read your resume and suggest titles, seniority, skills and countries. Tell us your ambitions first so the suggestion fits
               where you want to go, not only where you've been.
             </p>
-            <label className="block space-y-1">
+            <label className="flex flex-col gap-1">
               <span className="text-[11px] font-medium text-ink">Your ambitions (optional)</span>
               <textarea
                 rows={3}

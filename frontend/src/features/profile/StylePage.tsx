@@ -69,7 +69,7 @@ export function StylePage({ saved, source, copiedKey, onCopy, onSaved }: Props) 
       )}
 
       <form onSubmit={save} className="card space-y-3 p-5">
-        <label htmlFor="style-text" className="text-xs font-medium text-ink">
+        <label htmlFor="style-text" className="block text-xs font-medium text-ink">
           Your style guide
         </label>
         <textarea

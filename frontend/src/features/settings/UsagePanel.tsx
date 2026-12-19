@@ -106,7 +106,7 @@ export function UsagePanel() {
   };
 
   const field = (key: keyof Omit<Form, "fact_check_enabled">, label: string, hint: string) => (
-    <label className="space-y-1">
+    <label className="flex flex-col gap-1">
       <span className="text-[11px] font-medium text-ink">{label}</span>
       <input
         type="number"

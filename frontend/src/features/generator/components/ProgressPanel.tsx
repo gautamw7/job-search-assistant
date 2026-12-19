@@ -46,7 +46,7 @@ export function ProgressPanel({ cards, done, total, elapsed, isRunning, usage, o
         aria-valuenow={pct}
       >
         <div
-          className="h-full rounded-full bg-gradient-to-r from-primary to-status-success transition-all duration-500"
+          className="h-full rounded-full bg-linear-to-r from-primary to-status-success transition-all duration-500"
           style={{ width: `${pct}%` }}
         />
       </div>

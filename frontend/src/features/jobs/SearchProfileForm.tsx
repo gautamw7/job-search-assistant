@@ -173,11 +173,11 @@ export function SearchProfileForm({ initial, questions, meta, onSave, onCancel, 
       )}
 
       <div className="grid gap-4 sm:grid-cols-2">
-        <label className="space-y-1 sm:col-span-2">
+        <label className="flex flex-col gap-1 sm:col-span-2">
           <span className={label}>Job titles to search (comma-separated, up to 5; the first 3 are searched)</span>
           <input className="input" value={titles} onChange={(e) => setTitles(e.target.value)} />
         </label>
-        <label className="space-y-1">
+        <label className="flex flex-col gap-1">
           <span className={label}>Seniority</span>
           <select className="input" value={p.seniority} onChange={(e) => set("seniority", e.target.value as Seniority)}>
             {["intern", "entry", "junior", "mid", "senior"].map((s) => (
@@ -187,7 +187,7 @@ export function SearchProfileForm({ initial, questions, meta, onSave, onCancel, 
             ))}
           </select>
         </label>
-        <label className="space-y-1">
+        <label className="flex flex-col gap-1">
           <span className={label}>Work style</span>
           <select className="input" value={p.remote} onChange={(e) => set("remote", e.target.value as SearchProfile["remote"])}>
             <option value="any">Any</option>
@@ -196,7 +196,7 @@ export function SearchProfileForm({ initial, questions, meta, onSave, onCancel, 
             <option value="onsite">On-site</option>
           </select>
         </label>
-        <label className="space-y-1 sm:col-span-2">
+        <label className="flex flex-col gap-1 sm:col-span-2">
           <span className={label}>Key skills (comma-separated)</span>
           <input className="input" value={skills} onChange={(e) => setSkills(e.target.value)} />
         </label>
@@ -246,7 +246,7 @@ export function SearchProfileForm({ initial, questions, meta, onSave, onCancel, 
         </div>
       </fieldset>
 
-      <label className="block space-y-1">
+      <label className="flex flex-col gap-1">
         <span className={label}>Years of professional experience (from your resume; change it if it's wrong)</span>
         <input
           type="number"
@@ -335,11 +335,11 @@ export function SearchProfileForm({ initial, questions, meta, onSave, onCancel, 
       </div>
 
       <div className="grid gap-3 sm:grid-cols-3">
-        <label className="space-y-1 sm:col-span-2">
+        <label className="flex flex-col gap-1 sm:col-span-2">
           <span className={label}>Career direction (one line, used when ranking)</span>
           <input className="input" value={p.career_direction} onChange={(e) => set("career_direction", e.target.value)} placeholder="e.g. Move into ML engineering at a product startup in Germany" />
         </label>
-        <label className="space-y-1">
+        <label className="flex flex-col gap-1">
           <span className={label}>Minimum salary (optional)</span>
           <div className="flex gap-2">
             <input
