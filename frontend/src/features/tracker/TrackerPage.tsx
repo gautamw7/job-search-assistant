@@ -35,9 +35,9 @@ const STATUS_LABEL: Record<ContactStatus, string> = {
 };
 const STATUS_STYLE: Record<ContactStatus, string> = {
   drafted: "border-border bg-surface-raised/60 text-ink",
-  sent: "border-accent/30 bg-accent/10 text-accent",
+  sent: "border-accent/40 bg-accent/10 text-ink",
   replied: "border-status-success/30 bg-status-success/10 text-status-success",
-  interviewing: "border-primary/30 bg-primary/10 text-primary",
+  interviewing: "border-primary/40 bg-primary/10 text-ink",
   closed: "border-border bg-surface-card text-ink-faint",
 };
 type Filter = ContactStatus | "all" | "due";

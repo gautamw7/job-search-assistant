@@ -35,11 +35,11 @@ export function FactCheckNotice({
         {check.issues.map((issue, i) => (
           <li key={i}>
             <span className="font-medium">“{issue.claim}”</span>
-            {issue.reason && <span className="text-status-warning/70"> — {issue.reason}</span>}
+            {issue.reason && <span className="text-status-warning"> — {issue.reason}</span>}
           </li>
         ))}
       </ul>
-      <p className="mt-2 text-[11px] text-status-warning/70">Edit it before sending, or use Refine to remove it.</p>
+      <p className="mt-2 text-[11px] text-status-warning">Edit it before sending, or use Refine to remove it.</p>
     </div>
   );
 }
@@ -53,7 +53,7 @@ export function SharedBackground({ hooks }: { hooks?: string[] }) {
         <Link2 className="h-3 w-3" aria-hidden /> Shared:
       </span>
       {hooks.map((h) => (
-        <span key={h} className="chip border-accent/30 bg-accent/10 text-accent">
+        <span key={h} className="chip border-accent/40 bg-accent/10 text-ink">
           {h.replace(/\.$/, "")}
         </span>
       ))}

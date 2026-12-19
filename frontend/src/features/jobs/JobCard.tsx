@@ -20,7 +20,7 @@ function Badge({ tone, children, title }: { tone: "good" | "bad" | "warn" | "inf
     good: "border-status-success/30 bg-status-success/10 text-status-success",
     bad: "border-status-danger/40 bg-status-danger/10 text-status-danger",
     warn: "border-status-warning/30 bg-status-warning/10 text-status-warning",
-    info: "border-accent/30 bg-accent/10 text-accent",
+    info: "border-accent/40 bg-accent/10 text-ink",
     muted: "border-border bg-surface-raised/60 text-ink-muted",
   }[tone];
   return (

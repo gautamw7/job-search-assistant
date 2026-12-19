@@ -184,7 +184,7 @@ export function TailorView({ job, onBack }: { job: JobListing; onBack: () => voi
               {current.keywords.length > 0 && (
                 <div className="flex flex-wrap gap-1.5">
                   {current.keywords.map((k) => (
-                    <span key={k} className="chip border-accent/30 bg-accent/10 text-accent">
+                    <span key={k} className="chip border-accent/40 bg-accent/10 text-ink">
                       {k}
                     </span>
                   ))}
