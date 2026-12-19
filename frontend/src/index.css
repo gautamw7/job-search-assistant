@@ -194,6 +194,72 @@
   --shadow-lg: 0 22px 48px rgb(2 3 38 / 0.6);
 }
 
+/* Live feel: button lift and press, primary shine, card lift, input glow,
+   chip hover, sidebar icon tilt. Turned off under prefers-reduced-motion. */
+.btn {
+  transition: transform .18s cubic-bezier(.2,.8,.2,1), box-shadow .2s, background-color .15s, border-color .15s, color .15s;
+}
+.btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 14px rgb(var(--text) / .18);
+}
+.btn:active {
+  transform: translateY(0) scale(.97);
+  box-shadow: none;
+}
+.btn-primary {
+  position: relative;
+  overflow: hidden;
+}
+.btn-primary::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 30%, rgb(255 255 255 / .38) 50%, transparent 70%);
+  transform: translateX(-120%);
+  transition: transform .6s ease;
+  pointer-events: none;
+}
+.btn-primary:hover::after {
+  transform: translateX(120%);
+}
+.card {
+  transition: transform .25s cubic-bezier(.2,.8,.2,1), box-shadow .25s, border-color .25s;
+}
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 32px rgb(var(--text) / .22);
+  border-color: rgb(var(--border-strong));
+}
+.input {
+  transition: border-color .15s, box-shadow .2s;
+}
+.input:focus {
+  box-shadow: 0 0 0 3px rgb(var(--focus-ring) / .35);
+}
+.chip {
+  transition: background-color .15s, border-color .15s, transform .15s;
+}
+.chip:hover {
+  background: rgb(var(--accent) / .3);
+  border-color: rgb(var(--accent));
+  transform: translateY(-1px);
+}
+aside nav button svg {
+  transition: transform .25s cubic-bezier(.2,.8,.2,1);
+}
+aside nav button:hover svg {
+  transform: translateX(2px) rotate(-8deg);
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn:hover, .btn:active, .card:hover, .chip:hover, aside nav button:hover svg {
+    transform: none;
+  }
+  .btn-primary::after {
+    transition: none;
+  }
+}
+
 /* Custom scrollbars */
 ::-webkit-scrollbar {
   width: 6px;

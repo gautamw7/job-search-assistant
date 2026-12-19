@@ -30,7 +30,7 @@ export function Sidebar({
     <aside className="flex w-16 shrink-0 flex-col justify-between border-r border-border bg-surface-sidebar px-3 py-5 lg:w-60 lg:px-4">
       <div>
         <div className="mb-4 flex items-center gap-2.5 px-1 py-2 lg:px-2">
-          <BrandMark className="h-6 w-auto shrink-0 text-primary dark:text-accent" />
+          <BrandMark className="h-6 w-auto shrink-0 text-black dark:text-ink" />
           <div className="hidden lg:block">
             <h1 className="font-serif text-[15px] uppercase leading-none tracking-[0.16em] text-ink">Cold Open</h1>
           </div>
