@@ -304,7 +304,7 @@ export function ResultCard({
               <AlertCircle className="h-4 w-4" aria-hidden /> Couldn't generate
               this message
             </div>
-            <p className="break-words rounded-lg bg-status-danger/50 p-3 font-mono text-xs text-status-danger/90">
+            <p className="break-words rounded-lg bg-status-danger/10 p-3 font-mono text-xs text-status-danger">
               {target.error || "Unknown error."}
             </p>
             <button

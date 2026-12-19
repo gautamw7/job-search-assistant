@@ -114,7 +114,7 @@ export function Avatar({ text }: { text: string }) {
   return (
     <span
       aria-hidden
-      className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-primary/15 text-xs font-bold text-primary dark:text-accent"
+      className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-primary/15 text-xs font-bold text-ink"
     >
       {text}
     </span>

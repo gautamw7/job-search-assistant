@@ -52,7 +52,7 @@
     --accent: 0 180 216;             /* #00B4D8 */
     --focus-ring: 0 119 182;         /* primary: accent fails 3:1 on white */
     --success: 15 118 110;
-    --warning: 180 83 9;
+    --warning: 146 64 14;          /* darker: 4.5:1 on its own tint */
     --danger: 185 28 28;
     --radius-sm: 6px;
     --radius-md: 8px;
