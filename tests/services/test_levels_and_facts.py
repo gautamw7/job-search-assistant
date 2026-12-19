@@ -104,8 +104,18 @@ def test_profile_prompt_is_filled_with_the_facts():
         captured["prompt"] = prompt
         return '{"titles": ["Data Scientist"], "questions": []}'
 
-    with patch(
-        "app.services.generation.llm.generate_with_fallback", side_effect=fake_generate
+    # Pin "today" so years of experience does not drift with the calendar.
+    from datetime import date
+
+    from app.services.jobsearch.facts import resume_facts as real_resume_facts
+
+    pinned = lambda resume: real_resume_facts(resume, today=date(2026, 12, 19))
+    with (
+        patch(
+            "app.services.generation.llm.generate_with_fallback",
+            side_effect=fake_generate,
+        ),
+        patch("app.services.jobsearch.profile.resume_facts", side_effect=pinned),
     ):
         profile, _ = profile_svc.suggest(REAL)
     assert (
@@ -113,7 +123,9 @@ def test_profile_prompt_is_filled_with_the_facts():
         and "Currently employed: yes" in captured["prompt"]
     )
     assert "graduation" in captured["prompt"]  # the rule that stops asking about it
-    assert profile.years_experience == 1.2
+    assert (
+        profile.years_experience == 1.3
+    )  # computed from REAL's dates as of 2026-12-19
 
 
 def test_messages_are_written_from_the_confirmed_structured_resume():
