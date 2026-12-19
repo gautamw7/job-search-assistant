@@ -15,26 +15,51 @@ type TauriWindow = {
  */
 let configured: Promise<void> | null = null;
 let logDir = "";
+/** Tries to read the config: the shell may not be ready yet, or the bridge may still be loading. */
+const CONFIG_TRIES = 12;
 
 /** Folder where the desktop shell writes its logs; "" outside the desktop app. */
 export function getLogDir(): string {
   return logDir;
 }
 
-export function configureBackend(): Promise<void> {
-  if (!configured) {
-    configured = (async () => {
-      const invoke = (window as unknown as TauriWindow).__TAURI__?.core?.invoke;
-      if (!invoke) return;
+const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
+async function readConfig(): Promise<void> {
+  let lastError: unknown = null;
+  for (let i = 1; i <= CONFIG_TRIES; i++) {
+    const invoke = (window as unknown as TauriWindow).__TAURI__?.core?.invoke;
+    // Plain browser dev has no desktop shell at all: do not hold requests waiting for one.
+    if (!invoke && import.meta.env.DEV) return;
+    if (invoke) {
       try {
         const cfg = await invoke<{ baseUrl: string; token: string; logDir: string }>("get_backend_config");
         http.defaults.baseURL = cfg.baseUrl;
         http.defaults.headers.common["X-API-Token"] = cfg.token;
         logDir = cfg.logDir;
+        return;
       } catch (err) {
-        console.error("Could not read backend config from the desktop shell", err);
+        lastError = err;
       }
-    })();
+    }
+    await sleep(Math.min(250 * i, 2000));
+  }
+  if (lastError) {
+    console.error("Could not read backend config from the desktop shell", lastError);
+    throw lastError;
+  }
+}
+
+/**
+ * Reads the backend address and token from the desktop shell. A success is remembered;
+ * a failure is not, so the next call (for example "Try again") reads it again.
+ */
+export function configureBackend(): Promise<void> {
+  if (!configured) {
+    configured = readConfig().catch((err) => {
+      configured = null;
+      throw err;
+    });
   }
   return configured;
 }
@@ -42,7 +67,7 @@ export function configureBackend(): Promise<void> {
 // Every request waits until the desktop shell has given us the backend address and token,
 // so a page that fetches on mount cannot call the wrong address.
 http.interceptors.request.use(async (config) => {
-  await configureBackend();
+  await configureBackend().catch(() => undefined); // still send: the error shows on the call
   // The request config was merged with the old defaults before this ran, so copy the new ones in.
   config.baseURL = http.defaults.baseURL;
   const token = http.defaults.headers.common["X-API-Token"];

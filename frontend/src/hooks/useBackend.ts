@@ -17,7 +17,7 @@ export function useBackend() {
   const connect = useCallback(async () => {
     const run = ++generation.current;
     setState("connecting");
-    await configureBackend();
+    await configureBackend().catch(() => undefined); // no config: the polls below fail and show the failure banner
     // One automatic restart: a full window of polls, then one more full window.
     for (let pass = 1; pass <= MAX_PASSES; pass++) {
       for (let i = 1; i <= MAX_ATTEMPTS; i++) {
