@@ -1,5 +1,6 @@
 import { CommandBar } from "../components/CommandBar";
 import { UpdateBanner } from "../components/UpdateBanner";
+import { UsageConsentBanner } from "../components/UsageConsentBanner";
 import { ToastProvider } from "../context/ToastContext";
 import { getLogDir } from "../lib/http";
 import { useBackend } from "../hooks/useBackend";
@@ -20,6 +21,7 @@ function Shell() {
           logDir={getLogDir()}
         />
       )}
+      <UsageConsentBanner />
       <Workspace online={backend.online} starting={backend.state === "connecting"} />
       {/* Workspace already follows the URL hash, so a jump is just a hash change. */}
       <CommandBar onNavigate={(tab) => (window.location.hash = tab)} />

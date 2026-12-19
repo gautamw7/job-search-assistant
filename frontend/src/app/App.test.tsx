@@ -6,6 +6,7 @@ import App from "./App";
 vi.mock("../hooks/useBackend", () => ({ useBackend: vi.fn() }));
 vi.mock("../components/CommandBar", () => ({ CommandBar: () => null }));
 vi.mock("../components/UpdateBanner", () => ({ UpdateBanner: () => null }));
+vi.mock("../components/UsageConsentBanner", () => ({ UsageConsentBanner: () => null }));
 vi.mock("./Workspace", () => ({
   Workspace: ({ starting }: { starting: boolean }) => (
     <div data-testid="workspace" data-starting={String(starting)} />
