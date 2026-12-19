@@ -1,7 +1,7 @@
-import { FileText, Pencil, Save, Upload, X } from "lucide-react";
+import { FileText, Upload } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { api } from "../../api";
-import { CopyButton, EmptyState, PageHeader, Spinner } from "../../components/ui";
+import { EmptyState, PageHeader, Spinner } from "../../components/ui";
 import { useToast } from "../../context/ToastContext";
 import { errorMessage } from "../../lib/http";
 import { StructuredResumePanel } from "./StructuredResumePanel";
@@ -13,7 +13,7 @@ type Props = {
   onChanged: () => void;
 };
 
-export function ResumePage({ markdown, copiedKey, onCopy, onChanged }: Props) {
+export function ResumePage({ markdown, onChanged }: Props) {
   const toast = useToast();
   const fileRef = useRef<HTMLInputElement>(null);
   const [uploading, setUploading] = useState(false);

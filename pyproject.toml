@@ -42,6 +42,9 @@ dev = [
 pythonpath = ["."]
 testpaths = ["tests"]
 
+[tool.ruff]
+extend-exclude = ["scratch"]
+
 [tool.ruff.lint]
 ignore = [
     "ASYNC230",
