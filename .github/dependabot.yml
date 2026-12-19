@@ -9,11 +9,6 @@ updates:
     directory: "/frontend"
     schedule:
       interval: "weekly"
-    ignore:
-      # jest-dom 8 needs vitest 5, and vitest 5 needs Vite 6 or newer (the app is on Vite 5).
-      # Remove this rule when the frontend moves to Vite 6+ (see #53).
-      - dependency-name: "@testing-library/jest-dom"
-        update-types: ["version-update:semver-major"]
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
