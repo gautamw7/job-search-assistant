@@ -21,14 +21,36 @@ from collections import defaultdict
 from pathlib import Path
 
 from app.core.logging import get_logger
-from app.core.settings import LOGS_DIR
+from app.core.settings import DATA_DIR, LOGS_DIR
 
 logger = get_logger(__name__)
 
 EVENTS_FILE = LOGS_DIR / "feature_events.jsonl"
+CONSENT_FILE = DATA_DIR / "usage_consent.json"
 # Not feature use: health pings, the static frontend and the token/CORS preflight.
 EXCLUDED_ROUTES = {"/health", "/", "/{path:path}"}
 _lock = threading.Lock()
+
+
+def get_consent(path: Path | None = None) -> dict:
+    """{"answered": bool, "enabled": bool}. Nothing is recorded until the user answers yes."""
+    path = path or CONSENT_FILE
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+        return {"answered": True, "enabled": bool(data.get("enabled"))}
+    except (OSError, json.JSONDecodeError, AttributeError):
+        return {"answered": False, "enabled": False}
+
+
+def set_consent(enabled: bool, path: Path | None = None) -> dict:
+    path = path or CONSENT_FILE
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps({"enabled": bool(enabled)}), encoding="utf-8")
+    return get_consent(path)
+
+
+def is_enabled() -> bool:
+    return get_consent()["enabled"]
 
 
 def record(

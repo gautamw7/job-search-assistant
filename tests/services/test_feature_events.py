@@ -53,3 +53,18 @@ def test_record_failure_does_not_raise(tmp_path):
     blocker.write_text("x")
     # The parent is a file, so the write fails; the request must still succeed.
     fe.record("GET", "/tracker/", 200, 1, path=blocker / "events.jsonl")
+
+
+def test_consent_is_unanswered_until_the_user_chooses(tmp_path):
+    path = tmp_path / "consent.json"
+    assert fe.get_consent(path) == {"answered": False, "enabled": False}
+    assert fe.set_consent(False, path) == {"answered": True, "enabled": False}
+    assert fe.get_consent(path) == {"answered": True, "enabled": False}
+    assert fe.set_consent(True, path) == {"answered": True, "enabled": True}
+
+
+def test_is_enabled_follows_the_saved_answer(monkeypatch, tmp_path):
+    monkeypatch.setattr(fe, "CONSENT_FILE", tmp_path / "consent.json")
+    assert fe.is_enabled() is False
+    fe.set_consent(True)
+    assert fe.is_enabled() is True

@@ -44,6 +44,7 @@ _OPEN_PATHS = {"/health", "/"}
 # Import routers after logging is configured.
 from app.api.routers import (
     config,
+    consent,
     enrich,
     jobs,
     messages,
@@ -93,6 +94,8 @@ def create_app() -> FastAPI:
         started = time.perf_counter()
         response = await call_next(request)
         try:
+            if not feature_events.is_enabled():  # only after the user said yes
+                return response
             route = request.scope.get("route")
             template = getattr(route, "path", None) or "(unmatched)"
             feature_events.record(
@@ -124,6 +127,7 @@ def create_app() -> FastAPI:
     app.include_router(tailor.router)
     app.include_router(tracker.router)
     app.include_router(usage.router)
+    app.include_router(consent.router)
 
     @app.get("/health")
     def health_check():
