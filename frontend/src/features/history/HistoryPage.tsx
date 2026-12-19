@@ -53,7 +53,7 @@ export function HistoryPage({ entries, cards, loading, error, copiedKey, onCopy,
       />
 
       <div className="relative">
-        <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" aria-hidden />
+        <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-faint" aria-hidden />
         <input
           type="search"
           value={query}
@@ -67,7 +67,7 @@ export function HistoryPage({ entries, cards, loading, error, copiedKey, onCopy,
             type="button"
             onClick={() => setQuery("")}
             aria-label="Clear search"
-            className="absolute right-2 top-1/2 -translate-y-1/2 rounded p-1 text-slate-500 hover:text-slate-200"
+            className="absolute right-2 top-1/2 -translate-y-1/2 rounded p-1 text-ink-faint hover:text-ink"
           >
             <X className="h-4 w-4" />
           </button>
@@ -75,7 +75,7 @@ export function HistoryPage({ entries, cards, loading, error, copiedKey, onCopy,
       </div>
 
       {error && (
-        <div role="alert" className="rounded-xl border border-rose-500/30 bg-rose-500/10 p-4 text-xs text-rose-200">
+        <div role="alert" className="rounded-xl border border-status-danger/30 bg-status-danger/10 p-4 text-xs text-status-danger">
           {error}
         </div>
       )}
@@ -106,36 +106,36 @@ export function HistoryPage({ entries, cards, loading, error, copiedKey, onCopy,
                   type="button"
                   onClick={() => setOpen(isOpen ? null : url)}
                   aria-expanded={isOpen}
-                  className="flex w-full items-start gap-3 p-4 text-left transition-colors hover:bg-slate-800/40"
+                  className="flex w-full items-start gap-3 p-4 text-left transition-colors hover:bg-surface-raised/40"
                 >
                   <Avatar text={initials(name)} />
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-2">
-                      <span className="truncate text-sm font-semibold text-slate-100">{name}</span>
-                      <span className="chip shrink-0 border-slate-700 bg-slate-800/60 text-slate-300">
+                      <span className="truncate text-sm font-semibold text-ink">{name}</span>
+                      <span className="chip shrink-0 border-border bg-surface-raised/60 text-ink">
                         {generations.length} version{generations.length > 1 ? "s" : ""}
                       </span>
                     </div>
-                    {headline && <p className="truncate text-xs text-slate-400">{headline}</p>}
+                    {headline && <p className="truncate text-xs text-ink-muted">{headline}</p>}
                     {!isOpen && latest && (
-                      <p className="mt-1.5 line-clamp-2 text-xs text-slate-500">{latest.generated_message}</p>
+                      <p className="mt-1.5 line-clamp-2 text-xs text-ink-faint">{latest.generated_message}</p>
                     )}
                   </div>
-                  <div className="flex shrink-0 items-center gap-2 text-[11px] text-slate-500">
+                  <div className="flex shrink-0 items-center gap-2 text-[11px] text-ink-faint">
                     {timeAgo(latest?.generated_at)}
                     {isOpen ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
                   </div>
                 </button>
 
                 {isOpen && (
-                  <div className="space-y-3 border-t border-slate-800 bg-slate-900/30 p-4">
-                    <a href={url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 text-xs text-indigo-400 hover:underline">
+                  <div className="space-y-3 border-t border-border bg-surface-card/30 p-4">
+                    <a href={url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 text-xs text-primary dark:text-accent hover:underline">
                       Open profile <ExternalLink className="h-3 w-3" aria-hidden />
                     </a>
                     {[...generations].reverse().map((g, i) => (
-                      <div key={g.generated_at + i} className="rounded-xl border border-slate-800 bg-slate-950 p-4">
-                        <div className="mb-2 flex items-center justify-between text-[11px] text-slate-500">
-                          <span className="font-semibold text-indigo-300">
+                      <div key={g.generated_at + i} className="rounded-xl border border-border bg-surface-page p-4">
+                        <div className="mb-2 flex items-center justify-between text-[11px] text-ink-faint">
+                          <span className="font-semibold text-primary dark:text-accent">
                             {i === 0 ? "Latest" : `Version ${generations.length - i}`} · {timeAgo(g.generated_at)}
                           </span>
                           <CopyButton
@@ -146,8 +146,8 @@ export function HistoryPage({ entries, cards, loading, error, copiedKey, onCopy,
                             className="btn btn-ghost !px-2 !py-1"
                           />
                         </div>
-                        {g.user_note && <p className="mb-2 text-[11px] italic text-slate-500">Note: “{g.user_note}”</p>}
-                        <p className="whitespace-pre-wrap text-xs leading-relaxed text-slate-200">{g.generated_message}</p>
+                        {g.user_note && <p className="mb-2 text-[11px] italic text-ink-faint">Note: “{g.user_note}”</p>}
+                        <p className="whitespace-pre-wrap text-xs leading-relaxed text-ink">{g.generated_message}</p>
                       </div>
                     ))}
                   </div>

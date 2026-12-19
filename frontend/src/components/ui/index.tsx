@@ -16,10 +16,10 @@ export function PageHeader({
   actions?: ReactNode;
 }) {
   return (
-    <div className="flex flex-wrap items-start justify-between gap-3">
+    <div className="mb-6 flex min-h-16 flex-wrap items-center justify-between gap-4">
       <div>
-        <h2 className="text-xl font-bold text-slate-100">{title}</h2>
-        {subtitle && <p className="mt-0.5 text-xs text-slate-400">{subtitle}</p>}
+        <h2 className="font-serif text-[32px] leading-[1.2] tracking-[-0.015em] text-ink">{title}</h2>
+        {subtitle && <p className="mt-1 text-[14px] leading-normal text-ink-muted">{subtitle}</p>}
       </div>
       {actions && <div className="flex items-center gap-2">{actions}</div>}
     </div>
@@ -39,9 +39,9 @@ export function EmptyState({
 }) {
   return (
     <div className="card flex flex-col items-center gap-3 px-6 py-14 text-center">
-      <div className="rounded-2xl bg-slate-800/70 p-3 text-slate-400">{icon}</div>
-      <p className="text-sm font-semibold text-slate-200">{title}</p>
-      {body && <p className="max-w-sm text-xs text-slate-400">{body}</p>}
+      <div className="rounded-2xl bg-surface-raised/70 p-3 text-ink-muted">{icon}</div>
+      <p className="text-sm font-semibold text-ink">{title}</p>
+      {body && <p className="max-w-sm text-xs text-ink-muted">{body}</p>}
       {action}
     </div>
   );
@@ -67,7 +67,7 @@ export function CopyButton({
     <button type="button" onClick={() => onCopy(text, id)} className={className} disabled={!text}>
       {copied ? (
         <>
-          <Check className="h-3.5 w-3.5 text-emerald-400" aria-hidden /> Copied
+          <Check className="h-3.5 w-3.5 text-status-success" aria-hidden /> Copied
         </>
       ) : (
         <>
@@ -79,25 +79,25 @@ export function CopyButton({
 }
 
 const STATUS: Record<TargetStatus, { label: string; cls: string; spin?: boolean }> = {
-  queued: { label: "Queued", cls: "border-slate-700 bg-slate-800/60 text-slate-300" },
+  queued: { label: "Queued", cls: "border-border-strong bg-surface-raised text-ink" },
   enriching: {
     label: "Fetching profile",
-    cls: "border-sky-500/30 bg-sky-500/10 text-sky-300",
+    cls: "border-accent bg-accent/20 text-ink",
     spin: true,
   },
   drafting: {
     label: "Writing message",
-    cls: "border-indigo-500/30 bg-indigo-500/10 text-indigo-300",
+    cls: "border-primary bg-primary/15 text-ink dark:text-primary-fg",
     spin: true,
   },
   checking: {
     label: "Fact-checking",
-    cls: "border-violet-500/30 bg-violet-500/10 text-violet-300",
+    cls: "border-primary-hover bg-primary-hover/20 text-ink",
     spin: true,
   },
-  success: { label: "Ready", cls: "border-emerald-500/30 bg-emerald-500/10 text-emerald-300" },
-  failed: { label: "Failed", cls: "border-rose-500/30 bg-rose-500/10 text-rose-300" },
-  cancelled: { label: "Cancelled", cls: "border-slate-700 bg-slate-800/60 text-slate-400" },
+  success: { label: "Ready", cls: "border-status-success bg-status-success/15 text-status-success" },
+  failed: { label: "Failed", cls: "border-status-danger bg-status-danger/15 text-status-danger" },
+  cancelled: { label: "Cancelled", cls: "border-border bg-surface-raised/60 text-ink-muted" },
 };
 
 export function StatusChip({ status }: { status: TargetStatus }) {
@@ -114,7 +114,7 @@ export function Avatar({ text }: { text: string }) {
   return (
     <span
       aria-hidden
-      className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-indigo-600/15 text-xs font-bold text-indigo-300"
+      className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-primary/15 text-xs font-bold text-primary dark:text-accent"
     >
       {text}
     </span>

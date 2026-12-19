@@ -2,11 +2,67 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Self-hosted fonts (SIL OFL, see assets/fonts/LICENSE-*.txt). No CDN. */
+@font-face {
+  font-family: "Instrument Serif";
+  src: url("./assets/fonts/InstrumentSerif-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("./assets/fonts/Inter-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("./assets/fonts/Inter-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("./assets/fonts/Inter-SemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
 @layer base {
-  /* Tell the webview the page is dark, so native controls (select popups,
-     scrollbars, date pickers) don't fall back to a light system theme. */
+  /* Design tokens (Gemini design output, palette-derived). RGB tuples so
+     Tailwind's <alpha-value> works. Light is the default; .dark overrides. */
   :root {
-    color-scheme: dark;
+    color-scheme: light;
+    --surface-page: 247 252 254;     /* #F7FCFE */
+    --surface-card: 255 255 255;     /* #FFFFFF */
+    --surface-sidebar: 238 249 253;  /* #EEF9FD */
+    --surface-raised: 202 240 248;   /* #CAF0F8 */
+    --border: 150 214 234;           /* stronger hairline for depth */
+    --border-strong: 144 224 239;    /* #90E0EF */
+    --text: 3 4 94;                  /* #03045E */
+    --text-muted: 1 58 99;           /* #013A63 */
+    --text-faint: 0 88 133;          /* #005885 */
+    --primary: 0 119 182;            /* #0077B6 */
+    --primary-hover: 0 92 143;       /* #005C8F */
+    --primary-text: 255 255 255;
+    --accent: 0 180 216;             /* #00B4D8 */
+    --focus-ring: 0 119 182;         /* primary: accent fails 3:1 on white */
+    --success: 15 118 110;
+    --warning: 180 83 9;
+    --danger: 185 28 28;
+    --radius-sm: 6px;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+    --radius-xl: 16px;
+    --shadow-sm: 0 1px 3px rgb(3 4 94 / 0.14);
+    --shadow-md: 0 8px 22px rgb(3 4 94 / 0.16);
+    --shadow-lg: 0 18px 40px rgb(3 4 94 / 0.22);
+    --font-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+    --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   }
   html,
   body,
@@ -14,54 +70,193 @@
     height: 100%;
   }
   body {
-    @apply bg-[#080b12] text-slate-100;
+    @apply bg-surface-page text-ink;
+    background-image:
+      radial-gradient(circle at 18% 12%, rgb(var(--accent) / 0.10), transparent 42%),
+      radial-gradient(circle at 86% 8%, rgb(var(--primary) / 0.08), transparent 38%);
   }
 }
 
 @layer components {
+  /* Buttons: 13 px medium, 6 px radius. Hover, active (press), focus-visible
+     (2 px turquoise ring) and disabled states are all defined here. */
   .btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2 text-xs font-semibold transition-[color,background-color,border-color,transform] duration-100 ease-out active:scale-[0.98]
-      focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 focus-visible:ring-offset-2 focus-visible:ring-offset-[#080b12]
-      disabled:cursor-not-allowed disabled:opacity-60 disabled:saturate-50;
+    @apply inline-flex select-none items-center justify-center gap-2 rounded-md border px-3.5 py-2 text-[13px] font-medium leading-tight
+      cursor-pointer transition duration-150;
+  }
+  .btn:active {
+    transform: scale(0.98);
+  }
+  .btn:focus-visible {
+    @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-surface-card;
+  }
+  .btn:disabled,
+  .btn[aria-disabled="true"] {
+    @apply cursor-not-allowed opacity-50 pointer-events-none;
   }
   .btn-primary {
-    @apply bg-indigo-600 text-white shadow-lg shadow-indigo-950/40 hover:bg-indigo-500;
+    @apply border-primary bg-primary text-primary-fg shadow-md shadow-primary/30;
+  }
+  .btn-primary:hover {
+    @apply border-primary-hover bg-primary-hover;
   }
   .btn-secondary {
-    @apply border border-slate-600 bg-slate-800 text-slate-100 hover:border-slate-500 hover:bg-slate-700;
+    @apply border-border bg-surface-card text-ink;
+  }
+  .btn-secondary:hover {
+    @apply border-border-strong bg-surface-raised/60;
+  }
+  .btn-ghost {
+    @apply border-transparent bg-transparent text-ink-muted;
+  }
+  .btn-ghost:hover {
+    @apply bg-surface-raised/50 text-ink;
   }
   .btn-danger {
-    @apply bg-rose-600/90 text-white hover:bg-rose-500;
+    @apply border-border bg-transparent text-status-danger;
   }
-  /* Low-emphasis, but still clearly a button: visible outline, not bare text. */
-  .btn-ghost {
-    @apply border border-slate-700 bg-slate-900/40 text-slate-300 hover:border-slate-500 hover:bg-slate-800 hover:text-white;
+  .btn-danger:hover {
+    @apply border-status-danger bg-status-danger/10;
   }
+  /* Inputs: 14 px text, 6 px radius. Error state is .input-error. */
   .input {
-    @apply w-full rounded-xl border border-slate-800 bg-slate-950 px-3.5 py-2.5 text-xs text-slate-200 placeholder:text-slate-600
-      focus:border-indigo-500 focus:outline-none focus-visible:ring-1 focus-visible:ring-indigo-500;
+    @apply w-full rounded-md border border-border bg-surface-page px-3 py-2 text-[14px] text-ink transition duration-150
+      placeholder:text-ink-faint;
+  }
+  .input:hover {
+    @apply border-border-strong;
+  }
+  .input:focus-visible,
+  .input:focus {
+    @apply border-primary outline-none ring-2 ring-ring;
+  }
+  .input:disabled {
+    @apply cursor-not-allowed opacity-50;
   }
   /* Native selects ignore most styling on Linux/WebKitGTK and render white.
-     Draw our own control + chevron and force dark option rows. */
+     Draw our own control + chevron and force themed option rows. */
   select.input {
-    @apply cursor-pointer appearance-none bg-slate-950 pr-9 text-slate-200;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    @apply cursor-pointer appearance-none pr-9;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23005885' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
     background-repeat: no-repeat;
     background-position: right 0.75rem center;
     background-size: 1rem;
   }
+  .dark select.input {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2390E0EF' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  }
   select.input option {
-    background-color: #0f172a;
-    color: #e2e8f0;
+    background-color: rgb(var(--surface-card));
+    color: rgb(var(--text));
   }
-  .input-error {
-    @apply border-rose-500/60 focus:border-rose-500 focus-visible:ring-rose-500;
+  .input-error,
+  .input-error:hover,
+  .input-error:focus,
+  .input-error:focus-visible {
+    @apply border-status-danger;
   }
+  .input-error:focus-visible {
+    @apply ring-status-danger;
+  }
+  /* Cards: 12 px radius, hairline border, small shadow. */
   .card {
-    @apply rounded-2xl border border-slate-800 bg-slate-900/60 shadow-xl;
+    @apply rounded-lg border border-border bg-surface-card shadow-md;
   }
+  /* Chips: pill, frosted fill, muted text. */
   .chip {
-    @apply inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[11px] font-medium;
+    @apply inline-flex items-center gap-1.5 rounded-full border border-border bg-surface-raised/70 px-2.5 py-0.5 text-[12px] font-medium text-ink-muted;
+  }
+}
+
+
+/* Dark theme tokens: top-level so Tailwind keeps them (inside @layer base they were dropped). */
+:root.dark {
+  color-scheme: dark;
+  --surface-page: 7 10 58;         /* #070A3A */
+  --surface-card: 13 20 84;        /* #0D1454 */
+  --surface-sidebar: 3 4 94;       /* #03045E */
+  --surface-raised: 20 35 112;     /* #142370 */
+  --border: 34 62 138;
+  --border-strong: 0 119 182;      /* #0077B6 */
+  --text: 230 247 252;             /* #E6F7FC */
+  --text-muted: 144 224 239;       /* #90E0EF */
+  --text-faint: 104 182 206;       /* #68B6CE */
+  --primary: 0 119 182;
+  --primary-hover: 0 180 216;      /* #00B4D8 */
+  --primary-text: 255 255 255;
+  --accent: 0 180 216;
+  --focus-ring: 144 224 239;
+  --success: 45 212 191;
+  --warning: 251 191 36;
+  --danger: 248 113 113;
+  --shadow-sm: 0 1px 2px rgb(2 3 38 / 0.35);
+  --shadow-md: 0 8px 24px rgb(2 3 38 / 0.45);
+  --shadow-lg: 0 22px 48px rgb(2 3 38 / 0.6);
+}
+
+/* Live feel: button lift and press, primary shine, card lift, input glow,
+   chip hover, sidebar icon tilt. Turned off under prefers-reduced-motion. */
+.btn {
+  transition: transform .18s cubic-bezier(.2,.8,.2,1), box-shadow .2s, background-color .15s, border-color .15s, color .15s;
+}
+.btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 14px rgb(var(--text) / .18);
+}
+.btn:active {
+  transform: translateY(0) scale(.97);
+  box-shadow: none;
+}
+.btn-primary {
+  position: relative;
+  overflow: hidden;
+}
+.btn-primary::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 30%, rgb(255 255 255 / .38) 50%, transparent 70%);
+  transform: translateX(-120%);
+  transition: transform .6s ease;
+  pointer-events: none;
+}
+.btn-primary:hover::after {
+  transform: translateX(120%);
+}
+.card {
+  transition: transform .25s cubic-bezier(.2,.8,.2,1), box-shadow .25s, border-color .25s;
+}
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 32px rgb(var(--text) / .22);
+  border-color: rgb(var(--border-strong));
+}
+.input {
+  transition: border-color .15s, box-shadow .2s;
+}
+.input:focus {
+  box-shadow: 0 0 0 3px rgb(var(--focus-ring) / .35);
+}
+.chip {
+  transition: background-color .15s, border-color .15s, transform .15s;
+}
+.chip:hover {
+  background: rgb(var(--accent) / .3);
+  border-color: rgb(var(--accent));
+  transform: translateY(-1px);
+}
+aside nav button svg {
+  transition: transform .25s cubic-bezier(.2,.8,.2,1);
+}
+aside nav button:hover svg {
+  transform: translateX(2px) rotate(-8deg);
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn:hover, .btn:active, .card:hover, .chip:hover, aside nav button:hover svg {
+    transform: none;
+  }
+  .btn-primary::after {
+    transition: none;
   }
 }
 
@@ -91,80 +286,18 @@
   }
 }
 
-/* Fairy-dust trail: sparkles drift in from the left edge of a result card
-   (where its target row sits) and settle around the message. */
-.fairy-card {
-  position: relative;
-  overflow: hidden;
-}
-.fairy-dust {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  z-index: 1;
-}
-.fairy-dust__spark {
-  position: absolute;
-  left: 0;
-  top: var(--y);
-  width: var(--s);
-  height: var(--s);
-  border-radius: 9999px;
-  background: radial-gradient(circle, #fff 0%, #f0abfc 45%, transparent 70%);
-  box-shadow: 0 0 8px 2px rgba(216, 180, 254, 0.7);
-  opacity: 0;
-  animation: fairy-drift var(--d) cubic-bezier(0.22, 0.61, 0.36, 1) var(--delay) forwards;
-}
-@keyframes fairy-drift {
-  0% {
-    opacity: 0;
-    transform: translate(-40px, 0) scale(0.4) rotate(0deg);
-  }
-  20% {
-    opacity: 1;
-  }
-  70% {
-    opacity: 0.9;
-    transform: translate(calc(var(--x) * 0.7), calc(var(--wob) * 1px)) scale(1) rotate(180deg);
-  }
-  100% {
-    opacity: 0;
-    transform: translate(var(--x), var(--wob2)) scale(0.2) rotate(360deg);
-  }
-}
-
-/* The message fades in as the fairy dust settles on it. */
-.message-arrive {
-  animation: message-appear 0.7s ease-out 1.6s both;
-}
-@keyframes message-appear {
-  from {
-    opacity: 0;
-    transform: translateY(6px) scale(0.98);
-    box-shadow: 0 0 0 0 rgba(216, 180, 254, 0);
-  }
-  60% {
-    box-shadow: 0 0 24px 4px rgba(216, 180, 254, 0.45);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-    box-shadow: none;
-  }
-}
-
-/* The app fades in over the splash instead of snapping. */
+/* Opening: content scales 0.96 -> 1 and fades in over 280 ms, once on first load.
+   Off under prefers-reduced-motion (see the block below). */
 #root > * {
-  animation: app-in 0.25s ease-out both;
+  animation: app-open 280ms cubic-bezier(0.22, 1.15, 0.36, 1) both;
 }
-@keyframes app-in {
-  from {
-    opacity: 0;
-    transform: translateY(4px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
+@keyframes app-open {
+  from { opacity: 0; transform: scale(0.96); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #root > * {
+    animation: none;
   }
 }
 

@@ -17,10 +17,10 @@ function FieldInput<T>({ spec, item, onChange, idPrefix }: { spec: FieldSpec<T>;
   const id = `${idPrefix}-${spec.key}`;
   return (
     <label htmlFor={id} className={`space-y-1 ${spec.wide || kind === "lines" ? "sm:col-span-2" : ""}`}>
-      <span className="text-[11px] font-medium text-slate-400">
+      <span className="text-[11px] font-medium text-ink-muted">
         {spec.label}
-        {kind === "lines" && <span className="text-slate-600"> (one per line)</span>}
-        {kind === "csv" && <span className="text-slate-600"> (comma-separated)</span>}
+        {kind === "lines" && <span className="text-ink-faint"> (one per line)</span>}
+        {kind === "csv" && <span className="text-ink-faint"> (comma-separated)</span>}
       </span>
       {kind === "lines" ? (
         <textarea id={id} rows={4} value={toInput(item[spec.key], kind)} onChange={(e) => onChange(fromInput(e.target.value, kind))} className="input leading-relaxed" />
@@ -49,18 +49,18 @@ function ListSection<T extends object>({
   const update = (i: number, key: string, value: unknown) => onChange(items.map((it, j) => (j === i ? { ...it, [key]: value } : it)));
   return (
     <fieldset className="space-y-3">
-      <legend className="mb-2 flex w-full items-center justify-between text-xs font-semibold uppercase tracking-wide text-slate-400">
+      <legend className="mb-2 flex w-full items-center justify-between text-xs font-semibold uppercase tracking-wide text-ink-muted">
         {title}
         <button type="button" className="btn btn-ghost !py-1 normal-case tracking-normal" onClick={() => onChange([...items, { ...blank }])}>
           <Plus className="h-3.5 w-3.5" aria-hidden /> Add
         </button>
       </legend>
-      {items.length === 0 && <p className="text-xs text-slate-600">None.</p>}
+      {items.length === 0 && <p className="text-xs text-ink-faint">None.</p>}
       {items.map((item, i) => (
-        <div key={i} className="space-y-3 rounded-xl border border-slate-800 bg-slate-950/50 p-3">
+        <div key={i} className="space-y-3 rounded-xl border border-border bg-surface-page/50 p-3">
           <div className="flex items-center justify-between">
-            <span className="truncate text-xs font-medium text-slate-300">{itemLabel(item, i)}</span>
-            <button type="button" className="btn btn-ghost !px-2 !py-1 hover:!text-rose-400" onClick={() => onChange(items.filter((_, j) => j !== i))} aria-label={`Remove ${itemLabel(item, i)}`}>
+            <span className="truncate text-xs font-medium text-ink">{itemLabel(item, i)}</span>
+            <button type="button" className="btn btn-ghost !px-2 !py-1 hover:!text-status-danger" onClick={() => onChange(items.filter((_, j) => j !== i))} aria-label={`Remove ${itemLabel(item, i)}`}>
               <Trash2 className="h-3.5 w-3.5" aria-hidden />
             </button>
           </div>
@@ -88,7 +88,7 @@ export function StructuredResumeEditor({ value, onChange }: { value: StructuredR
   return (
     <div className="space-y-6">
       <fieldset className="space-y-3">
-        <legend className="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-400">Contact</legend>
+        <legend className="mb-2 text-xs font-semibold uppercase tracking-wide text-ink-muted">Contact</legend>
         <div className="grid gap-3 sm:grid-cols-2">
           {contactFields.map((f) => (
             <FieldInput key={f.key} spec={f} item={value.contact} idPrefix="contact" onChange={(v) => set("contact", { ...value.contact, [f.key]: v })} />
@@ -97,7 +97,7 @@ export function StructuredResumeEditor({ value, onChange }: { value: StructuredR
       </fieldset>
 
       <label htmlFor="summary" className="block space-y-1">
-        <span className="text-xs font-semibold uppercase tracking-wide text-slate-400">Summary</span>
+        <span className="text-xs font-semibold uppercase tracking-wide text-ink-muted">Summary</span>
         <textarea id="summary" rows={3} value={value.summary} onChange={(e) => set("summary", e.target.value)} className="input leading-relaxed" />
       </label>
 
@@ -174,8 +174,8 @@ export function StructuredResumeEditor({ value, onChange }: { value: StructuredR
       />
 
       <label htmlFor="certs" className="block space-y-1">
-        <span className="text-xs font-semibold uppercase tracking-wide text-slate-400">
-          Certifications <span className="normal-case tracking-normal text-slate-600">(one per line)</span>
+        <span className="text-xs font-semibold uppercase tracking-wide text-ink-muted">
+          Certifications <span className="normal-case tracking-normal text-ink-faint">(one per line)</span>
         </span>
         <textarea id="certs" rows={3} value={value.certifications.join("\n")} onChange={(e) => set("certifications", e.target.value.split("\n"))} className="input" />
       </label>

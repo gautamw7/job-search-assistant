@@ -35,11 +35,11 @@ function formFrom(s: UsageSettings): Form {
 
 function Totals({ title, t }: { title: string; t: UsageTotals }) {
   return (
-    <div className="rounded-xl border border-slate-800 bg-slate-950 p-4">
-      <p className="text-[11px] uppercase tracking-wide text-slate-500">{title}</p>
-      <p className="mt-1 text-lg font-bold text-slate-100">{formatCost(t.estimated_cost)}</p>
-      {t.free_tier_assumed && <p className="text-[11px] text-amber-300">Free tier assumed for services without a price</p>}
-      <p className="text-[11px] text-slate-400">
+    <div className="rounded-xl border border-border bg-surface-page p-4">
+      <p className="text-[11px] uppercase tracking-wide text-ink-faint">{title}</p>
+      <p className="mt-1 text-lg font-bold text-ink">{formatCost(t.estimated_cost)}</p>
+      {t.free_tier_assumed && <p className="text-[11px] text-status-warning">Free tier assumed for services without a price</p>}
+      <p className="text-[11px] text-ink-muted">
         {t.brightdata_profiles} profiles · {t.gemini_calls} Gemini calls · {formatTokens(t.input_tokens + t.output_tokens)} tokens
         {t.apify_results ? ` · ${t.apify_results} Apify jobs` : ""}
       </p>
@@ -65,7 +65,7 @@ export function UsagePanel() {
 
   if (!data || !form) {
     return (
-      <section className="card flex items-center gap-2 p-6 text-xs text-slate-400">
+      <section className="card flex items-center gap-2 p-6 text-xs text-ink-muted">
         <Spinner /> Loading usage…
       </section>
     );
@@ -107,7 +107,7 @@ export function UsagePanel() {
 
   const field = (key: keyof Omit<Form, "fact_check_enabled">, label: string, hint: string) => (
     <label className="space-y-1">
-      <span className="text-[11px] font-medium text-slate-300">{label}</span>
+      <span className="text-[11px] font-medium text-ink">{label}</span>
       <input
         type="number"
         min="0"
@@ -126,10 +126,10 @@ export function UsagePanel() {
   return (
     <section className="card space-y-5 p-6" aria-label="Usage and budget">
       <div>
-        <h3 className="flex items-center gap-2 text-sm font-semibold text-slate-100">
-          <Gauge className="h-4 w-4 text-indigo-400" aria-hidden /> Usage &amp; budget
+        <h3 className="flex items-center gap-2 text-sm font-semibold text-ink">
+          <Gauge className="h-4 w-4 text-primary dark:text-accent" aria-hidden /> Usage &amp; budget
         </h3>
-        <p className="mt-1 text-xs text-slate-400">
+        <p className="mt-1 text-xs text-ink-muted">
           Every profile scrape and Gemini call is counted. Enter your prices to see costs; limits stop new work before you overspend.
         </p>
       </div>
@@ -141,7 +141,7 @@ export function UsagePanel() {
 
       <form onSubmit={save} className="space-y-4">
         <fieldset className="space-y-2">
-          <legend className="text-xs font-semibold text-slate-300">
+          <legend className="text-xs font-semibold text-ink">
             Your prices (USD). Leave empty to assume the free tier ($0); fill in once you're billed.
           </legend>
           <div className="grid gap-3 sm:grid-cols-2">
@@ -152,27 +152,27 @@ export function UsagePanel() {
           </div>
         </fieldset>
         <fieldset className="space-y-2">
-          <legend className="text-xs font-semibold text-slate-300">Monthly limits (leave empty for none)</legend>
+          <legend className="text-xs font-semibold text-ink">Monthly limits (leave empty for none)</legend>
           <div className="grid gap-3 sm:grid-cols-3">
             {field("monthly_usd", "Budget (USD)", "e.g. 5")}
             {field("monthly_profiles", "Profiles scraped", "e.g. 200")}
             {field("monthly_apify_results", "Apify job results", "e.g. 4000")}
           </div>
           {usdUnenforced && (
-            <p className="text-[11px] text-amber-300">
+            <p className="text-[11px] text-status-warning">
               With no prices set, usage counts as $0, so the USD budget only starts working once you add prices. The count limits always work.
             </p>
           )}
         </fieldset>
-        <label className="flex cursor-pointer items-start gap-2 text-xs text-slate-300">
+        <label className="flex cursor-pointer items-start gap-2 text-xs text-ink">
           <input
             type="checkbox"
             checked={form.fact_check_enabled}
             onChange={(e) => setForm({ ...form, fact_check_enabled: e.target.checked })}
-            className="mt-0.5 h-3.5 w-3.5 accent-indigo-500"
+            className="mt-0.5 h-3.5 w-3.5 accent-primary"
           />
           <span>
-            Fact-check every message <span className="text-slate-500">(one extra Gemini call per message; flags claims not in your resume or their profile)</span>
+            Fact-check every message <span className="text-ink-faint">(one extra Gemini call per message; flags claims not in your resume or their profile)</span>
           </span>
         </label>
         <div className="flex justify-end">

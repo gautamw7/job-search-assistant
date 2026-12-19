@@ -83,7 +83,7 @@ export function GeneratorPage({
       {missingKeys.length > 0 && (
         <div
           role="alert"
-          className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-amber-500/30 bg-amber-500/10 p-4 text-xs text-amber-100"
+          className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-status-warning/30 bg-status-warning/10 p-4 text-xs text-status-warning"
         >
           <span>
             Add your <strong>{missingKeys.join(" and ")}</strong> API key
@@ -101,10 +101,10 @@ export function GeneratorPage({
 
       <section className="card space-y-4 p-5" aria-label="Targets">
         {pasteOpen && (
-          <div className="space-y-2 rounded-xl border border-slate-800 bg-slate-950/60 p-3">
+          <div className="space-y-2 rounded-xl border border-border bg-surface-page/60 p-3">
             <label
               htmlFor="paste-links"
-              className="text-xs font-medium text-slate-300"
+              className="text-xs font-medium text-ink"
             >
               Paste any text containing LinkedIn profile links (one per line, a
               spreadsheet column, etc.)
@@ -148,12 +148,12 @@ export function GeneratorPage({
           onUpdate={gen.updateRow}
         />
 
-        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-800 pt-4">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4">
           <button type="button" className="btn btn-ghost" onClick={gen.addRow}>
             <Plus className="h-4 w-4" aria-hidden /> Add profile
           </button>
           <div className="flex items-center gap-3">
-            <span className="hidden text-[11px] text-slate-500 sm:inline">
+            <span className="hidden text-[11px] text-ink-faint sm:inline">
               {invalid
                 ? `${invalid} link${invalid > 1 ? "s" : ""} need fixing`
                 : "Ctrl/⌘ + Enter to generate"}
@@ -195,7 +195,7 @@ export function GeneratorPage({
 
       {gen.cards.length > 0 ? (
         <div className="space-y-4">
-          <h3 className="text-sm font-semibold text-slate-200">Results</h3>
+          <h3 className="text-sm font-semibold text-ink">Results</h3>
           {gen.cards
             .filter(
               (c) =>
@@ -230,7 +230,7 @@ export function GeneratorPage({
         </div>
       ) : (
         !gen.isRunning && (
-          <p className="flex items-center justify-center gap-2 py-8 text-xs text-slate-500">
+          <p className="flex items-center justify-center gap-2 py-8 text-xs text-ink-faint">
             <Send className="h-4 w-4" aria-hidden /> Your generated messages
             will appear here.
           </p>

@@ -103,15 +103,15 @@ export function SearchProfileForm({ initial, questions, meta, onSave, onCancel, 
     setSaving(false);
   };
 
-  const label = "text-[11px] font-medium text-slate-300";
+  const label = "text-[11px] font-medium text-ink";
   return (
     <form onSubmit={submit} className="card space-y-6 p-6">
       <div className="flex items-start justify-between gap-3">
         <div>
-          <h3 className="flex items-center gap-2 text-sm font-semibold text-slate-100">
-            <Wand2 className="h-4 w-4 text-indigo-400" aria-hidden /> Search profile
+          <h3 className="flex items-center gap-2 text-sm font-semibold text-ink">
+            <Wand2 className="h-4 w-4 text-primary dark:text-accent" aria-hidden /> Search profile
           </h3>
-          <p className="mt-1 text-xs text-slate-400">Suggested from your resume. Check it, answer the questions, then save. Every search uses this.</p>
+          <p className="mt-1 text-xs text-ink-muted">Suggested from your resume. Check it, answer the questions, then save. Every search uses this.</p>
         </div>
         {onResuggest && (
           <button type="button" className="btn btn-secondary" onClick={onResuggest}>
@@ -126,8 +126,8 @@ export function SearchProfileForm({ initial, questions, meta, onSave, onCancel, 
       </div>
 
       {allQuestions.length > 0 && (
-        <fieldset className="space-y-3 rounded-xl border border-indigo-500/30 bg-indigo-500/5 p-4">
-          <legend className="flex items-center gap-1.5 px-1 text-xs font-semibold text-indigo-200">
+        <fieldset className="space-y-3 rounded-xl border border-primary/30 bg-primary/5 p-4">
+          <legend className="flex items-center gap-1.5 px-1 text-xs font-semibold text-primary dark:text-accent">
             <HelpCircle className="h-4 w-4" aria-hidden /> A few questions your resume can't answer
           </legend>
           {allQuestions.map((q) => {
@@ -135,7 +135,7 @@ export function SearchProfileForm({ initial, questions, meta, onSave, onCancel, 
             return (
               <div key={q} className="space-y-1.5">
                 <div className="flex items-start justify-between gap-2">
-                  <p className="text-xs text-slate-200">{q}</p>
+                  <p className="text-xs text-ink">{q}</p>
                   <button
                     type="button"
                     onClick={() => setSkipped((s) => [...s, q])}
@@ -206,16 +206,16 @@ export function SearchProfileForm({ initial, questions, meta, onSave, onCancel, 
         <legend className={label}>Countries, most preferred first</legend>
         <ul className="space-y-1.5">
           {p.countries.map((c, i) => (
-            <li key={c} className="flex items-center gap-2 rounded-lg border border-slate-800 bg-slate-950/60 px-3 py-1.5 text-xs">
-              <span className="w-5 text-slate-500">{i + 1}.</span>
-              <span className="flex-1 text-slate-200">{countryName(c)}</span>
+            <li key={c} className="flex items-center gap-2 rounded-lg border border-border bg-surface-page/60 px-3 py-1.5 text-xs">
+              <span className="w-5 text-ink-faint">{i + 1}.</span>
+              <span className="flex-1 text-ink">{countryName(c)}</span>
               <button type="button" className="btn btn-ghost !px-1.5 !py-1" onClick={() => moveCountry(i, -1)} disabled={i === 0} aria-label={`Move ${countryName(c)} up`}>
                 <ArrowUp className="h-3 w-3" />
               </button>
               <button type="button" className="btn btn-ghost !px-1.5 !py-1" onClick={() => moveCountry(i, 1)} disabled={i === p.countries.length - 1} aria-label={`Move ${countryName(c)} down`}>
                 <ArrowDown className="h-3 w-3" />
               </button>
-              <button type="button" className="btn btn-ghost !px-1.5 !py-1 hover:!text-rose-400" onClick={() => set("countries", p.countries.filter((x) => x !== c))} aria-label={`Remove ${countryName(c)}`}>
+              <button type="button" className="btn btn-ghost !px-1.5 !py-1 hover:!text-status-danger" onClick={() => set("countries", p.countries.filter((x) => x !== c))} aria-label={`Remove ${countryName(c)}`}>
                 <Trash2 className="h-3 w-3" />
               </button>
             </li>
@@ -259,15 +259,15 @@ export function SearchProfileForm({ initial, questions, meta, onSave, onCancel, 
         />
       </label>
 
-      <fieldset className="space-y-4 rounded-xl border border-slate-800 bg-slate-950/40 p-4">
-        <legend className="px-1 text-xs font-semibold text-slate-200">Job preferences</legend>
-        <p className="text-[11px] text-slate-500">
+      <fieldset className="space-y-4 rounded-xl border border-border bg-surface-page/40 p-4">
+        <legend className="px-1 text-xs font-semibold text-ink">Job preferences</legend>
+        <p className="text-[11px] text-ink-faint">
           These become the filters for each LinkedIn search. The preview shows exactly which searches a run will make.
         </p>
         {meta.questionnaire.map((q) => (
           <div key={q.id} className="space-y-2">
-            <p className="text-xs text-slate-300">
-              {q.label} {q.multi && <span className="text-slate-500">(pick any)</span>}
+            <p className="text-xs text-ink">
+              {q.label} {q.multi && <span className="text-ink-faint">(pick any)</span>}
             </p>
             <div className="flex flex-wrap gap-2" role={q.multi ? "group" : "radiogroup"} aria-label={q.label}>
               {q.options.map((o) => (
@@ -310,7 +310,7 @@ export function SearchProfileForm({ initial, questions, meta, onSave, onCancel, 
                 </option>
               ))}
             </select>
-            <button type="button" className="btn btn-ghost !px-2 hover:!text-rose-400" onClick={() => set("languages", p.languages.filter((_, j) => j !== i))} aria-label={`Remove language ${i + 1}`}>
+            <button type="button" className="btn btn-ghost !px-2 hover:!text-status-danger" onClick={() => set("languages", p.languages.filter((_, j) => j !== i))} aria-label={`Remove language ${i + 1}`}>
               <Trash2 className="h-3.5 w-3.5" />
             </button>
           </div>
@@ -327,8 +327,8 @@ export function SearchProfileForm({ initial, questions, meta, onSave, onCancel, 
           ["hide_german_required", "Hide jobs that require German"],
           ["hide_above_level", "Hide jobs above my level"],
         ].map(([key, text]) => (
-          <label key={key} className="flex cursor-pointer items-center gap-2 text-xs text-slate-300">
-            <input type="checkbox" className="h-3.5 w-3.5 accent-indigo-500" checked={Boolean(p[key as keyof SearchProfile])} onChange={(e) => set(key as "needs_sponsorship", e.target.checked)} />
+          <label key={key} className="flex cursor-pointer items-center gap-2 text-xs text-ink">
+            <input type="checkbox" className="h-3.5 w-3.5 accent-primary" checked={Boolean(p[key as keyof SearchProfile])} onChange={(e) => set(key as "needs_sponsorship", e.target.checked)} />
             {text}
           </label>
         ))}
@@ -356,22 +356,22 @@ export function SearchProfileForm({ initial, questions, meta, onSave, onCancel, 
       </div>
 
       {preview && (
-        <section className="space-y-3 rounded-xl border border-sky-500/30 bg-sky-500/5 p-4 text-xs" aria-label="Search preview">
-          <p className="font-semibold text-sky-200">Each run will make {preview.searches.length} search{preview.searches.length === 1 ? "" : "es"}:</p>
+        <section className="space-y-3 rounded-xl border border-accent/30 bg-accent/5 p-4 text-xs" aria-label="Search preview">
+          <p className="font-semibold text-accent">Each run will make {preview.searches.length} search{preview.searches.length === 1 ? "" : "es"}:</p>
           <ul className="max-h-64 space-y-1.5 overflow-y-auto">
             {preview.searches.map((s, i) => (
-              <li key={i} className="rounded-lg border border-slate-800 bg-slate-950/60 p-2">
-                <span className="font-medium text-slate-200">
+              <li key={i} className="rounded-lg border border-border bg-surface-page/60 p-2">
+                <span className="font-medium text-ink">
                   LinkedIn · {s.country.toUpperCase()} · {s.title}
                 </span>
-                <p className="mt-0.5 break-all font-mono text-[10px] text-slate-500">
+                <p className="mt-0.5 break-all font-mono text-[10px] text-ink-faint">
                   {s.source === "linkedin" ? s.url : Object.entries(s.params ?? {}).map(([k, v]) => `${k}=${v}`).join("  ")}
                 </p>
               </li>
             ))}
           </ul>
           {preview.notes.map((n) => (
-            <p key={n} className="text-amber-200">• {n}</p>
+            <p key={n} className="text-status-warning">• {n}</p>
           ))}
         </section>
       )}

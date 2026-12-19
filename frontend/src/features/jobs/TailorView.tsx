@@ -126,7 +126,7 @@ export function TailorView({ job, onBack }: { job: JobListing; onBack: () => voi
                 <button type="button" className="btn btn-ghost" onClick={create} disabled={!!busy} title="Make another tailored version">
                   <Plus className="h-4 w-4" aria-hidden /> New version
                 </button>
-                <button type="button" className="btn btn-ghost hover:!text-rose-400" onClick={remove} disabled={!!busy} aria-label="Delete this version">
+                <button type="button" className="btn btn-ghost hover:!text-status-danger" onClick={remove} disabled={!!busy} aria-label="Delete this version">
                   <Trash2 className="h-4 w-4" aria-hidden />
                 </button>
               </>
@@ -136,15 +136,15 @@ export function TailorView({ job, onBack }: { job: JobListing; onBack: () => voi
       </div>
 
       {versions === null ? (
-        <div className="flex items-center gap-2 text-sm text-slate-400">
+        <div className="flex items-center gap-2 text-sm text-ink-muted">
           <Spinner /> Loading…
         </div>
       ) : !current ? (
         <section className="card space-y-4 p-6">
-          <h3 className="flex items-center gap-2 text-sm font-semibold text-slate-100">
-            <Sparkles className="h-4 w-4 text-indigo-400" aria-hidden /> Tailor your resume for this role
+          <h3 className="flex items-center gap-2 text-sm font-semibold text-ink">
+            <Sparkles className="h-4 w-4 text-primary dark:text-accent" aria-hidden /> Tailor your resume for this role
           </h3>
-          <ul className="list-disc space-y-1 pl-5 text-xs text-slate-300">
+          <ul className="list-disc space-y-1 pl-5 text-xs text-ink">
             <li>Reorders and picks your most relevant experience, projects, bullets and skills for this job.</li>
             <li>Rewords bullets in the job's language, only where the fact is already in your resume.</li>
             <li>Never adds skills, numbers, roles or schools. A rule check removes anything new, and a fact check flags rewording that goes too far.</li>
@@ -154,13 +154,13 @@ export function TailorView({ job, onBack }: { job: JobListing; onBack: () => voi
               {busy === "create" ? <Spinner /> : <Sparkles className="h-4 w-4" aria-hidden />} Create tailored resume
             </button>
           </div>
-          {busy === "create" && <p className="text-xs text-slate-400">Tailoring and fact-checking… this takes 20–60 seconds.</p>}
+          {busy === "create" && <p className="text-xs text-ink-muted">Tailoring and fact-checking… this takes 20–60 seconds.</p>}
         </section>
       ) : (
         <>
           {versions.length > 1 && (
             <div className="flex flex-wrap items-center gap-2 text-xs">
-              <span className="text-slate-500">Versions:</span>
+              <span className="text-ink-faint">Versions:</span>
               {versions.map((v, i) => (
                 <button key={v.id} type="button" onClick={() => show(v)} className={`btn !py-1 ${v.id === current.id ? "btn-primary" : "btn-ghost"}`}>
                   {versions.length - i} · {timeAgo(v.created_at.replace("T", " "))}
@@ -171,20 +171,20 @@ export function TailorView({ job, onBack }: { job: JobListing; onBack: () => voi
 
           <section className="grid gap-4 lg:grid-cols-2">
             <div className="card space-y-3 p-5 text-xs">
-              <h3 className="text-sm font-semibold text-slate-100">What changed</h3>
+              <h3 className="text-sm font-semibold text-ink">What changed</h3>
               {current.changes.length ? (
-                <ul className="list-disc space-y-1 pl-5 text-slate-300">
+                <ul className="list-disc space-y-1 pl-5 text-ink">
                   {current.changes.map((c) => (
                     <li key={c}>{c}</li>
                   ))}
                 </ul>
               ) : (
-                <p className="text-slate-500">No summary of changes.</p>
+                <p className="text-ink-faint">No summary of changes.</p>
               )}
               {current.keywords.length > 0 && (
                 <div className="flex flex-wrap gap-1.5">
                   {current.keywords.map((k) => (
-                    <span key={k} className="chip border-sky-500/30 bg-sky-500/10 text-sky-200">
+                    <span key={k} className="chip border-accent/30 bg-accent/10 text-accent">
                       {k}
                     </span>
                   ))}
@@ -192,10 +192,10 @@ export function TailorView({ job, onBack }: { job: JobListing; onBack: () => voi
               )}
             </div>
             <div className="card space-y-3 p-5 text-xs">
-              <h3 className="text-sm font-semibold text-slate-100">Checks</h3>
+              <h3 className="text-sm font-semibold text-ink">Checks</h3>
               <FactCheckNotice check={current.fact_check} source="your base resume" />
               {current.guard_notes.length > 0 ? (
-                <div className="rounded-xl border border-amber-500/30 bg-amber-500/10 p-3 text-amber-100">
+                <div className="rounded-xl border border-status-warning/30 bg-status-warning/10 p-3 text-status-warning">
                   <p className="mb-1 flex items-center gap-1.5 font-semibold">
                     <ShieldAlert className="h-4 w-4" aria-hidden /> Removed or flagged by the rule check
                   </p>
@@ -206,16 +206,16 @@ export function TailorView({ job, onBack }: { job: JobListing; onBack: () => voi
                   </ul>
                 </div>
               ) : (
-                <p className="text-emerald-300">Rule check: no new roles, skills, schools or numbers.</p>
+                <p className="text-status-success">Rule check: no new roles, skills, schools or numbers.</p>
               )}
             </div>
           </section>
 
           <section className="card space-y-4 p-5">
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <h3 className="flex items-center gap-2 text-sm font-semibold text-slate-100">
-                <FileText className="h-4 w-4 text-indigo-400" aria-hidden /> PDF
-                {current.has_pdf && <span className="text-[11px] font-normal text-slate-500">built {timeAgo(current.pdf_compiled_at?.replace("T", " "))}</span>}
+              <h3 className="flex items-center gap-2 text-sm font-semibold text-ink">
+                <FileText className="h-4 w-4 text-primary dark:text-accent" aria-hidden /> PDF
+                {current.has_pdf && <span className="text-[11px] font-normal text-ink-faint">built {timeAgo(current.pdf_compiled_at?.replace("T", " "))}</span>}
               </h3>
               <div className="flex flex-wrap gap-2">
                 <button type="button" className="btn btn-primary" onClick={buildPdf} disabled={!!busy || dirty || !compiler?.available} title={dirty ? "Save your edits first" : undefined}>
@@ -230,15 +230,15 @@ export function TailorView({ job, onBack }: { job: JobListing; onBack: () => voi
               </div>
             </div>
             {!compiler?.available && (
-              <p className="text-xs text-amber-200">No LaTeX compiler found. Install TeX Live or run "make fetch-tectonic"; you can still save the .tex file.</p>
+              <p className="text-xs text-status-warning">No LaTeX compiler found. Install TeX Live or run "make fetch-tectonic"; you can still save the .tex file.</p>
             )}
-            {busy === "pdf" && <p className="text-xs text-slate-400">Building… the very first build downloads LaTeX packages and can take a few minutes.</p>}
+            {busy === "pdf" && <p className="text-xs text-ink-muted">Building… the very first build downloads LaTeX packages and can take a few minutes.</p>}
             {pdfUrl ? (
-              <object data={pdfUrl} type="application/pdf" className="h-[75vh] w-full rounded-xl border border-slate-800 bg-white" aria-label="PDF preview">
-                <p className="p-4 text-xs text-slate-600">This window can't preview PDFs. Use "Save PDF to Downloads" to open it.</p>
+              <object data={pdfUrl} type="application/pdf" className="h-[75vh] w-full rounded-xl border border-border bg-white" aria-label="PDF preview">
+                <p className="p-4 text-xs text-ink-faint">This window can't preview PDFs. Use "Save PDF to Downloads" to open it.</p>
               </object>
             ) : (
-              current.has_pdf || <p className="text-xs text-slate-500">Build the PDF to preview it here.</p>
+              current.has_pdf || <p className="text-xs text-ink-faint">Build the PDF to preview it here.</p>
             )}
           </section>
 
@@ -246,8 +246,8 @@ export function TailorView({ job, onBack }: { job: JobListing; onBack: () => voi
             <section className="card space-y-4 p-5">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>
-                  <h3 className="text-sm font-semibold text-slate-100">Edit tailored content</h3>
-                  <p className="text-[11px] text-slate-500">The rule check runs again when you save, so edits can't add new facts either.</p>
+                  <h3 className="text-sm font-semibold text-ink">Edit tailored content</h3>
+                  <p className="text-[11px] text-ink-faint">The rule check runs again when you save, so edits can't add new facts either.</p>
                 </div>
                 <div className="flex gap-2">
                   <button type="button" className="btn btn-secondary" onClick={() => save(true)} disabled={!!busy || !dirty}>

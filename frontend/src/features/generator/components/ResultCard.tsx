@@ -33,7 +33,6 @@ import type {
   ProfileCard,
   ProfileDetails,
 } from "../../../types";
-import { FairyDust } from "./FairyDust";
 import { HiringContacts } from "./HiringContacts";
 
 type Props = {
@@ -53,15 +52,6 @@ type Props = {
   onAddProfiles: (urls: string[]) => void;
   onMarkSent: (url: string) => void;
 };
-
-/** generated_at is local "YYYY-MM-DD HH:MM:SS" (see generation/service.py _now). */
-function isJustMade(generatedAt: string | null | undefined): boolean {
-  if (!generatedAt) return false;
-  const t = Date.parse(generatedAt.replace(" ", "T"));
-  return (
-    !Number.isNaN(t) && Date.now() - t < 120_000 && Date.now() - t > -60_000
-  );
-}
 
 type Panel = "signals" | "people" | "versions" | null;
 
@@ -101,8 +91,6 @@ export function ResultCard({
     (target.status === "success" || target.status === "checking") &&
     !!target.generated_message;
   const factPending = target.fact_check?.status === "pending";
-  // Play the fairy-dust arrival only for a message made in the last 2 minutes.
-  const [arriving] = useState(() => isJustMade(target.generated_at));
   const sent = tracking && tracking !== "drafted";
 
   const toggle = async (next: Exclude<Panel, null>) => {
@@ -137,7 +125,7 @@ export function ResultCard({
       type="button"
       onClick={() => toggle(id)}
       aria-expanded={panel === id}
-      className={`inline-flex items-center gap-1.5 font-medium ${panel === id ? "text-slate-100" : "text-slate-400 hover:text-slate-100"}`}
+      className={`inline-flex items-center gap-1.5 font-medium ${panel === id ? "text-ink" : "text-ink-muted hover:text-ink"}`}
     >
       {icon} {label}
       {panel === id ? (
@@ -149,18 +137,17 @@ export function ResultCard({
   );
 
   return (
-    <article className="card fairy-card" aria-label={`Result for ${name}`}>
-      {arriving && <FairyDust />}
-      <header className="flex items-center gap-3 border-b border-slate-800 p-4">
+    <article className="card" aria-label={`Result for ${name}`}>
+      <header className="flex items-center gap-3 border-b border-border p-4">
         <Avatar text={initials(name)} />
         <div className="min-w-0 flex-1">
-          <h3 className="truncate text-sm font-semibold text-slate-100">
+          <h3 className="truncate text-sm font-semibold text-ink">
             {name}
           </h3>
-          <p className="truncate text-xs text-slate-400">{headline || url}</p>
+          <p className="truncate text-xs text-ink-muted">{headline || url}</p>
         </div>
         {sent && (
-          <span className="chip border-emerald-500/30 bg-emerald-500/10 capitalize text-emerald-300">
+          <span className="chip border-status-success/30 bg-status-success/10 capitalize text-status-success">
             {tracking}
           </span>
         )}
@@ -180,7 +167,7 @@ export function ResultCard({
           <>
             <SharedBackground hooks={target.shared_background} />
             {factPending ? (
-              <p className="inline-flex items-center gap-1.5 text-[11px] text-slate-400">
+              <p className="inline-flex items-center gap-1.5 text-[11px] text-ink-muted">
                 <ShieldQuestion className="h-3.5 w-3.5 animate-pulse motion-reduce:animate-none" aria-hidden />
                 Checking facts
               </p>
@@ -189,23 +176,23 @@ export function ResultCard({
             )}
             <div className="relative">
               <p
-                className={`whitespace-pre-wrap rounded-xl border border-slate-800 bg-slate-950 p-4 text-sm leading-relaxed text-slate-100 ${arriving ? "message-arrive" : ""}`}
+                className={`whitespace-pre-wrap rounded-xl border border-border bg-surface-page p-4 text-sm leading-relaxed text-ink`}
               >
                 {target.generated_message}
               </p>
               {busy && (
-                <div className="absolute inset-0 flex items-center justify-center gap-2 rounded-xl bg-slate-950/80 text-xs text-slate-300">
+                <div className="absolute inset-0 flex items-center justify-center gap-2 rounded-xl bg-surface-page/80 text-xs text-ink">
                   <Spinner /> Rewriting…
                 </div>
               )}
             </div>
             <div className="flex flex-wrap items-center gap-2 text-xs">
-              <span className="text-slate-500">LinkedIn ID:</span>
+              <span className="text-ink-faint">LinkedIn ID:</span>
               <a
                 href={url}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-1 font-mono text-indigo-400 hover:underline"
+                className="inline-flex items-center gap-1 font-mono text-primary dark:text-accent hover:underline"
                 title="Open this profile on LinkedIn"
               >
                 {profileHandle(url)} <ExternalLink className="h-3 w-3" aria-hidden />
@@ -219,7 +206,7 @@ export function ResultCard({
                 className="btn btn-ghost !px-2 !py-1"
               />
             </div>
-            <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500">
+            <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-ink-faint">
               <span>
                 {wordCount(target.generated_message!)} words ·{" "}
                 {target.generated_message!.length} characters ·{" "}
@@ -302,22 +289,22 @@ export function ResultCard({
               </button>
             </form>
             {previousNote && (
-              <p className="text-[11px] text-slate-500">
+              <p className="text-[11px] text-ink-faint">
                 Previous note:{" "}
-                <span className="text-slate-400">{previousNote}</span>
+                <span className="text-ink-muted">{previousNote}</span>
               </p>
             )}
           </>
         ) : target.status === "failed" || target.error ? (
           <div
             role="alert"
-            className="space-y-3 rounded-xl border border-rose-500/30 bg-rose-500/10 p-4"
+            className="space-y-3 rounded-xl border border-status-danger/30 bg-status-danger/10 p-4"
           >
-            <div className="flex items-center gap-2 text-sm font-semibold text-rose-200">
+            <div className="flex items-center gap-2 text-sm font-semibold text-status-danger">
               <AlertCircle className="h-4 w-4" aria-hidden /> Couldn't generate
               this message
             </div>
-            <p className="break-words rounded-lg bg-rose-950/50 p-3 font-mono text-xs text-rose-200/90">
+            <p className="break-words rounded-lg bg-status-danger/50 p-3 font-mono text-xs text-status-danger/90">
               {target.error || "Unknown error."}
             </p>
             <button
@@ -335,12 +322,12 @@ export function ResultCard({
             </button>
           </div>
         ) : (
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-ink-faint">
             Cancelled before this profile started.
           </p>
         )}
 
-        <div className="flex flex-wrap gap-4 border-t border-slate-800 pt-3 text-xs">
+        <div className="flex flex-wrap gap-4 border-t border-border pt-3 text-xs">
           <PanelButton
             id="signals"
             icon={<Briefcase className="h-3.5 w-3.5" aria-hidden />}
@@ -361,13 +348,13 @@ export function ResultCard({
         </div>
 
         {panel === "signals" && (
-          <div className="space-y-3 rounded-xl border border-slate-800 bg-slate-950/60 p-4 text-xs">
+          <div className="space-y-3 rounded-xl border border-border bg-surface-page/60 p-4 text-xs">
             {loadingDetails ? (
-              <p className="flex items-center gap-2 text-slate-400">
+              <p className="flex items-center gap-2 text-ink-muted">
                 <Spinner /> Loading profile…
               </p>
             ) : !details?.card && !details?.activity ? (
-              <p className="text-slate-500">
+              <p className="text-ink-faint">
                 No profile data is saved for this URL yet.
               </p>
             ) : (
@@ -380,13 +367,13 @@ export function ResultCard({
                     ["Company", details.card?.current_company_name],
                   ].map(([k, v]) => (
                     <div key={String(k)}>
-                      <dt className="text-slate-500">{k}</dt>
-                      <dd className="text-slate-200">{v ?? "—"}</dd>
+                      <dt className="text-ink-faint">{k}</dt>
+                      <dd className="text-ink">{v ?? "—"}</dd>
                     </div>
                   ))}
                 </dl>
                 <div>
-                  <p className="mb-1.5 font-semibold text-emerald-300">
+                  <p className="mb-1.5 font-semibold text-status-success">
                     Hiring posts used for personalization (
                     {details.activity?.hiring.length ?? 0})
                   </p>
@@ -395,9 +382,9 @@ export function ResultCard({
                       {details.activity.hiring.slice(0, 5).map((p, i) => (
                         <li
                           key={i}
-                          className="rounded-lg border border-emerald-500/20 bg-emerald-500/5 p-2.5"
+                          className="rounded-lg border border-status-success/20 bg-status-success/5 p-2.5"
                         >
-                          <p className="whitespace-pre-wrap text-slate-200">
+                          <p className="whitespace-pre-wrap text-ink">
                             {p.title}
                           </p>
                           {p.link && (
@@ -405,7 +392,7 @@ export function ResultCard({
                               href={p.link}
                               target="_blank"
                               rel="noreferrer"
-                              className="text-indigo-400 hover:underline"
+                              className="text-primary dark:text-accent hover:underline"
                             >
                               View post →
                             </a>
@@ -414,7 +401,7 @@ export function ResultCard({
                       ))}
                     </ul>
                   ) : (
-                    <p className="text-slate-500">
+                    <p className="text-ink-faint">
                       No recent hiring posts detected.
                     </p>
                   )}
@@ -425,7 +412,7 @@ export function ResultCard({
         )}
 
         {panel === "people" && (
-          <div className="rounded-xl border border-slate-800 bg-slate-950/60 p-4">
+          <div className="rounded-xl border border-border bg-surface-page/60 p-4">
             <HiringContacts url={url} onAddProfiles={onAddProfiles} />
           </div>
         )}
@@ -435,9 +422,9 @@ export function ResultCard({
             {[...versions].reverse().map((v, i) => (
               <li
                 key={v.generated_at + i}
-                className="rounded-xl border border-slate-800 bg-slate-950/60 p-3"
+                className="rounded-xl border border-border bg-surface-page/60 p-3"
               >
-                <div className="mb-1.5 flex items-center justify-between text-[11px] text-slate-500">
+                <div className="mb-1.5 flex items-center justify-between text-[11px] text-ink-faint">
                   <span>
                     {i === 0 ? "Latest" : `Version ${versions.length - i}`}
                     {v.kind === "followup" ? " · follow-up" : ""} ·{" "}
@@ -451,7 +438,7 @@ export function ResultCard({
                     className="btn btn-ghost !px-2 !py-1"
                   />
                 </div>
-                <p className="whitespace-pre-wrap text-xs leading-relaxed text-slate-300">
+                <p className="whitespace-pre-wrap text-xs leading-relaxed text-ink">
                   {v.generated_message}
                 </p>
               </li>

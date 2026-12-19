@@ -16,7 +16,7 @@ type Props = {
 export function ProgressPanel({ cards, done, total, elapsed, isRunning, usage, onCancel }: Props) {
   if (!total) {
     return isRunning ? (
-      <div className="card flex items-center gap-3 p-5 text-xs text-slate-300" role="status">
+      <div className="card flex items-center gap-3 p-5 text-xs text-ink" role="status">
         <Spinner /> Starting…
       </div>
     ) : null;
@@ -25,10 +25,10 @@ export function ProgressPanel({ cards, done, total, elapsed, isRunning, usage, o
   return (
     <section className="card space-y-4 p-5" aria-label="Generation progress">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <p className="text-sm font-semibold text-slate-100" role="status" aria-live="polite">
+        <p className="text-sm font-semibold text-ink" role="status" aria-live="polite">
           {isRunning ? `Generating — ${done} of ${total} done` : `Finished — ${done} of ${total}`}
           {isRunning && (
-            <span className="ml-2 font-mono text-xs font-normal text-slate-400">{formatSeconds(elapsed)}</span>
+            <span className="ml-2 font-mono text-xs font-normal text-ink-muted">{formatSeconds(elapsed)}</span>
           )}
         </p>
         {isRunning && (
@@ -39,20 +39,20 @@ export function ProgressPanel({ cards, done, total, elapsed, isRunning, usage, o
       </div>
 
       <div
-        className="h-1.5 overflow-hidden rounded-full bg-slate-800"
+        className="h-1.5 overflow-hidden rounded-full bg-surface-raised"
         role="progressbar"
         aria-valuemin={0}
         aria-valuemax={100}
         aria-valuenow={pct}
       >
         <div
-          className="h-full rounded-full bg-gradient-to-r from-indigo-500 to-emerald-400 transition-all duration-500"
+          className="h-full rounded-full bg-gradient-to-r from-primary to-status-success transition-all duration-500"
           style={{ width: `${pct}%` }}
         />
       </div>
 
       {usage && (usage.brightdata_profiles > 0 || usage.gemini_calls > 0) && (
-        <p className="text-[11px] text-slate-500">
+        <p className="text-[11px] text-ink-faint">
           This run: {usage.brightdata_profiles} profile{usage.brightdata_profiles === 1 ? "" : "s"} scraped ·{" "}
           {usage.gemini_calls} Gemini call{usage.gemini_calls === 1 ? "" : "s"} ·{" "}
           {formatTokens(usage.input_tokens + usage.output_tokens)} tokens · {formatCost(usage.estimated_cost)}
@@ -63,9 +63,9 @@ export function ProgressPanel({ cards, done, total, elapsed, isRunning, usage, o
         {cards.map((c) => (
           <li
             key={c.linkedin_url}
-            className="flex items-center justify-between gap-3 rounded-xl border border-slate-800 bg-slate-950/60 px-3 py-2"
+            className="flex items-center justify-between gap-3 rounded-xl border border-border bg-surface-page/60 px-3 py-2"
           >
-            <span className="truncate text-xs text-slate-300" title={c.linkedin_url}>
+            <span className="truncate text-xs text-ink" title={c.linkedin_url}>
               {profileHandle(c.linkedin_url)}
             </span>
             <StatusChip status={c.status} />
