@@ -5,14 +5,27 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Cold Open</title>
+    <script>
+      /* Theme before first paint: same key and rule as src/lib/theme.ts. */
+      (function () {
+        try {
+          var c = localStorage.getItem("cold-open-theme");
+          var dark = c === "dark" || (c === "system" && window.matchMedia("(prefers-color-scheme: dark)").matches);
+          if (dark) document.documentElement.classList.add("dark");
+        } catch (e) {}
+      })();
+    </script>
     <style>
       html, body { margin: 0; background: #F7FCFE; }
+      html.dark, html.dark body { background: #070A3A; }
       /* The content opening animation lives in src/index.css (app-open, 280 ms). */
       #root { min-height: 100vh; }
       #splash { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; color: #03045E; background: #F7FCFE; }
-      #splash svg { animation: logo-pop .5s cubic-bezier(.34, 1.56, .64, 1) .08s both; }
+      html.dark #splash { color: #E6F7FC; background: #070A3A; }
+      #splash svg { color: #000; animation: logo-pop .5s cubic-bezier(.34, 1.56, .64, 1) .08s both; }
+      html.dark #splash svg { color: #E6F7FC; }
       #splash p { margin: 0; font: 400 14px/1 Georgia, "Times New Roman", serif; text-transform: uppercase; letter-spacing: .16em; opacity: .85; animation: fade-up .4s ease-out .2s both; }
-            @keyframes logo-pop { from { opacity: 0; transform: scale(.7); } to { opacity: 1; transform: none; } }
+      @keyframes logo-pop { from { opacity: 0; transform: scale(.7); } to { opacity: 1; transform: none; } }
       @keyframes fade-up { from { opacity: 0; transform: translateY(6px); } to { opacity: .85; transform: none; } }
       @media (prefers-reduced-motion: reduce) { #splash svg, #splash p { animation: none; } }
     </style>
@@ -21,7 +34,7 @@
     <div id="root">
       <!-- Static splash: painted before any JavaScript runs; React replaces it. -->
       <div id="splash" aria-label="Cold Open is starting">
-        <svg width="150" height="75" viewBox="42 44 182 92" aria-hidden="true" fill="none" stroke="#000" stroke-width="5" stroke-linecap="round"><path d="M 112 53.63 A 42 42 0 1 0 112 126.37" /><circle cx="176" cy="90" r="42" /></svg>
+        <svg width="150" height="75" viewBox="42 44 182 92" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"><path d="M 112 53.63 A 42 42 0 1 0 112 126.37" /><circle cx="176" cy="90" r="42" /></svg>
         <p>Cold Open</p>
       </div>
     </div>
