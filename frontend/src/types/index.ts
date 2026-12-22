@@ -82,6 +82,12 @@ export interface HistoryEntry {
   tracking?: Tracking;
 }
 
+export interface ContactMessage {
+  kind: "outreach" | "followup";
+  text: string;
+  at: string | null;
+}
+
 export interface Contact extends Tracking {
   linkedin_url: string;
   latest_message: string;
@@ -89,6 +95,8 @@ export interface Contact extends Tracking {
   latest_at: string | null;
   original_message: string;
   message_count: number;
+  /** Every message written for this contact, oldest first. */
+  messages: ContactMessage[];
   followup_due: boolean;
   followup_due_at: string | null;
   days_since_contact: number | null;

@@ -129,6 +129,15 @@ def list_contacts() -> list[dict]:
                 "latest_kind": latest.get("kind", "outreach"),
                 "latest_at": latest.get("generated_at"),
                 "message_count": len(generations),
+                # The whole thread, oldest first, so the UI can show how you reached out.
+                "messages": [
+                    {
+                        "kind": g.get("kind", "outreach"),
+                        "text": g.get("generated_message", ""),
+                        "at": g.get("generated_at"),
+                    }
+                    for g in generations
+                ],
                 "original_message": (initial[-1] if initial else latest).get(
                     "generated_message", ""
                 ),

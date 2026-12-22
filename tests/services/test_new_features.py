@@ -241,6 +241,11 @@ def test_generate_followup_saves_a_followup_record():
     saved = load_generated_messages()[ME]["generations"]
     assert [g.get("kind", "outreach") for g in saved] == ["outreach", "followup"]
     assert tracker.list_contacts()[0]["original_message"] == "Hey"
+    thread = tracker.list_contacts()[0]["messages"]
+    assert [(m["kind"], m["text"]) for m in thread] == [
+        ("outreach", "Hey"),
+        ("followup", "Quick follow-up"),
+    ]
 
 
 # ---- usage + budget --------------------------------------------------------------

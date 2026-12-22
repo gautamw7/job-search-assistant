@@ -26,6 +26,7 @@ function contact(status: string) {
     latest_kind: "outreach",
     latest_at: null,
     original_message: "hi",
+    messages: [],
     message_count: 1,
     followup_due: false,
     followup_due_at: null,

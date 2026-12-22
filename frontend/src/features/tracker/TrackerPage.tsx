@@ -318,6 +318,7 @@ function ContactRow({
   const toast = useToast();
   const [notes, setNotes] = useState(c.notes);
   const [showFollowup, setShowFollowup] = useState(false);
+  const [showThread, setShowThread] = useState(false);
   const [instruction, setInstruction] = useState("");
   const [drafting, setDrafting] = useState(false);
   const [draft, setDraft] = useState<GeneratedResult | null>(null);
@@ -432,6 +433,29 @@ function ContactRow({
           <p className="line-clamp-3 whitespace-pre-wrap text-xs leading-relaxed text-ink">
             {c.latest_message}
           </p>
+          {c.messages.length > 0 && (
+            <button
+              type="button"
+              className="mt-2 text-[11px] font-medium text-primary hover:underline"
+              onClick={() => setShowThread((v) => !v)}
+              aria-expanded={showThread}
+            >
+              {showThread ? "Hide" : "Show"} message history ({c.messages.length})
+            </button>
+          )}
+          {showThread && (
+            <ol className="mt-2 space-y-2" aria-label={`Message history for ${name}`}>
+              {c.messages.map((m, i) => (
+                <li key={i} className="rounded-lg border border-border bg-surface-page p-3">
+                  <p className="mb-1 text-[11px] text-ink-faint">
+                    {m.kind === "followup" ? "Follow-up" : "First message"}
+                    {m.at ? ` · ${timeAgo(m.at)}` : ""}
+                  </p>
+                  <p className="whitespace-pre-wrap text-xs leading-relaxed text-ink">{m.text}</p>
+                </li>
+              ))}
+            </ol>
+          )}
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
