@@ -338,11 +338,11 @@ export function ResultCard({
             icon={<Users className="h-3.5 w-3.5" aria-hidden />}
             label="Find hiring contacts"
           />
-          {versions.length > 1 && (
+          {versions.length > 0 && (
             <PanelButton
               id="versions"
               icon={<History className="h-3.5 w-3.5" aria-hidden />}
-              label={`${versions.length} versions`}
+              label={`${versions.length} version${versions.length === 1 ? "" : "s"}`}
             />
           )}
         </div>
@@ -438,6 +438,11 @@ export function ResultCard({
                     className="btn btn-ghost !px-2 !py-1"
                   />
                 </div>
+                {v.user_note?.trim() && (
+                  <p className="mb-1.5 text-[11px] italic text-ink-muted">
+                    Note used: {v.user_note.trim()}
+                  </p>
+                )}
                 <p className="whitespace-pre-wrap text-xs leading-relaxed text-ink">
                   {v.generated_message}
                 </p>
