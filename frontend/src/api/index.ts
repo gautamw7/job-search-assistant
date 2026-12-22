@@ -333,8 +333,11 @@ export const api = {
     try {
       const r = await http.get<{ masked: string }>(`/config/${service}`);
       return r.data.masked;
-    } catch {
-      return null;
+    } catch (e) {
+      // Only 404 means "no key saved"; other errors must reach the caller.
+      if ((e as { response?: { status?: number } }).response?.status === 404)
+        return null;
+      throw e;
     }
   },
   /** Most services take {api_key}; Adzuna takes {app_id, app_key}. */
