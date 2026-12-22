@@ -91,3 +91,27 @@ def test_hiring_contacts_404_for_unknown_profile_and_batch_validation():
         ).status_code
         == 422
     )
+
+
+def test_job_poll_accepts_a_pending_fact_check():
+    """Draft-first saves fact_check "pending"; the poll must not 500 on it (the result vanished)."""
+    state = {
+        "job_id": "j1",
+        "status": "running",
+        "usage": {},
+        "targets": [
+            {
+                "linkedin_url": "https://www.linkedin.com/in/jane",
+                "status": "checking",
+                "generated_message": "Hi Jane",
+                "generated_at": "2026-12-22 09:00:49",
+                "error": None,
+                "fact_check": {"status": "pending", "issues": []},
+                "shared_background": [],
+            }
+        ],
+    }
+    with patch("app.api.routers.messages.jobs.get_job", return_value=state):
+        res = client.get("/messages/jobs/j1")
+    assert res.status_code == 200
+    assert res.json()["targets"][0]["fact_check"]["status"] == "pending"

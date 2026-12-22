@@ -80,7 +80,7 @@ class FactIssue(BaseModel):
 
 
 class FactCheck(BaseModel):
-    status: Literal["pass", "flagged", "skipped", "error"]
+    status: Literal["pending", "pass", "flagged", "skipped", "error"]
     issues: list[FactIssue] = []
     error: str | None = None
 
