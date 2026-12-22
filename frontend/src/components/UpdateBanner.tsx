@@ -1,33 +1,19 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { relaunch as realRelaunch } from "@tauri-apps/plugin-process";
-import { check as realCheck, type Update } from "@tauri-apps/plugin-updater";
+import { useUpdates } from "../hooks/useUpdates";
+import { updates, type UpdateStore } from "../lib/updateStore";
 
 type Props = {
-  /** Injected for tests; the app uses the Tauri updater. */
-  checkFn?: () => Promise<Update | null>;
+  /** Injected for tests; the app uses the shared store. */
+  store?: UpdateStore;
   relaunchFn?: () => Promise<void>;
 };
 
-/** Looks for a newer version once at start. Shows a prompt; never installs without a click. */
-export function UpdateBanner({
-  checkFn = realCheck,
-  relaunchFn = realRelaunch,
-}: Props) {
-  const [update, setUpdate] = useState<Update | null>(null);
+/** Looks for a newer version at start and every few hours. Shows a prompt; never installs without a click. */
+export function UpdateBanner({ store = updates, relaunchFn = realRelaunch }: Props) {
+  const { update, dismiss } = useUpdates(true, store);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
-
-  useEffect(() => {
-    let alive = true;
-    checkFn()
-      .then((found) => alive && setUpdate(found))
-      .catch(() => undefined); // not running inside the desktop app, or offline: stay silent
-    return () => {
-      alive = false;
-    };
-    // checkFn is stable for the app's lifetime
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
 
   if (!update) return null;
 
@@ -67,7 +53,7 @@ export function UpdateBanner({
         <button
           type="button"
           className="btn btn-ghost"
-          onClick={() => setUpdate(null)}
+          onClick={dismiss}
           disabled={busy}
         >
           Later

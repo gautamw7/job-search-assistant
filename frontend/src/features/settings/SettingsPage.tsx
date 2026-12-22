@@ -8,6 +8,7 @@ import { useToast } from "../../context/ToastContext";
 import { errorMessage } from "../../lib/http";
 import type { KeyService } from "../../types";
 import { ThemeSetting } from "./ThemeSetting";
+import { UpdatePanel } from "./UpdatePanel";
 import { UsagePanel } from "./UsagePanel";
 
 type Field = { name: string; label: string; placeholder: string };
@@ -174,6 +175,7 @@ export function SettingsPage({
       <ThemeSetting />
       <UsageConsentToggle />
       <UsagePanel />
+      <UpdatePanel />
     </div>
   );
 }
