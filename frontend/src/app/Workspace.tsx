@@ -1,6 +1,5 @@
 import { Suspense, lazy, useEffect, useState, type ReactNode } from "react";
 import { Sidebar } from "../components/layout/Sidebar";
-import { Spinner } from "../components/ui";
 import { Skeleton } from "../components/ui/Skeleton";
 import { useCopy } from "../hooks/useCopy";
 import { useHistory } from "../hooks/useHistory";
@@ -11,6 +10,7 @@ import { useKeys } from "../features/settings/useKeys";
 import { useJobs } from "../features/jobs/useJobs";
 import { useTracker } from "../features/tracker/useTracker";
 import { useToast } from "../context/ToastContext";
+import { StartupScreen, type StartupStep, type StepState } from "./StartupScreen";
 import type { ActiveTab } from "../types";
 
 // Each page is its own chunk, so the first screen only downloads the page it shows.
@@ -51,7 +51,21 @@ function tabFromHash(): ActiveTab {
   return TABS.includes(h) ? h : "generator";
 }
 
-export function Workspace({ online, starting = false }: { online: boolean; starting?: boolean }) {
+export function Workspace({
+  online,
+  starting = false,
+  ready = true,
+  failed = false,
+  onRetry,
+}: {
+  online: boolean;
+  starting?: boolean;
+  /** False until the backend answers /health: no data is fetched before that, so no false "can't reach" error. */
+  ready?: boolean;
+  /** The backend never answered: the first step of the start screen shows the failure. */
+  failed?: boolean;
+  onRetry?: () => void;
+}) {
   // The tab lives in the URL hash so reloads and back/forward keep your place.
   const [tab, setTab] = useState<ActiveTab>(tabFromHash);
   useEffect(() => {
@@ -66,10 +80,10 @@ export function Workspace({ online, starting = false }: { online: boolean; start
       window.removeEventListener("popstate", onHash);
     };
   }, []);
-  const setup = useSetup(true);
-  const keys = useKeys(true);
-  const history = useHistory(true);
-  const tracker = useTracker(true);
+  const setup = useSetup(ready);
+  const keys = useKeys(ready);
+  const history = useHistory(ready);
+  const tracker = useTracker(ready);
   const [jobsVisited, setJobsVisited] = useState(false);
   const jobs = useJobs(jobsVisited);
   const toast = useToast();
@@ -88,6 +102,7 @@ export function Workspace({ online, starting = false }: { online: boolean; start
 
   // Re-read keys when the user leaves Settings, so the generator banner stays accurate.
   useEffect(() => {
+    if (!ready) return; // the data hooks fetch on their own once the backend answers
     if (tab !== "config") keys.refresh();
     if (tab === "tracker") tracker.refresh();
     if (tab === "jobs") {
@@ -95,14 +110,24 @@ export function Workspace({ online, starting = false }: { online: boolean; start
       if (jobsVisited) jobs.refreshSetup().catch(() => undefined);
       setJobsVisited(true);
     }
-  }, [tab]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [tab, ready]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  if (!setup.loaded) {
-    return (
-      <div className="flex h-full items-center justify-center bg-surface-page text-ink-muted">
-        <Spinner className="h-6 w-6" />
-      </div>
-    );
+  // The app opens only when the essentials are in: backend, resume + style, API keys, tracker + history.
+  // Latched: later refreshes set `loading` again and must not bring the start screen back.
+  const [opened, setOpened] = useState(false);
+  const dataReady = setup.loaded && keys.loaded && !history.loading && !tracker.loading;
+  useEffect(() => {
+    if (ready && dataReady) setOpened(true);
+  }, [ready, dataReady]);
+  if (!opened && (!ready || !dataReady)) {
+    const after = (done: boolean): StepState => (!ready ? "waiting" : done ? "done" : "now");
+    const steps: StartupStep[] = [
+      { label: "Start the local service", state: ready ? "done" : failed ? "failed" : "now" },
+      { label: "Load your resume and style", state: after(setup.loaded) },
+      { label: "Check your API keys", state: after(keys.loaded) },
+      { label: "Load your tracker and history", state: after(!history.loading && !tracker.loading) },
+    ];
+    return <StartupScreen steps={steps} onRetry={onRetry} />;
   }
 
   if (setup.error) {

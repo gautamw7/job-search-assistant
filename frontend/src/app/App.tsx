@@ -22,7 +22,13 @@ function Shell() {
         />
       )}
       <UsageConsentBanner />
-      <Workspace online={backend.online} starting={backend.state === "connecting"} />
+      <Workspace
+        online={backend.online}
+        starting={backend.state === "connecting"}
+        ready={backend.state === "ready"}
+        failed={backend.state === "failed"}
+        onRetry={backend.retry}
+      />
       {/* Workspace already follows the URL hash, so a jump is just a hash change. */}
       <CommandBar onNavigate={(tab) => (window.location.hash = tab)} />
       <UpdateBanner />

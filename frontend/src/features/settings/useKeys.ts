@@ -11,23 +11,31 @@ export function useKeys(enabled: boolean) {
     apify: null,
   });
   const [loaded, setLoaded] = useState(false);
+  // A failed read must not look like "no keys saved", and must not hold the start screen forever.
+  const [failed, setFailed] = useState(false);
 
   const refresh = useCallback(async () => {
-    const [brightdata, gemini, adzuna, apify] = await Promise.all([
-      api.getKey("brightdata"),
-      api.getKey("gemini"),
-      api.getKey("adzuna"),
-      api.getKey("apify"),
-    ]);
-    setMasked({ brightdata, gemini, adzuna, apify });
-    setLoaded(true);
+    try {
+      const [brightdata, gemini, adzuna, apify] = await Promise.all([
+        api.getKey("brightdata"),
+        api.getKey("gemini"),
+        api.getKey("adzuna"),
+        api.getKey("apify"),
+      ]);
+      setMasked({ brightdata, gemini, adzuna, apify });
+      setFailed(false);
+    } catch {
+      setFailed(true);
+    } finally {
+      setLoaded(true);
+    }
   }, []);
 
   useEffect(() => {
     if (enabled) refresh();
   }, [enabled, refresh]);
 
-  const missing = loaded
+  const missing = loaded && !failed
     ? ([
         ["BrightData", masked.brightdata],
         ["Gemini", masked.gemini],
